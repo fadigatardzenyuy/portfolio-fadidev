@@ -1,9 +1,14 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import type { Stop } from '@/lib/world/stops';
+import { detectCaps, pickTier, type Tier } from '@/lib/world/tier';
 import { WorldOverlay } from './world-overlay';
 import { WorldSections } from './world-sections';
 import { useScrollProgress } from './use-scroll-progress';
+
+const WorldCanvas = dynamic(() => import('./world-canvas'), { ssr: false });
 
 type Props = {
   stops: Stop[];
@@ -11,11 +16,21 @@ type Props = {
 };
 
 export function WorldPage({ stops, latestPost }: Props) {
-  const { active } = useScrollProgress(stops.length);
+  const { progressRef, active } = useScrollProgress(stops.length);
+  const [tier, setTier] = useState<Tier | null>(null);
+  const activeRef = useRef(-1);
+
+  useEffect(() => {
+    setTier(pickTier(detectCaps()));
+  }, []);
+
+  useEffect(() => {
+    activeRef.current = stops[active]?.kind === 'project' ? active - 1 : -1;
+  }, [active, stops]);
 
   return (
     <main className="relative min-h-screen bg-[#05070f] text-white">
-      {/* canvas mounts here (Task 5) */}
+      {tier && <WorldCanvas stops={stops} progressRef={progressRef} activeRef={activeRef} tier={tier} />}
       <WorldOverlay active={active} stops={stops} />
       <WorldSections stops={stops} latestPost={latestPost} />
     </main>
