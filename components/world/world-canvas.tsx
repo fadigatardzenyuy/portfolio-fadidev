@@ -8,6 +8,10 @@ import type { Stop } from '@/lib/world/stops';
 import type { Tier } from '@/lib/world/tier';
 import { SkyAndSea } from './scene/sky-and-sea';
 import { CameraRig } from './scene/camera-rig';
+import { Mountain } from './scene/mountain';
+import { Wordmark } from './scene/wordmark';
+import { HubAndLines } from './scene/hub-and-lines';
+import { SUN_DIR } from './scene/shared';
 
 export type WorldCanvasProps = {
   stops: Stop[];
@@ -53,7 +57,16 @@ export default function WorldCanvas({ stops, progressRef, activeRef, tier }: Wor
           }}
         >
           <Suspense fallback={null}>
+            <fog attach="fog" args={['#8a5a62', 70, 380]} />
+            <hemisphereLight args={['#6a4f7c', '#0B1630', 1.1]} />
+            <directionalLight position={[0, 20, 60]} color="#E76F51" intensity={0.6} />
+            <directionalLight position={SUN_DIR.clone().multiplyScalar(200).toArray()} color="#F4A259" intensity={2.4} />
             <SkyAndSea tier={tier} />
+            <Mountain tier={tier} />
+            <Suspense fallback={null}>
+              <Wordmark />
+            </Suspense>
+            <HubAndLines count={stops.length - 2} activeRef={activeRef} />
             <CameraRig stops={stops} progressRef={progressRef} tier={tier} />
           </Suspense>
         </Canvas>
