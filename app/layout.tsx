@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { CommandCenter } from "@/components/command-center";
-import { MobileFAB } from "@/components/mobile-fab";
+import { SiteChrome } from "@/components/site-chrome";
 import { JsonLd } from "@/components/JsonLd";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -125,13 +124,7 @@ export default function RootLayout({
         >
           <LenisProvider>
             <CustomCursor />
-            <div className="aurora-bg">
-              <div className="aurora-mesh" />
-            </div>
-            <div className="noise-overlay" />
-            <CommandCenter />
-            {children}
-            <MobileFAB />
+            <SiteChrome>{children}</SiteChrome>
             <Analytics />
           </LenisProvider>
         </ThemeProvider>
