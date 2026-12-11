@@ -1,9 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import type { Stop } from '@/lib/world/stops';
 import { detectCaps, pickTier, type Tier } from '@/lib/world/tier';
+
+let cachedTier: Tier | null = null;
+const getTier = () => (cachedTier ??= pickTier(detectCaps()));
+const noopSubscribe = () => () => {};
 import { WorldOverlay } from './world-overlay';
 import { WorldSections } from './world-sections';
 import { useScrollProgress } from './use-scroll-progress';
@@ -17,12 +21,9 @@ type Props = {
 
 export function WorldPage({ stops, latestPost }: Props) {
   const { progressRef, active } = useScrollProgress(stops.length);
-  const [tier, setTier] = useState<Tier | null>(null);
+  // null on the server; detected once on the client.
+  const tier = useSyncExternalStore<Tier | null>(noopSubscribe, getTier, () => null);
   const activeRef = useRef(-1);
-
-  useEffect(() => {
-    setTier(pickTier(detectCaps()));
-  }, []);
 
   useEffect(() => {
     activeRef.current = stops[active]?.kind === 'project' ? active - 1 : -1;

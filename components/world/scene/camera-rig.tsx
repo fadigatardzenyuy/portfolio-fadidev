@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { poseAt } from '@/lib/world/camera-path';
@@ -18,12 +18,15 @@ const MAX_POLAR = THREE.MathUtils.degToRad(10);
 
 export function CameraRig({ stops, progressRef, tier }: Props) {
   const { camera, gl } = useThree();
-  const pos = useMemo(() => new THREE.Vector3(...poseAt(progressRef.current, stops).position), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const target = useMemo(() => new THREE.Vector3(...poseAt(progressRef.current, stops).target), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const goalPos = useMemo(() => new THREE.Vector3(), []);
-  const goalTarget = useMemo(() => new THREE.Vector3(), []);
-  const offset = useMemo(() => new THREE.Vector3(), []);
-  const spherical = useMemo(() => new THREE.Spherical(), []);
+  // Scratch objects live in a ref: they are mutated every frame.
+  const scratch = useRef<{
+    pos: THREE.Vector3;
+    target: THREE.Vector3;
+    goalPos: THREE.Vector3;
+    goalTarget: THREE.Vector3;
+    offset: THREE.Vector3;
+    spherical: THREE.Spherical;
+  } | null>(null);
   const orbit = useRef({ az: 0, polar: 0, dragging: false, lastX: 0, lastY: 0 });
   const lastStop = useRef(-1);
 
@@ -57,6 +60,18 @@ export function CameraRig({ stops, progressRef, tier }: Props) {
   }, [gl, tier]);
 
   useFrame((state, dt) => {
+    if (!scratch.current) {
+      const start = poseAt(progressRef.current, stops);
+      scratch.current = {
+        pos: new THREE.Vector3(...start.position),
+        target: new THREE.Vector3(...start.target),
+        goalPos: new THREE.Vector3(),
+        goalTarget: new THREE.Vector3(),
+        offset: new THREE.Vector3(),
+        spherical: new THREE.Spherical(),
+      };
+    }
+    const { pos, target, goalPos, goalTarget, offset, spherical } = scratch.current;
     const k = 1 - Math.pow(0.0001, dt); // frame-rate independent ~0.08 at 60fps
     const pose = poseAt(progressRef.current, stops);
     goalPos.set(...pose.position);
