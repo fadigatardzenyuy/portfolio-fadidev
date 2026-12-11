@@ -49,3 +49,32 @@ describe('WorldOverlay', () => {
     expect(current[0].getAttribute('href')).toBe(`#${PROJECTS[1].slug}`);
   });
 });
+
+describe('WorldOverlay stop links', () => {
+  it('are labelled with human-readable names, not slugs', () => {
+    render(<WorldOverlay active={0} stops={stops} />);
+    const nav = screen.getByRole('list', { name: 'Stops' });
+    const labels = within(nav).getAllByRole('link').map((a) => a.getAttribute('aria-label'));
+    expect(labels).toEqual(['Intro', ...PROJECTS.map((p) => p.title), 'Contact']);
+  });
+
+  it('have a hit area of at least 24px tall', () => {
+    render(<WorldOverlay active={0} stops={stops} />);
+    const nav = screen.getByRole('list', { name: 'Stops' });
+    for (const a of within(nav).getAllByRole('link')) {
+      expect(a.className).toMatch(/\bh-6\b|\bpy-3\b/);
+    }
+  });
+});
+
+describe('WorldOverlay mobile nav', () => {
+  it('keeps Blog and Resume reachable on small screens', () => {
+    render(<WorldOverlay active={0} stops={stops} />);
+    for (const name of ['Blog', 'Resume']) {
+      const visibleOnMobile = screen
+        .getAllByRole('link', { name })
+        .some((a) => !/(^|\s)hidden(\s|$)/.test(a.className));
+      expect(visibleOnMobile).toBe(true);
+    }
+  });
+});

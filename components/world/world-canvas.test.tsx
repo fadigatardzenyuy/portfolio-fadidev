@@ -32,3 +32,18 @@ describe('WorldCanvas', () => {
     expect(container.querySelector('canvas')).toBeNull();
   });
 });
+
+describe('WorldCanvas fallback', () => {
+  it('reports settled when it falls back to the static image, so the loader can hide', async () => {
+    const { waitFor } = await import('@testing-library/react');
+    const onReady = vi.fn();
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    // jsdom has no WebGL, so the renderer fails to build and the boundary catches it.
+    render(
+      <WorldCanvas stops={buildStops([])} progressRef={{ current: 0 }} activeRef={{ current: -1 }} tier="full" onReady={onReady} />,
+    );
+    await waitFor(() => expect(screen.getByAltText('Mount Cameroon at dusk over the Atlantic')).toBeTruthy());
+    expect(onReady).toHaveBeenCalled();
+    spy.mockRestore();
+  });
+});

@@ -12,9 +12,10 @@ const noopSubscribe = () => () => {};
 import { WorldOverlay } from './world-overlay';
 import { WorldSections } from './world-sections';
 import { useScrollProgress } from './use-scroll-progress';
-import { Loader } from './loader';
 
 const WorldCanvas = dynamic(() => import('./world-canvas'), { ssr: false });
+// The loader uses drei's useProgress, which pulls in three.js: keep it out of the first load.
+const Loader = dynamic(() => import('./loader').then((m) => m.Loader), { ssr: false });
 
 type Props = {
   stops: Stop[];

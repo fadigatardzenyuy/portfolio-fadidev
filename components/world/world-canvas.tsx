@@ -1,6 +1,6 @@
 'use client';
 
-import { Component, Suspense, useState, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -38,6 +38,14 @@ export class CanvasErrorBoundary extends Component<{ fallback: ReactNode; childr
   }
 }
 
+/** Tells the page the scene has settled (here: given up), so the loader hides. */
+function Settled({ onSettled }: { onSettled?: () => void }) {
+  useEffect(() => {
+    onSettled?.();
+  }, [onSettled]);
+  return null;
+}
+
 export function StaticFallback() {
   return (
     <div className="fixed inset-0 -z-0">
@@ -66,10 +74,16 @@ function Landmarks({ stops, activeRef, tier, onSelect }: Pick<WorldCanvasProps, 
 
 export default function WorldCanvas({ stops, progressRef, activeRef, tier, onSelect, onReady }: WorldCanvasProps) {
   const [lost, setLost] = useState(false);
-  if (tier === 'static' || lost) return <StaticFallback />;
+  const fallback = (
+    <>
+      <StaticFallback />
+      <Settled onSettled={onReady} />
+    </>
+  );
+  if (tier === 'static' || lost) return fallback;
 
   return (
-    <CanvasErrorBoundary fallback={<StaticFallback />}>
+    <CanvasErrorBoundary fallback={fallback}>
       <div className="fixed inset-0 z-0" style={{ touchAction: 'pan-y' }}>
         <Canvas
           dpr={tier === 'lite' ? [1, 1.5] : [1, 2]}

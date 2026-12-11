@@ -4,10 +4,18 @@ import Link from 'next/link';
 import { useLenis } from 'lenis/react';
 import type { MouseEvent } from 'react';
 import type { Stop } from '@/lib/world/stops';
+import { PROJECTS } from '@/lib/projects';
 
 export const PITCH = 'Abdul Fadiga — UI/UX-focused full-stack developer. Available for roles & freelance.';
 
 export const sectionId = (stop: Stop) => (stop.kind === 'project' ? stop.slug! : stop.kind);
+
+const stopLabel = (stop: Stop) =>
+  stop.kind === 'intro'
+    ? 'Intro'
+    : stop.kind === 'contact'
+      ? 'Contact'
+      : (PROJECTS.find((p) => p.slug === stop.slug)?.title ?? stop.slug!);
 
 type Props = { active: number; stops: Stop[] };
 
@@ -32,6 +40,13 @@ export function WorldOverlay({ active, stops }: Props) {
           <h1 className="mt-3 text-lg font-medium leading-snug text-white md:text-2xl [text-shadow:0_2px_24px_rgba(0,0,0,0.6)]">
             {PITCH}
           </h1>
+          <nav aria-label="Site" className="mt-3 flex gap-5 text-[11px] font-bold uppercase tracking-[0.2em] text-white/70 sm:hidden">
+            {firstProject && (
+              <a href={`#${sectionId(firstProject)}`} onClick={jump(`#${sectionId(firstProject)}`)}>Work</a>
+            )}
+            <Link href="/blog">Blog</Link>
+            <Link href="/resume">Resume</Link>
+          </nav>
         </div>
         <nav className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.2em] md:gap-7 md:text-xs">
           {firstProject && (
@@ -51,16 +66,21 @@ export function WorldOverlay({ active, stops }: Props) {
         </nav>
       </header>
 
-      <ol className="pointer-events-auto absolute z-10 right-4 top-1/2 flex -translate-y-1/2 flex-col gap-3 md:right-8" aria-label="Stops">
+      <ol className="pointer-events-auto absolute z-10 right-4 top-1/2 flex -translate-y-1/2 flex-col md:right-8" aria-label="Stops">
         {stops.map((stop, i) => (
           <li key={stop.id}>
             <a
               href={`#${sectionId(stop)}`}
               onClick={jump(`#${sectionId(stop)}`)}
               aria-current={i === active ? 'step' : undefined}
-              aria-label={stop.kind === 'project' ? stop.slug : stop.kind}
-              className={`block h-[2px] transition-all ${i === active ? 'w-8 bg-white' : 'w-4 bg-white/40 hover:bg-white/70'}`}
-            />
+              aria-label={stopLabel(stop)}
+              title={stopLabel(stop)}
+              className="group flex h-6 w-10 items-center justify-end"
+            >
+              <span
+                className={`block h-[2px] transition-all ${i === active ? 'w-8 bg-white' : 'w-4 bg-white/40 group-hover:bg-white/70'}`}
+              />
+            </a>
           </li>
         ))}
       </ol>
