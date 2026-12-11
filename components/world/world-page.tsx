@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLenis } from 'lenis/react';
 import dynamic from 'next/dynamic';
 import type { Stop } from '@/lib/world/stops';
@@ -12,6 +12,7 @@ const noopSubscribe = () => () => {};
 import { WorldOverlay } from './world-overlay';
 import { WorldSections } from './world-sections';
 import { useScrollProgress } from './use-scroll-progress';
+import { Loader } from './loader';
 
 const WorldCanvas = dynamic(() => import('./world-canvas'), { ssr: false });
 
@@ -25,6 +26,8 @@ export function WorldPage({ stops, latestPost }: Props) {
   // null on the server; detected once on the client.
   const tier = useSyncExternalStore<Tier | null>(noopSubscribe, getTier, () => null);
   const activeRef = useRef(-1);
+  const [ready, setReady] = useState(false);
+  const markReady = useCallback(() => setReady(true), []);
   const lenis = useLenis();
   const goTo = useCallback(
     (slug: string) => {
@@ -40,7 +43,8 @@ export function WorldPage({ stops, latestPost }: Props) {
 
   return (
     <main className="relative min-h-screen bg-[#05070f] text-white">
-      {tier && <WorldCanvas stops={stops} progressRef={progressRef} activeRef={activeRef} tier={tier} onSelect={goTo} />}
+      {tier && <WorldCanvas stops={stops} progressRef={progressRef} activeRef={activeRef} tier={tier} onSelect={goTo} onReady={markReady} />}
+      {tier && tier !== 'static' && <Loader ready={ready} />}
       <WorldOverlay active={active} stops={stops} />
       <WorldSections stops={stops} latestPost={latestPost} />
     </main>

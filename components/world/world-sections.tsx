@@ -18,7 +18,7 @@ export function WorldSections({ stops, latestPost }: Props) {
       {stops.map((stop) => {
         if (stop.kind === 'intro') {
           return (
-            <section key={stop.id} id="intro" className="flex min-h-[120vh] items-end px-5 pb-24 md:px-10">
+            <section key={stop.id} id="intro" className="flex min-h-[120vh] items-end px-5 pb-6 md:px-10 md:pb-24">
               <p className="text-xs uppercase tracking-[0.3em] text-white/60">Scroll to cross the bay ↓</p>
             </section>
           );
@@ -28,7 +28,7 @@ export function WorldSections({ stops, latestPost }: Props) {
           const p = PROJECTS.find((x) => x.slug === stop.slug);
           if (!p) return null;
           return (
-            <section key={stop.id} id={p.slug} className="flex min-h-[120vh] items-end px-5 pb-24 md:px-10">
+            <section key={stop.id} id={p.slug} className="flex min-h-[120vh] items-end px-5 pb-6 md:px-10 md:pb-24">
               <article className={card}>
                 <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#a5a7fb]">
                   {String(stop.index).padStart(2, '0')} · {p.category} · {p.status}

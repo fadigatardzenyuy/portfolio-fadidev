@@ -44,7 +44,7 @@ export function WorldOverlay({ active, stops }: Props) {
           <a
             href="#contact"
             onClick={jump('#contact')}
-            className="rounded-full bg-[#6366F1] px-4 py-2 text-white shadow-[0_0_30px_rgba(99,102,241,0.5)] transition hover:bg-[#7c7ff5]"
+            className="whitespace-nowrap rounded-full bg-[#6366F1] px-4 py-2 text-white shadow-[0_0_30px_rgba(99,102,241,0.5)] transition hover:bg-[#7c7ff5]"
           >
             Hire me
           </a>

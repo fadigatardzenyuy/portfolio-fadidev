@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { poseAt } from '@/lib/world/camera-path';
+import { fovForAspect, poseAt } from '@/lib/world/camera-path';
 import type { Stop } from '@/lib/world/stops';
 import type { Tier } from '@/lib/world/tier';
 
@@ -17,7 +17,7 @@ const MAX_AZIMUTH = THREE.MathUtils.degToRad(25);
 const MAX_POLAR = THREE.MathUtils.degToRad(10);
 
 export function CameraRig({ stops, progressRef, tier }: Props) {
-  const { camera, gl } = useThree();
+  const { gl } = useThree();
   // Scratch objects live in a ref: they are mutated every frame.
   const scratch = useRef<{
     pos: THREE.Vector3;
@@ -73,7 +73,15 @@ export function CameraRig({ stops, progressRef, tier }: Props) {
     }
     const { pos, target, goalPos, goalTarget, offset, spherical } = scratch.current;
     const k = 1 - Math.pow(0.0001, dt); // frame-rate independent ~0.08 at 60fps
-    const pose = poseAt(progressRef.current, stops);
+    const aspect = state.size.width / state.size.height;
+    const portrait = aspect < 0.9;
+    const cam = state.camera as THREE.PerspectiveCamera;
+    const fov = fovForAspect(aspect);
+    if (Math.abs(cam.fov - fov) > 0.01) {
+      cam.fov = fov;
+      cam.updateProjectionMatrix();
+    }
+    const pose = poseAt(progressRef.current, stops, { portrait });
     goalPos.set(...pose.position);
     goalTarget.set(...pose.target);
 
@@ -102,8 +110,8 @@ export function CameraRig({ stops, progressRef, tier }: Props) {
     spherical.phi = THREE.MathUtils.clamp(spherical.phi + o.polar, 0.2, Math.PI / 2 - 0.02);
     offset.setFromSpherical(spherical);
 
-    camera.position.copy(target).add(offset);
-    camera.lookAt(target);
+    cam.position.copy(target).add(offset);
+    cam.lookAt(target);
   });
 
   return null;

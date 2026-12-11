@@ -13,6 +13,7 @@ import { Wordmark } from './scene/wordmark';
 import { HubAndLines } from './scene/hub-and-lines';
 import { SUN_DIR } from './scene/shared';
 import { landmarkFor } from './scene/landmarks';
+import { Effects } from './scene/effects';
 import { landmarkPosition } from '@/lib/world/camera-path';
 
 export type WorldCanvasProps = {
@@ -23,6 +24,8 @@ export type WorldCanvasProps = {
   tier: Tier;
   /** Called with a project slug when its landmark is clicked. */
   onSelect?: (slug: string) => void;
+  /** Called once the first frame has rendered. */
+  onReady?: () => void;
 };
 
 export class CanvasErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
@@ -61,7 +64,7 @@ function Landmarks({ stops, activeRef, tier, onSelect }: Pick<WorldCanvasProps, 
   );
 }
 
-export default function WorldCanvas({ stops, progressRef, activeRef, tier, onSelect }: WorldCanvasProps) {
+export default function WorldCanvas({ stops, progressRef, activeRef, tier, onSelect, onReady }: WorldCanvasProps) {
   const [lost, setLost] = useState(false);
   if (tier === 'static' || lost) return <StaticFallback />;
 
@@ -75,6 +78,7 @@ export default function WorldCanvas({ stops, progressRef, activeRef, tier, onSel
           onCreated={({ gl }) => {
             gl.toneMapping = THREE.ACESFilmicToneMapping;
             gl.domElement.addEventListener('webglcontextlost', () => setLost(true));
+            requestAnimationFrame(() => onReady?.());
           }}
         >
           <Suspense fallback={null}>
@@ -90,6 +94,7 @@ export default function WorldCanvas({ stops, progressRef, activeRef, tier, onSel
             </Suspense>
             <HubAndLines count={stops.length - 2} activeRef={activeRef} />
             <Landmarks stops={stops} activeRef={activeRef} tier={tier} onSelect={onSelect} />
+            {tier === 'full' && <Effects />}
             <CameraRig stops={stops} progressRef={progressRef} tier={tier} />
           </Suspense>
         </Canvas>

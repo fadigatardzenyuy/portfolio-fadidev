@@ -21,8 +21,13 @@ export function landmarkPosition(i: number, n: number): Vec3 {
   return [LANDMARK_RADIUS * Math.sin(angle), 0, -LANDMARK_RADIUS * Math.cos(angle)];
 }
 
+export type FramingOptions = { portrait?: boolean };
+
+/** How far below the landmark to aim on portrait screens (lifts it above the card). */
+const PORTRAIT_TARGET_DROP = 6;
+
 /** n = number of project stops. */
-export function poseForStop(stop: Stop, n: number): CameraPose {
+export function poseForStop(stop: Stop, n: number, opts: FramingOptions = {}): CameraPose {
   if (stop.kind === 'intro') return INTRO_POSE;
   if (stop.kind === 'contact') return CONTACT_POSE;
   const [x, , z] = landmarkPosition(stop.index - 1, n);
@@ -30,9 +35,11 @@ export function poseForStop(stop: Stop, n: number): CameraPose {
   const dz = z / LANDMARK_RADIUS;
   const rightX = -dz; // screen-right when looking outward
   const rightZ = dx;
+  const offset = opts.portrait ? 0 : FRAME_OFFSET;
+  const targetY = opts.portrait ? TARGET_HEIGHT - PORTRAIT_TARGET_DROP : TARGET_HEIGHT;
   return {
     position: [x - dx * CAMERA_DISTANCE, CAMERA_HEIGHT, z - dz * CAMERA_DISTANCE],
-    target: [x - rightX * FRAME_OFFSET, TARGET_HEIGHT, z - rightZ * FRAME_OFFSET],
+    target: [x - rightX * offset, targetY, z - rightZ * offset],
   };
 }
 
@@ -43,13 +50,25 @@ const lerp3 = (a: Vec3, b: Vec3, t: number): Vec3 => [
   a[2] + (b[2] - a[2]) * t,
 ];
 
-export function poseAt(progress: number, stops: Stop[]): CameraPose {
+export function poseAt(progress: number, stops: Stop[], opts: FramingOptions = {}): CameraPose {
   const n = stops.length - 2;
   if (stops.length < 2) return INTRO_POSE;
   const scaled = clampProgress(progress) * (stops.length - 1);
   const i = Math.min(Math.floor(scaled), stops.length - 2);
   const t = smoothstep(scaled - i);
-  const a = poseForStop(stops[i], n);
-  const b = poseForStop(stops[i + 1], n);
+  const a = poseForStop(stops[i], n, opts);
+  const b = poseForStop(stops[i + 1], n, opts);
   return { position: lerp3(a.position, b.position, t), target: lerp3(a.target, b.target, t) };
+}
+
+const BASE_FOV = 45;
+const BASE_ASPECT = 16 / 10;
+const MAX_FOV = 75;
+
+/** Keep the desktop's horizontal field of view on narrow screens, within 45°..75° vertical. */
+export function fovForAspect(aspect: number): number {
+  const deg = Math.PI / 180;
+  const hHalf = Math.atan(Math.tan((BASE_FOV / 2) * deg) * BASE_ASPECT);
+  const v = (2 * Math.atan(Math.tan(hHalf) / aspect)) / deg;
+  return Math.min(MAX_FOV, Math.max(BASE_FOV, v));
 }
