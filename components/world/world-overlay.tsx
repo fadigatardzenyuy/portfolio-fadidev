@@ -23,7 +23,8 @@ export function WorldOverlay({ active, stops }: Props) {
 
   return (
     <div data-world-overlay className="pointer-events-none fixed inset-0 z-20">
-      <header className="pointer-events-auto flex items-start justify-between gap-6 px-5 pt-5 md:px-10 md:pt-8">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-black/45 to-transparent" />
+      <header className="pointer-events-auto relative flex items-start justify-between gap-6 px-5 pt-5 md:px-10 md:pt-8">
         <div className="max-w-md">
           <Link href="/" className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60 hover:text-white">
             FadidevStudio
@@ -50,7 +51,7 @@ export function WorldOverlay({ active, stops }: Props) {
         </nav>
       </header>
 
-      <ol className="pointer-events-auto absolute right-4 top-1/2 flex -translate-y-1/2 flex-col gap-3 md:right-8" aria-label="Stops">
+      <ol className="pointer-events-auto absolute z-10 right-4 top-1/2 flex -translate-y-1/2 flex-col gap-3 md:right-8" aria-label="Stops">
         {stops.map((stop, i) => (
           <li key={stop.id}>
             <a

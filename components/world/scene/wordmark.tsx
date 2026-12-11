@@ -5,7 +5,7 @@ import { Text } from '@react-three/drei';
 const FONT = '/world/fonts/anton.ttf';
 const common = {
   font: FONT,
-  fontSize: 5.2,
+  fontSize: 4.2,
   letterSpacing: 0.04,
   anchorX: 'center' as const,
   anchorY: 'bottom' as const,
@@ -14,7 +14,7 @@ const common = {
 /** FADIDEV standing on the water, with a soft reflection beneath. */
 export function Wordmark() {
   return (
-    <group position={[0, 0.2, -8]}>
+    <group position={[0, 0.2, 13]}>
       <Text {...common}>
         FADIDEV
         <meshBasicMaterial color="#fff1e6" toneMapped={false} />

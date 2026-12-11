@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useLenis } from 'lenis/react';
 import dynamic from 'next/dynamic';
 import type { Stop } from '@/lib/world/stops';
 import { detectCaps, pickTier, type Tier } from '@/lib/world/tier';
@@ -24,6 +25,14 @@ export function WorldPage({ stops, latestPost }: Props) {
   // null on the server; detected once on the client.
   const tier = useSyncExternalStore<Tier | null>(noopSubscribe, getTier, () => null);
   const activeRef = useRef(-1);
+  const lenis = useLenis();
+  const goTo = useCallback(
+    (slug: string) => {
+      if (lenis) lenis.scrollTo(`#${slug}`, { duration: 1.6 });
+      else document.getElementById(slug)?.scrollIntoView({ behavior: 'smooth' });
+    },
+    [lenis],
+  );
 
   useEffect(() => {
     activeRef.current = stops[active]?.kind === 'project' ? active - 1 : -1;
@@ -31,7 +40,7 @@ export function WorldPage({ stops, latestPost }: Props) {
 
   return (
     <main className="relative min-h-screen bg-[#05070f] text-white">
-      {tier && <WorldCanvas stops={stops} progressRef={progressRef} activeRef={activeRef} tier={tier} />}
+      {tier && <WorldCanvas stops={stops} progressRef={progressRef} activeRef={activeRef} tier={tier} onSelect={goTo} />}
       <WorldOverlay active={active} stops={stops} />
       <WorldSections stops={stops} latestPost={latestPost} />
     </main>

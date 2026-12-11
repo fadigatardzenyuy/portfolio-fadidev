@@ -12,6 +12,8 @@ import { Mountain } from './scene/mountain';
 import { Wordmark } from './scene/wordmark';
 import { HubAndLines } from './scene/hub-and-lines';
 import { SUN_DIR } from './scene/shared';
+import { landmarkFor } from './scene/landmarks';
+import { landmarkPosition } from '@/lib/world/camera-path';
 
 export type WorldCanvasProps = {
   stops: Stop[];
@@ -19,6 +21,8 @@ export type WorldCanvasProps = {
   /** Index of the active project (0-based), or -1 at intro/contact. */
   activeRef: { current: number };
   tier: Tier;
+  /** Called with a project slug when its landmark is clicked. */
+  onSelect?: (slug: string) => void;
 };
 
 export class CanvasErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
@@ -40,7 +44,24 @@ export function StaticFallback() {
   );
 }
 
-export default function WorldCanvas({ stops, progressRef, activeRef, tier }: WorldCanvasProps) {
+function Landmarks({ stops, activeRef, tier, onSelect }: Pick<WorldCanvasProps, 'stops' | 'activeRef' | 'tier' | 'onSelect'>) {
+  const projects = stops.filter((s) => s.kind === 'project');
+  return (
+    <>
+      {projects.map((stop, i) => {
+        const Landmark = landmarkFor(stop.slug!);
+        const [x, y, z] = landmarkPosition(i, projects.length);
+        return (
+          <group key={stop.id} position={[x, y, z]} rotation-y={Math.atan2(-x, -z)}>
+            <Landmark index={i} activeRef={activeRef} tier={tier} onSelect={() => onSelect?.(stop.slug!)} />
+          </group>
+        );
+      })}
+    </>
+  );
+}
+
+export default function WorldCanvas({ stops, progressRef, activeRef, tier, onSelect }: WorldCanvasProps) {
   const [lost, setLost] = useState(false);
   if (tier === 'static' || lost) return <StaticFallback />;
 
@@ -58,6 +79,7 @@ export default function WorldCanvas({ stops, progressRef, activeRef, tier }: Wor
         >
           <Suspense fallback={null}>
             <fog attach="fog" args={['#8a5a62', 70, 380]} />
+            <ambientLight color="#b08aa0" intensity={0.55} />
             <hemisphereLight args={['#6a4f7c', '#0B1630', 1.1]} />
             <directionalLight position={[0, 20, 60]} color="#E76F51" intensity={0.6} />
             <directionalLight position={SUN_DIR.clone().multiplyScalar(200).toArray()} color="#F4A259" intensity={2.4} />
@@ -67,6 +89,7 @@ export default function WorldCanvas({ stops, progressRef, activeRef, tier }: Wor
               <Wordmark />
             </Suspense>
             <HubAndLines count={stops.length - 2} activeRef={activeRef} />
+            <Landmarks stops={stops} activeRef={activeRef} tier={tier} onSelect={onSelect} />
             <CameraRig stops={stops} progressRef={progressRef} tier={tier} />
           </Suspense>
         </Canvas>
