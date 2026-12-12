@@ -1,0 +1,67 @@
+/** Single source for who Abdul is: used by the homepage, badge, nav and footer. */
+
+export const PITCH = 'Abdul Fadiga — UI/UX-focused full-stack developer. Available for roles & freelance.';
+
+export const BADGE = {
+  name: 'Abdul Fadiga',
+  role: 'UI/UX Engineer & Full-Stack Developer',
+  studio: 'FadidevStudio',
+  availability: 'Available for roles & freelance',
+  email: 'fadidevstudio@gmail.com',
+  location: 'Bamenda, Cameroon',
+} as const;
+
+export const BIO =
+  "I care as much about how something looks and feels as how it's built. Right now that means leading frontend at SEED and running community work at GDG.";
+
+export type Experience = { role: string; org: string; period: string; summary: string };
+
+export const EXPERIENCE: Experience[] = [
+  {
+    role: 'Web Department Lead',
+    org: 'SEED — Skills Enhancement and Empowerment through Digitalization',
+    period: 'Aug 2024 – Present',
+    summary:
+      'Delivered 5+ production web applications on schedule by managing sprint planning and end-to-end development in React, Next.js, and TypeScript.',
+  },
+  {
+    role: 'Web Lead',
+    org: 'GDG On Campus Bamenda',
+    period: 'Oct 2025 – Present',
+    summary:
+      'Achieved a 90% project completion rate across community-led builds by training and mentoring 30+ developers in modern web development with Next.js and Node.js.',
+  },
+];
+
+export const SKILLS: string[] = ["React","Next.js","Tailwind","TypeScript","Supabase","Framer","Figma","Node.js","PostgreSQL","Git"];
+
+export type Testimonial = { name: string; role: string; comment: string; initials: string };
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    "name": "Vivian Tangem",
+    "role": "Tech Lead · SEED",
+    "comment": "Abdul consistently delivers beyond expectations. His ability to translate complex requirements into clean, functional interfaces sets him apart. The frontend architecture on our platform has held up under real user load — a direct result of his engineering discipline.",
+    "initials": "VT"
+  },
+  {
+    "name": "Nkeng Stephane",
+    "role": "Web Lead · GDG On Campus Bamenda",
+    "comment": "Working with Abdul on our developer community initiatives has been outstanding. He brings a rare combination of design sensibility and backend understanding. Our workshop platforms went from concept to production in record time.",
+    "initials": "NS"
+  },
+  {
+    "name": "Bongfen Eric",
+    "role": "Founder · StartupCMR",
+    "comment": "We hired Abdul to rebuild our product from scratch. He asked the right questions upfront, challenged assumptions that would have caused issues later, and shipped a polished product we're proud to show clients. Will work with him again.",
+    "initials": "BE"
+  }
+];
+
+export const CONTACT = { email: 'fadidevstudio@gmail.com' } as const;
+
+export const SOCIALS = [
+  { label: 'GitHub', href: 'https://github.com/fadigatardzenyuy' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abdul-fadiga-775a5a284/' },
+  { label: 'X', href: 'https://x.com/fadidev' },
+] as const;
