@@ -5,6 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Command, X, ArrowRight, FileText, Layout, Mail, Github, Linkedin, ClipboardCopy, ScrollText } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
+const OPEN_EVENT = 'command-center:open';
+
+/** Opens the command menu from anywhere (the nav's ⌘K button). */
+export function openCommandCenter() {
+    window.dispatchEvent(new CustomEvent(OPEN_EVENT));
+}
+
 export function CommandCenter() {
     const [isOpen, setIsOpen] = React.useState(false);
     const [query, setQuery] = React.useState('');
@@ -22,8 +29,13 @@ export function CommandCenter() {
             }
         };
 
+        const open = () => setIsOpen(true);
         document.addEventListener('keydown', down);
-        return () => document.removeEventListener('keydown', down);
+        window.addEventListener(OPEN_EVENT, open);
+        return () => {
+            document.removeEventListener('keydown', down);
+            window.removeEventListener(OPEN_EVENT, open);
+        };
     }, []);
 
     const actions = [
@@ -61,17 +73,6 @@ export function CommandCenter() {
 
     return (
         <>
-            <motion.button
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                onClick={() => setIsOpen(true)}
-                className="hidden md:flex fixed bottom-12 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-[#0a0a0a]/80 border border-white/10 backdrop-blur-xl rounded-full items-center gap-4 group hover:bg-white/10 transition-all cursor-pointer shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
-            >
-                <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-black opacity-40 uppercase tracking-tighter">
-                    <Command className="h-2.5 w-2.5" /> K
-                </div>
-                <span className="text-[11px] font-bold uppercase tracking-widest opacity-40 group-hover:opacity-80 transition-opacity">Command Center</span>
-            </motion.button>
 
             <AnimatePresence>
                 {isOpen && (
