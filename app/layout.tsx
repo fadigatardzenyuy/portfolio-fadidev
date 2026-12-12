@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteChrome } from "@/components/site-chrome";
 import { JsonLd } from "@/components/JsonLd";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const interTight = Inter_Tight({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-inter-tight" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fadidev-studio.vercel.app"),
@@ -70,7 +72,6 @@ export const viewport: Viewport = {
 };
 
 import { LenisProvider } from "@/components/lenis-provider";
-import { CustomCursor } from "@/components/custom-cursor";
 import { Analytics } from "@vercel/analytics/react";
 
 export default function RootLayout({
@@ -79,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${jetbrains.variable}`}>
       <head>
         <JsonLd
           data={{
@@ -115,7 +116,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} antialiased`}>
+      <body className="font-sans bg-desk text-ink antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -123,7 +124,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <LenisProvider>
-            <CustomCursor />
             <SiteChrome>{children}</SiteChrome>
             <Analytics />
           </LenisProvider>

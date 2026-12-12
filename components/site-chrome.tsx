@@ -2,18 +2,14 @@
 
 import type { ReactNode } from 'react';
 import { CommandCenter } from '@/components/command-center';
-import { MobileFAB } from '@/components/mobile-fab';
+import { DeskSurface } from '@/components/desk/desk-surface';
 
 export function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <>
-      <div className="aurora-bg">
-        <div className="aurora-mesh" />
-      </div>
-      <div className="noise-overlay" />
+      <DeskSurface />
       <CommandCenter />
       {children}
-      <MobileFAB />
     </>
   );
 }
