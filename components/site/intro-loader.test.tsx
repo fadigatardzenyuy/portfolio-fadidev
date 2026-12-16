@@ -31,3 +31,15 @@ it('can be skipped with a click', () => {
   fireEvent.click(container.querySelector('[data-intro]') as Element);
   expect(sessionStorage.getItem('intro-seen')).toBe('1');
 });
+
+it('cycles a status word while loading, on a dark screen', () => {
+  vi.useFakeTimers();
+  const { container } = render(<IntroLoader />);
+  const intro = container.querySelector('[data-intro]') as HTMLElement;
+  expect(intro.className).toMatch(/bg-ink/);
+  const word = () => container.querySelector('[data-intro-word]')?.textContent;
+  const first = word();
+  expect(first).toBe('Discover');
+  act(() => vi.advanceTimersByTime(400));
+  expect(word()).not.toBe(first);
+});

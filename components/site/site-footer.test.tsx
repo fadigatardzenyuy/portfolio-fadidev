@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { SiteFooter } from './site-footer';
 
@@ -12,9 +12,16 @@ it('leads with the email and availability, and hides when printing', () => {
   expect((container.querySelector('footer') as HTMLElement).className).toMatch(/print:hidden/);
 });
 
+it('has Site, Services and Follow columns', () => {
+  render(<SiteFooter />);
+  for (const name of ['Site', 'Services', 'Follow']) expect(screen.getByRole('navigation', { name })).toBeTruthy();
+  expect(within(screen.getByRole('navigation', { name: 'Services' })).getAllByRole('link')).toHaveLength(5);
+});
+
 it('ends with the giant name wordmark, hidden from screen readers', () => {
   const { container } = render(<SiteFooter />);
   const mark = container.querySelector('[data-wordmark]') as HTMLElement;
   expect(mark.textContent).toBe('Abdul');
   expect(mark.getAttribute('aria-hidden')).toBe('true');
+  expect(mark.className).toMatch(/font-display/);
 });

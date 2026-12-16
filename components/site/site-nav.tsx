@@ -2,37 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useLenis } from 'lenis/react';
-import { useEffect, useState, useSyncExternalStore, type MouseEvent } from 'react';
-import { ArrowRight, Command } from 'lucide-react';
-import { NAV_ITEMS, activeNavId, navHref } from '@/lib/nav';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { ArrowRight, ChevronDown, Command } from 'lucide-react';
+import { NAV_ITEMS, activeNavId } from '@/lib/nav';
+import { BADGE, CONTACT } from '@/lib/profile';
+import { SERVICES } from '@/lib/services';
 import { openCommandCenter } from '@/components/command-center';
-
-const HOME_SECTIONS = ['about', 'contact'];
-const CTA = { id: 'contact' as const, label: 'Start a project', href: '/#contact' };
-
-/** Which homepage section (about/contact) is on screen, or null. */
-function useHomeSection(enabled: boolean): string | null {
-  const [section, setSection] = useState<string | null>(null);
-  useEffect(() => {
-    if (!enabled || typeof IntersectionObserver === 'undefined') return;
-    const els = HOME_SECTIONS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const visible = new Set<string>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) visible.add(e.target.id);
-          else visible.delete(e.target.id);
-        }
-        setSection([...HOME_SECTIONS].reverse().find((id) => visible.has(id)) ?? null);
-      },
-      { rootMargin: '-40% 0px -40% 0px' },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [enabled]);
-  return enabled ? section : null;
-}
 
 const subscribeScroll = (cb: () => void) => {
   window.addEventListener('scroll', cb, { passive: true });
@@ -41,20 +16,68 @@ const subscribeScroll = (cb: () => void) => {
 /** True once the homepage hero (which has its own nav) is mostly scrolled past. */
 const pastHero = () => window.scrollY > window.innerHeight * 0.6;
 
+function ServicesMenu({ current, tab }: { current: boolean; tab: number }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative" onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="services-menu"
+        tabIndex={tab}
+        onClick={() => setOpen((o) => !o)}
+        onMouseEnter={() => setOpen(true)}
+        className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors min-[380px]:px-3 md:px-4 ${
+          current ? 'bg-paper-dark text-ink' : 'text-ink hover:bg-paper'
+        }`}
+      >
+        Services
+        <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="absolute left-1/2 top-full z-10 w-64 -translate-x-1/2 pt-2">
+          <ul id="services-menu" aria-label="Services" className="rounded-2xl border border-hairline bg-white p-2 shadow-[0_16px_40px_-16px_rgba(20,55,43,0.35)]">
+            {SERVICES.map((s, i) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/services#${s.slug}`}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink hover:bg-paper"
+                >
+                  <span className="font-mono text-[11px] text-muted">{String(i + 1).padStart(2, '0')}</span>
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SiteNav() {
   const pathname = usePathname() ?? '/';
   const isHome = pathname === '/';
-  const lenis = useLenis();
   const scrolled = useSyncExternalStore(subscribeScroll, pastHero, () => false);
-  const active = activeNavId(pathname, useHomeSection(isHome));
+  const active = activeNavId(pathname);
   const visible = !isHome || scrolled;
-  const ctaHref = navHref(CTA, pathname);
-
-  const onAnchor = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (!href.startsWith('#') || !lenis) return;
-    e.preventDefault();
-    lenis.scrollTo(href, { offset: -24 });
-  };
+  const tab = visible ? 0 : -1;
 
   return (
     <header
@@ -64,28 +87,37 @@ export function SiteNav() {
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       }`}
     >
-      <Link href="/" className="hidden font-display text-xl font-bold tracking-tight text-ink sm:block" tabIndex={visible ? 0 : -1}>
-        Abdul
-      </Link>
+      <div className="flex items-center gap-10">
+        <Link href="/" tabIndex={tab} className="hidden font-display text-[22px] font-bold tracking-[-0.04em] text-ink sm:block">
+          Abdul
+        </Link>
+        {!isHome && (
+          <div className="hidden text-[13px] leading-tight text-ink xl:block">
+            <p className="flex items-center gap-2">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#7fae0f]" />
+              {BADGE.availability}
+            </p>
+            <a href={`mailto:${CONTACT.email}`} tabIndex={tab} className="text-muted hover:text-ink">
+              {CONTACT.email}
+            </a>
+          </div>
+        )}
+      </div>
 
       <div className="flex min-w-0 items-center gap-1 rounded-full border border-hairline bg-white/90 p-1 shadow-[0_8px_24px_-12px_rgba(20,55,43,0.35)] backdrop-blur">
-        <nav aria-label="Main" className="hide-scrollbar flex min-w-0 items-center overflow-x-auto">
+        <nav aria-label="Main" className="flex min-w-0 items-center">
           {NAV_ITEMS.map((item) => {
-            const href = navHref(item, pathname);
             const current = active === item.id;
+            if (item.id === 'services') return <ServicesMenu key={item.id} current={current} tab={tab} />;
             return (
               <Link
                 key={item.id}
-                href={href}
-                tabIndex={visible ? 0 : -1}
-                onClick={(e) => onAnchor(e, href)}
+                href={item.href}
+                tabIndex={tab}
                 aria-current={current ? 'page' : undefined}
                 className={`shrink-0 rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors min-[380px]:px-3 md:px-4 ${
-                  // On small phones the round CTA already goes to #contact.
                   item.id === 'contact' ? 'max-sm:hidden ' : ''
-                }${
-                  current ? 'bg-forest text-paper' : 'text-ink hover:bg-paper'
-                }`}
+                }${current ? 'bg-paper-dark text-ink' : 'text-ink hover:bg-paper'}`}
               >
                 {item.label}
               </Link>
@@ -95,18 +127,17 @@ export function SiteNav() {
         <button
           type="button"
           onClick={openCommandCenter}
-          tabIndex={visible ? 0 : -1}
+          tabIndex={tab}
           aria-label="Open command menu"
-          className="hidden shrink-0 items-center gap-1 rounded-full px-3 py-2 font-mono text-[11px] text-muted transition hover:bg-paper hover:text-ink md:flex"
+          className="hidden shrink-0 items-center gap-1 rounded-full px-3 py-2 font-mono text-[11px] text-muted transition hover:bg-paper hover:text-ink lg:flex"
         >
           <Command className="h-3 w-3" aria-hidden="true" />K
         </button>
       </div>
 
       <Link
-        href={ctaHref}
-        tabIndex={visible ? 0 : -1}
-        onClick={(e) => onAnchor(e, ctaHref)}
+        href="/contact"
+        tabIndex={tab}
         aria-label="Start a project"
         className="group flex shrink-0 items-center gap-3 rounded-full bg-forest p-1 text-sm font-semibold text-paper transition hover:bg-ink md:pl-5"
       >

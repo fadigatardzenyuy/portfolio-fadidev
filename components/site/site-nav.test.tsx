@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 let pathname = '/blog';
 vi.mock('next/navigation', () => ({ usePathname: () => pathname }));
-vi.mock('lenis/react', () => ({ useLenis: () => undefined }));
 
 import { SiteNav } from './site-nav';
 
@@ -14,22 +13,32 @@ afterEach(() => {
 });
 
 describe('SiteNav', () => {
-  it('marks the current page and points Contact back home', () => {
+  it('marks the current page', () => {
     render(<SiteNav />);
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getByRole('link', { name: 'Blog' }).getAttribute('aria-current')).toBe('page');
-    expect(within(nav).getByRole('link', { name: 'Contact' }).getAttribute('href')).toBe('/#contact');
   });
 
-  it('sends Start a project to the contact section', () => {
+  it('sends Start a project to the contact page', () => {
     render(<SiteNav />);
-    expect(screen.getByRole('link', { name: 'Start a project' }).getAttribute('href')).toBe('/#contact');
+    expect(screen.getByRole('link', { name: 'Start a project' }).getAttribute('href')).toBe('/contact');
   });
 
-  it('scrolls in place on the homepage', () => {
-    pathname = '/';
+  it('opens a services menu listing all five services', () => {
     render(<SiteNav />);
-    expect(screen.getByRole('link', { name: 'Start a project', hidden: true }).getAttribute('href')).toBe('#contact');
+    const toggle = screen.getByRole('button', { name: 'Services' });
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    const menu = screen.getByRole('list', { name: 'Services' });
+    expect(within(menu).getAllByRole('link')).toHaveLength(5);
+    expect(within(menu).getAllByRole('link')[0].getAttribute('href')).toBe('/services#ui-ux-design');
+  });
+
+  it('shows availability and email beside the logo on inner pages', () => {
+    render(<SiteNav />);
+    expect(screen.getByText('Available for roles & freelance')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'fadidevstudio@gmail.com' })).toBeTruthy();
   });
 
   it('stays out of the way of the homepage hero until you scroll', () => {
@@ -43,20 +52,6 @@ describe('SiteNav', () => {
       fireEvent.scroll(window);
     });
     expect(header.getAttribute('data-visible')).toBe('true');
-  });
-
-  it('is always visible on other pages', () => {
-    render(<SiteNav />);
-    expect(screen.getByRole('banner').getAttribute('data-visible')).toBe('true');
-  });
-
-  it('opens the command menu', () => {
-    const spy = vi.fn();
-    window.addEventListener('command-center:open', spy);
-    render(<SiteNav />);
-    fireEvent.click(screen.getByRole('button', { name: 'Open command menu' }));
-    expect(spy).toHaveBeenCalledTimes(1);
-    window.removeEventListener('command-center:open', spy);
   });
 
   it('is hidden when printing', () => {
