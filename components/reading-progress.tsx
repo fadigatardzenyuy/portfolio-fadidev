@@ -1,35 +1,24 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+import { readingProgress } from '@/lib/reading';
 
+const subscribe = (cb: () => void) => {
+  window.addEventListener('scroll', cb, { passive: true });
+  window.addEventListener('resize', cb);
+  return () => {
+    window.removeEventListener('scroll', cb);
+    window.removeEventListener('resize', cb);
+  };
+};
+const read = () => readingProgress(window.scrollY, document.documentElement.scrollHeight, window.innerHeight);
+
+/** Thin forest bar across the top showing how far through the article you are. */
 export function ReadingProgress() {
-    const [completion, setCompletion] = useState(0);
-    const [hasMounted, setHasMounted] = useState(false);
-
-    useEffect(() => {
-        setHasMounted(true);
-        const updateScroll = () => {
-            const currentProgress = window.scrollY;
-            const scrollHeight = document.body.scrollHeight - window.innerHeight;
-            if (scrollHeight) {
-                setCompletion(
-                    Number((currentProgress / scrollHeight).toFixed(2)) * 100
-                );
-            }
-        };
-
-        window.addEventListener('scroll', updateScroll);
-        return () => window.removeEventListener('scroll', updateScroll);
-    }, []);
-
-    if (!hasMounted) return null;
-
-    return (
-        <div className="fixed top-0 left-0 right-0 z-[100] h-1 bg-white/10 pointer-events-none">
-            <div
-                className="h-full bg-primary transition-all duration-150 ease-out"
-                style={{ width: `${completion}%` }}
-            />
-        </div>
-    );
+  const progress = useSyncExternalStore(subscribe, read, () => 0);
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 bg-forest/10 print:hidden">
+      <div className="h-full bg-forest transition-[width] duration-150 ease-out" style={{ width: `${progress}%` }} />
+    </div>
+  );
 }

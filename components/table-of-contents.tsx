@@ -31,7 +31,7 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
     return (
         <aside className="hidden xl:block w-64 shrink-0">
             <div className="sticky top-8">
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/30 mb-4">Contents</p>
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-muted mb-4">Contents</p>
                 <nav className="space-y-1">
                     {headings.map(({ id, text, level }) => (
                         <a
@@ -41,8 +41,8 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
                                 level === 3 ? 'pl-6' : 'pl-4'
                             } ${
                                 activeId === id
-                                    ? 'text-primary border-primary'
-                                    : 'text-white/30 border-transparent hover:text-white/60 hover:border-white/20'
+                                    ? 'text-forest border-forest'
+                                    : 'text-muted border-transparent hover:text-ink/60 hover:border-hairline'
                             }`}
                         >
                             {text}
