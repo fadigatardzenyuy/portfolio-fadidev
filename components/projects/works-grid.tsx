@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { BrowserShot } from '@/components/site/browser-shot';
 import Link from 'next/link';
 import type { Project } from '@/lib/projects';
 
@@ -26,13 +26,11 @@ export function WorksGrid({ projects }: { projects: Project[] }) {
                 className="group block"
                 aria-label={`${p.title} — ${p.tagline}`}
               >
-                <div className={`relative overflow-hidden rounded-[22px] bg-paper-dark ${narrow ? 'aspect-square' : 'aspect-[4/3]'}`}>
-                  <Image
+                <div className={`flex items-center overflow-hidden rounded-[22px] bg-paper-dark ${narrow ? 'p-5 sm:p-8' : 'p-5 sm:p-10'}`}>
+                  <BrowserShot
                     src={p.coverImage}
-                    alt=""
-                    fill
                     sizes="(min-width: 768px) 45vw, 100vw"
-                    className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]"
                   />
                 </div>
                 <div className="mt-4 flex items-baseline justify-between gap-4">

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { BrowserShot } from '@/components/site/browser-shot';
 import { SERVICES } from '@/lib/services';
 import { PROJECTS } from '@/lib/projects';
 import { stackCounts } from '@/lib/stack';
@@ -37,10 +37,8 @@ export default function ServicesPage() {
 
       {SERVICES.map((s, i) => (
         <section key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-title`} className="grid scroll-mt-28 gap-10 px-5 pt-24 md:px-8 md:pt-32 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div className={`relative aspect-[5/4] overflow-hidden rounded-[24px] p-6 md:p-10 ${CARD_BG[i % CARD_BG.length]} ${i % 2 ? 'lg:order-2' : ''}`}>
-            <div className="relative h-full w-full overflow-hidden rounded-[14px] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]">
-              <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-top" />
-            </div>
+          <div className={`flex aspect-[5/4] items-center overflow-hidden rounded-[24px] p-6 md:p-10 ${CARD_BG[i % CARD_BG.length]} ${i % 2 ? 'lg:order-2' : ''}`}>
+            <BrowserShot src={s.image} sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
           <div className="border-t border-ink/70 pt-6">
             <span className="font-mono text-[13px] text-muted">

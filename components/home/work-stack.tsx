@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/lib/projects';
 import { Button } from '@/components/site/button';
+import { BrowserShot } from '@/components/site/browser-shot';
 import { COPY } from '@/lib/copy';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -94,14 +94,12 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                 data-cursor="View case"
                 aria-label={`${p.title} case study`}
                 tabIndex={-1}
-                className="relative m-2 block min-h-[240px] overflow-hidden rounded-[18px] bg-paper-dark md:m-3"
+                className="group relative m-2 flex min-h-[240px] items-center justify-center overflow-hidden rounded-[18px] bg-paper-dark p-4 sm:p-8 md:m-3 md:p-10"
               >
-                <Image
+                <BrowserShot
                   src={p.coverImage}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 58vw, 100vw"
-                  className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
+                  sizes="(min-width: 768px) 55vw, 100vw"
+                  className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]"
                 />
               </Link>
             </article>

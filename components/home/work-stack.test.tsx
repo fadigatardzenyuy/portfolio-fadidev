@@ -57,3 +57,10 @@ describe('WorkStack', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Selected work/ })).toBeTruthy();
   });
 });
+
+describe('WorkStack screenshots', () => {
+  it('fit inside browser frames instead of being cropped to fill the card', () => {
+    const { container } = render(<WorkStack projects={PROJECTS} />);
+    expect(container.querySelectorAll('article [data-browser-shot]')).toHaveLength(PROJECTS.length);
+  });
+});

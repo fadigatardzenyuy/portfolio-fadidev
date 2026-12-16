@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/site/page-header';
 import { Testimonials } from '@/components/home/testimonials';
 import { Cta } from '@/components/home/cta';
 import { Pattern } from '@/components/home/pattern';
+import { BrowserShot } from '@/components/site/browser-shot';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -100,8 +101,8 @@ export default function AboutPage() {
         </div>
         <div className="mt-12 grid gap-3 md:grid-cols-3">
           {BEHIND.map((src, i) => (
-            <div key={src} className={`relative aspect-[4/5] overflow-hidden rounded-[24px] bg-paper-dark ${i === 1 ? 'md:mt-20' : ''}`}>
-              <Image src={src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
+            <div key={src} className={`flex aspect-[4/5] items-center rounded-[24px] bg-paper-dark p-4 ${i === 1 ? 'md:mt-20' : ''}`}>
+              <BrowserShot src={src} sizes="(min-width: 768px) 33vw, 100vw" />
             </div>
           ))}
         </div>

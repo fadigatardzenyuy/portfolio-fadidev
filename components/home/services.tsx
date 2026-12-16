@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { BrowserShot } from '@/components/site/browser-shot';
 import Link from 'next/link';
 import { useState } from 'react';
 import { SERVICES } from '@/lib/services';
@@ -47,8 +47,8 @@ export function Services() {
                   <p className={`max-w-[34ch] text-[16px] leading-relaxed ${on ? 'lg:text-paper/80' : 'text-muted'}`}>{s.desc}</p>
                 </div>
                 {/* Touch / narrow screens: image inline under each row. */}
-                <div data-inline-preview className="relative mt-4 aspect-[16/10] overflow-hidden rounded-[14px] bg-paper-dark lg:hidden">
-                  <Image src={s.image} alt="" fill sizes="100vw" className="object-cover object-top" />
+                <div data-inline-preview className="mt-4 rounded-[14px] bg-paper-dark p-3 lg:hidden">
+                  <BrowserShot src={s.image} sizes="100vw" />
                 </div>
               </li>
             );
@@ -56,15 +56,15 @@ export function Services() {
         </ul>
 
         <div aria-hidden="true" className="hidden lg:block">
-          <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[24px] bg-lime p-4">
+          <div className="sticky top-28 grid aspect-[4/5] place-items-center overflow-hidden rounded-[24px] bg-lime p-6">
             {SERVICES.map((s, i) => (
               <div
                 key={s.slug}
-                className={`absolute inset-4 overflow-hidden rounded-[16px] transition-all duration-500 ${
-                  active === i ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'
+                className={`col-start-1 row-start-1 w-full transition-all duration-500 ${
+                  active === i ? 'scale-100 opacity-100' : 'pointer-events-none scale-[0.96] opacity-0'
                 }`}
               >
-                <Image src={s.image} alt="" fill sizes="35vw" className="object-cover object-top" />
+                <BrowserShot src={s.image} sizes="35vw" />
               </div>
             ))}
             <span className="absolute bottom-7 left-7 rounded-full bg-white px-3 py-1.5 font-mono text-xs text-ink">
