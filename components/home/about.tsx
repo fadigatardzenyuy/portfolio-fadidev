@@ -6,7 +6,7 @@ export function About() {
     <section id="about" aria-labelledby="about-heading" className="px-5 pt-28 md:px-8 md:pt-36">
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-paper-dark">
-          <Image src="/badge/portrait.jpg" alt="Abdul Fadiga" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_25%]" />
+          <Image src="/badge/hero.jpg" alt="Abdul Fadiga" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_25%]" />
         </div>
         <div>
           <h2 id="about-heading" className="font-display text-[clamp(44px,5.6vw,84px)] font-semibold leading-[0.98] tracking-[-0.05em] text-ink">

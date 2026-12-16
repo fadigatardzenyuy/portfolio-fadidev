@@ -19,7 +19,7 @@
   - Inter for body (`--font-inter`)
   - JetBrains Mono for labels (`--font-mono`)
 - **Pitch, verbatim (the homepage `h1`):** `Abdul Fadiga — UI/UX-focused full-stack developer. Available for roles & freelance.`
-- **Portrait:** `public/badge/portrait-cutout.png` (transparent, 800×1000) for the hero and CTA; `public/badge/portrait.jpg` for avatars.
+- **Portrait:** `public/badge/hero-cutout.png` (transparent, 800×1000) for the hero and CTA; `public/badge/hero.jpg` for avatars.
 - **No invented copy.** Text comes from `lib/profile.ts`, `lib/projects.ts`, `lib/blog.ts`, plus section labels of three words or fewer.
 - **Motion:**
   - Ease `cubic-bezier(0.16, 1, 0.3, 1)` (`EASE` in `lib/motion.ts`).

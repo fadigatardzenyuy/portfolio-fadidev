@@ -19,7 +19,7 @@ export function Faq() {
             answered
           </h2>
           <div className="mt-10 flex max-w-[430px] items-start gap-4 rounded-[18px] border border-hairline bg-white p-3 pr-6">
-            <Image src="/badge/portrait.jpg" alt="" width={76} height={76} className="h-[76px] w-[76px] shrink-0 rounded-xl object-cover object-[50%_20%]" />
+            <Image src="/badge/hero.jpg" alt="" width={76} height={76} className="h-[76px] w-[76px] shrink-0 rounded-xl object-cover object-[50%_20%]" />
             <div className="py-1">
               <p className="text-[15px] leading-snug text-ink">{COPY.faqBlurb}</p>
               <Link href="/contact" className="mt-2 inline-block text-[15px] font-medium text-ink underline underline-offset-4 hover:text-leaf">

@@ -54,7 +54,7 @@ export function Hero() {
           className="absolute left-5 top-5 z-20 flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.03em] text-paper md:left-8 md:top-7"
         >
           <Image
-            src="/badge/portrait.jpg"
+            src="/badge/hero.jpg"
             alt=""
             width={36}
             height={36}
@@ -164,13 +164,13 @@ export function Hero() {
                 {"</h1>"}
               </span>
             </div>
-            <div className="absolute bottom-0 left-1/2 h-[84%] w-full -translate-x-1/2 lg:h-[88%] lg:w-[min(100%,72cqw)] lg:-translate-x-[42%]">
+            <div className="absolute inset-x-0 bottom-0 h-[86%] lg:h-[90%]">
               <Image
-                src="/badge/portrait-cutout.png"
+                src="/badge/hero-cutout.png"
                 alt="Abdul Fadiga"
                 fill
                 priority
-                sizes="(min-width: 1024px) 45vw, 90vw"
+                sizes="(min-width: 1024px) 62vw, 100vw"
                 className="object-contain object-bottom"
               />
             </div>

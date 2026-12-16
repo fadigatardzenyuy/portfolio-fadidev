@@ -47,7 +47,7 @@ export function Cta() {
           <Zigzag />
         </div>
         <div className="relative min-h-[420px] overflow-hidden rounded-[28px] bg-lime">
-          <Image src="/badge/portrait-cutout.png" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain object-bottom" />
+          <Image src="/badge/hero-cutout.png" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain object-bottom" />
         </div>
       </div>
     </section>

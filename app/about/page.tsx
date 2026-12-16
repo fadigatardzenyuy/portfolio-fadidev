@@ -37,7 +37,7 @@ export default function AboutPage() {
         <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-forest">
           <Pattern id="about-ndop" className="absolute inset-0 h-full w-full text-lime/15" />
           <Image
-            src="/badge/portrait-cutout.png"
+            src="/badge/hero-cutout.png"
             alt="Abdul Fadiga"
             fill
             priority
