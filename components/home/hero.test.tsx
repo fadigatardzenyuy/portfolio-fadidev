@@ -1,8 +1,20 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PITCH } from '@/lib/profile';
 import { Hero, trustedOrgs } from './hero';
+
+// Content tests run as a static page: reduced motion, so the entrance doesn't hide anything.
+beforeEach(() =>
+  vi.stubGlobal('matchMedia', (q: string) => ({
+    matches: q.includes('reduce') && !q.includes('no-preference'),
+    media: q,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+  })),
+);
 
 describe('Hero', () => {
   it('leads with the pitch as the only h1', () => {
@@ -52,5 +64,18 @@ describe('Hero', () => {
     const h1 = screen.getByRole('heading', { level: 1 });
     const img = screen.getByRole('img', { name: 'Abdul Fadiga' });
     expect(h1.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('Hero 3D layers', () => {
+  it('splits the giant name into letters and stacks the layers by depth', () => {
+    const { container } = render(<Hero />);
+    const letters = [...container.querySelectorAll('[data-hero-letter]')].map((l) => l.textContent);
+    expect(letters).toEqual(['A', 'B', 'D', 'U', 'L']);
+    const depths = [...container.querySelectorAll('[data-depth]')].map((l) => Number(l.getAttribute('data-depth')));
+    expect(depths).toEqual(expect.arrayContaining([-0.35, 1]));
+    expect(container.querySelector('[data-hero-photo]')?.getAttribute('data-depth')).toBe('1');
+    expect(container.querySelector('[data-hero-stage]')).not.toBeNull();
+    expect(container.querySelectorAll('[data-hero-line]').length).toBeGreaterThanOrEqual(3);
   });
 });
