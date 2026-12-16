@@ -373,3 +373,76 @@ Deleted along the way:
   - keyboard tab order reaches the nav, Start a project, the hero CTAs and the form
   - reduced-motion pass: no loader, no cursor, cards in normal flow
 - [ ] **Step 3:** Final whole-branch review, then `superpowers:finishing-a-development-branch`. Merge only with Abdul's go-ahead.
+
+---
+
+## Revision 2 (2026-12-16): exact match to the reference
+
+Abdul, after the homepage checkpoint: "everything should be exact as the website". The remaining work, Tasks 9 to 11 above, is replaced by R1 to R12 below.
+
+**Rule:** match the reference's layout, section order, components, interactions and spacing on every page. Content stays Abdul's.
+
+**Still different from the reference:**
+- Abdul's own text and photos, not Ashish's copy or illustration.
+- Forest & Lime colours: forest replaces the reference's black and orange, lime replaces its orange accents.
+- Blog stays in the nav.
+- The 3 testimonials move to `/about`.
+
+**Copy Abdul hasn't written** lives in `lib/copy.ts`, each entry marked `// DRAFT`, so he can edit it in one place.
+
+**Photos he hasn't supplied** are placeholders: `portrait.jpg` and project screenshots, until he sends real ones.
+
+**Common constraints:** reuse the Task 1 to 8 primitives. Every task: failing test first, then `npm test`, lint on touched files, build, browser check at 1440 and 360, commit.
+
+- **R1, Chrome**
+  - Loader: near-black `#0F1A16` background, paper-coloured thin "Abdul", lime progress line, counter top-right, and a mono word cycling top-left (Discover / Design / Build / Launch). It plays once per session on the first page load of any route.
+  - Nav:
+    - Logo on the left. On every route except `/`, a lime dot with `BADGE.availability` and the email beside the logo.
+    - Pill: Works `/projects`, Services ▾ (dropdown of the 5 services → `/services#<slug>`), About `/about`, Blog `/blog`, Contact `/contact`.
+    - CTA "Start a project" → `/contact`.
+  - Footer:
+    - Columns: Site, Services, Follow.
+    - Email in large type plus availability and "Working with clients worldwide" (DRAFT).
+    - Wordmark "Abdul" in Inter Tight, not Anton.
+- **R2, Hero:**
+  - An avatar + "Abdul" logo chip top-left in the card.
+  - Mono `<h1>` / `</h1>` tags around the giant name.
+  - Pitch with forest-coloured words and no underline.
+  - Three mono strengths (DRAFT).
+  - Résumé card: name, role, "Download CV" (→ `/resume` until a PDF exists), "View PDF · 1 page".
+  - "AVAILABLE FOR WORK" plus `BADGE.availability`.
+- **R3, Statement:**
+  - Words go muted-grey → ink as you scroll (colour, not opacity).
+  - A decorative lime-and-forest geometric pattern on the right.
+  - Chips with tech icons.
+  - Columns "What I do / Who it's for / What you get" (DRAFT) plus an "About me" link.
+- **R4, Work stack:**
+  - Header blurb plus an "All N projects" link.
+  - Category label top-right on each card.
+  - A bottom stat row: big lime number = `keyCapabilities.length`, labelled "features, designed and built".
+  - "View case study" on the right of that row.
+- **R5, Services:**
+  - Each row has its description beside the title (DRAFT).
+  - The hovered row turns forest.
+  - The preview has a counter.
+  - Section header "Five things I do well" plus an "All services" link.
+- **R6, Process:**
+  - 2×2 bento: photo, dark, white and photo cards, using the 4 phases Discover/Design/Build/Launch & grow, built from PROCESS.
+  - Timing labels are DRAFT.
+  - Header and subtitle.
+- **R7, Home About + Résumé:**
+  - Photo left, two-tone headline (BIO split), paragraph.
+  - "My résumé": a dark card (Download CV / View in browser) plus rows Now / Before / Education / Tools, using data from `resume-client.tsx`.
+- **R8, FAQ and CTA:**
+  - FAQ accordion with +/− (DRAFT answers), plus a "Still deciding?" card with avatar and "Write to me".
+  - CTA: split card (forest headline card with a zigzag line pattern, lime portrait card), and no form.
+- **R9, `/contact`:**
+  - Headline, big email, Where / Reply / Now facts.
+  - 4-step form (Services → Scope → Details → Review) posting to the existing `/api/contact` with the same fields plus the chosen services and scope folded into the message.
+- **R10, `/about` and `/services`:** reference section structure, filled with Abdul's content and DRAFT copy.
+- **R11, `/projects` and case study:**
+  - Staggered two-column grid: image, title, "N features · category", stack label.
+  - Case study in the reference structure.
+- **R12, Blog + `/resume` restyle,** then final verification and the whole-branch review.
+
+**Checkpoints with Abdul:** after R8 (homepage), and after R11.
