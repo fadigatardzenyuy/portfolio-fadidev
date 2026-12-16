@@ -23,6 +23,9 @@ export const COPY = {
   resumeBlurb: 'The short version: experience, education and tools.', // DRAFT
   resumeCardLine: 'UI/UX-focused full-stack developer, designing and building web products end to end.', // DRAFT
   faqBlurb: "Still deciding? Write a few lines about your project and I'll reply with an honest recommendation.", // DRAFT
+  contactIntro: 'Four short steps, about two minutes. I read every enquiry myself.', // DRAFT
+  contactWhere: 'Bamenda, Cameroon. Working remotely with teams anywhere.', // DRAFT
+  contactReply: 'By email, usually within a couple of working days.', // DRAFT
   ctaTitleLead: "Let's build something",
   ctaTitleAccent: 'useful.',
 } as const;

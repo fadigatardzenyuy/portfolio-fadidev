@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
-vi.mock('@/components/contact-form', () => ({ ContactForm: () => <form aria-label="Contact form" /> }));
 
 import Home from './page';
 
