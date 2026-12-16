@@ -25,6 +25,13 @@ describe('Services', () => {
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(5);
     expect(container.querySelectorAll('[data-inline-preview]')).toHaveLength(5);
   });
+
+  it('matches the reference header and puts each description beside its title', () => {
+    render(<Services />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Five things I do well' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'All services' }).getAttribute('href')).toBe('/services');
+    for (const s of SERVICES) expect(screen.getByText(s.desc)).toBeTruthy();
+  });
 });
 
 describe('Process', () => {

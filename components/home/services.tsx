@@ -1,46 +1,50 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 import { SERVICES } from '@/lib/services';
-import { SectionLabel } from '@/components/site/section-label';
+import { COPY } from '@/lib/copy';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Big service rows; the active row inverts and a sticky preview swaps to its image (desktop). */
+/** Big service rows; the active row turns forest and a sticky preview swaps to its image (desktop). */
 export function Services() {
   const [active, setActive] = useState(0);
 
   return (
-    <section aria-labelledby="services-heading" className="px-5 pt-28 md:px-10 md:pt-36">
-      <SectionLabel>Services</SectionLabel>
-      <h2 id="services-heading" className="mt-4 font-display text-[clamp(36px,5vw,72px)] font-semibold leading-none tracking-[-0.045em] text-forest">
-        What I do
-      </h2>
+    <section aria-labelledby="services-heading" className="px-5 pt-28 md:px-8 md:pt-36">
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <h2 id="services-heading" className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
+          Five things I do well
+        </h2>
+        <div className="max-w-[420px] md:text-right">
+          <p className="text-[17px] leading-relaxed text-muted">{COPY.servicesBlurb}</p>
+          <Link href="/services" className="mt-2 inline-block text-[15px] font-semibold text-ink underline underline-offset-4 hover:text-leaf">
+            All services
+          </Link>
+        </div>
+      </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-        <ul className="border-t border-hairline">
+      <div className="mt-12 grid gap-8 lg:grid-cols-[1.75fr_1fr]">
+        <ul>
           {SERVICES.map((s, i) => {
             const on = active === i;
             return (
               <li
-                key={s.title}
+                key={s.slug}
                 tabIndex={0}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className={`group border-b border-hairline px-3 py-5 outline-none transition-colors duration-300 md:rounded-[18px] md:px-5 ${
-                  on ? 'md:bg-forest md:text-paper' : 'text-ink'
-                } focus-visible:ring-2 focus-visible:ring-forest`}
+                className={`rounded-[18px] px-3 py-5 outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-forest md:px-5 md:py-6 ${
+                  on ? 'lg:bg-forest lg:text-paper' : 'text-ink'
+                }`}
               >
-                <div className="flex items-baseline gap-4 md:gap-6">
-                  <span className={`font-mono text-xs ${on ? 'md:text-lime' : 'text-muted'}`}>{pad(i + 1)}</span>
-                  <h3 className="font-display text-[clamp(32px,5.5vw,80px)] font-semibold leading-[0.95] tracking-[-0.05em]">
-                    {s.title}
-                  </h3>
+                <div className="grid items-center gap-x-6 gap-y-2 lg:grid-cols-[auto_minmax(0,1.35fr)_minmax(0,1fr)]">
+                  <span className={`font-mono text-[13px] ${on ? 'lg:text-lime' : 'text-muted'}`}>{pad(i + 1)}</span>
+                  <h3 className="font-display text-[clamp(34px,3.15vw,56px)] font-semibold leading-[0.95] tracking-[-0.055em] lg:whitespace-nowrap">{s.title}</h3>
+                  <p className={`max-w-[34ch] text-[16px] leading-relaxed ${on ? 'lg:text-paper/80' : 'text-muted'}`}>{s.desc}</p>
                 </div>
-                <p className={`mt-2 pl-9 font-mono text-xs md:pl-12 ${on ? 'md:text-paper/70' : 'text-muted'}`}>
-                  {s.tools.join(' · ')}
-                </p>
                 {/* Touch / narrow screens: image inline under each row. */}
                 <div data-inline-preview className="relative mt-4 aspect-[16/10] overflow-hidden rounded-[14px] bg-paper-dark lg:hidden">
                   <Image src={s.image} alt="" fill sizes="100vw" className="object-cover object-top" />
@@ -54,7 +58,7 @@ export function Services() {
           <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[24px] bg-lime p-4">
             {SERVICES.map((s, i) => (
               <div
-                key={s.title}
+                key={s.slug}
                 className={`absolute inset-4 overflow-hidden rounded-[16px] transition-all duration-500 ${
                   active === i ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'
                 }`}
@@ -62,7 +66,7 @@ export function Services() {
                 <Image src={s.image} alt="" fill sizes="35vw" className="object-cover object-top" />
               </div>
             ))}
-            <span className="absolute bottom-6 left-6 rounded-full bg-paper px-3 py-1 font-mono text-xs text-forest">
+            <span className="absolute bottom-7 left-7 rounded-full bg-white px-3 py-1.5 font-mono text-xs text-ink">
               {pad(active + 1)} / {pad(SERVICES.length)}
             </span>
           </div>
