@@ -96,3 +96,13 @@ describe('SiteNav on phones', () => {
     window.removeEventListener('mobile-menu:open', spy);
   });
 });
+
+describe('SiteNav desktop layout', () => {
+  it('puts the link pill on the right, beside Start a project, like the reference (no ⌘K button)', () => {
+    render(<SiteNav />);
+    const right = screen.getByRole('navigation', { name: 'Main' }).closest('[data-nav-right]') as HTMLElement;
+    expect(right).not.toBeNull();
+    expect(within(right).getByRole('link', { name: 'Start a project' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Open command menu' })).toBeNull();
+  });
+});

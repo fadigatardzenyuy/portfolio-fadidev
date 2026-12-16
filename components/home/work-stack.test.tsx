@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { PROJECTS } from '@/lib/projects';
 import { WorkStack } from './work-stack';
@@ -17,13 +17,18 @@ describe('WorkStack', () => {
     });
   });
 
-  it('shows Live site only for projects that have one', () => {
+  it('matches the reference card: platform label top-right, one-line description, no Live site link', () => {
     const { container } = render(<WorkStack projects={PROJECTS} />);
     const cards = [...container.querySelectorAll('article')] as HTMLElement[];
     PROJECTS.forEach((p, i) => {
-      const live = within(cards[i]).queryByRole('link', { name: /Live site/ });
-      expect(!!live).toBe(!!p.href);
+      expect(within(cards[i]).queryByRole('link', { name: /Live site/ })).toBeNull();
+      expect(within(cards[i]).getByText(p.stack[0], { selector: '[data-platform]' })).toBeTruthy();
     });
+  });
+
+  it('fills the image side edge to edge with a blurred backdrop behind the framed screenshot', () => {
+    const { container } = render(<WorkStack projects={PROJECTS} />);
+    expect(container.querySelectorAll('article [data-shot-backdrop]')).toHaveLength(PROJECTS.length);
   });
 
   it('turns the cursor into View case over project images', () => {
@@ -62,5 +67,31 @@ describe('WorkStack screenshots', () => {
   it('fit inside browser frames instead of being cropped to fill the card', () => {
     const { container } = render(<WorkStack projects={PROJECTS} />);
     expect(container.querySelectorAll('article [data-browser-shot]')).toHaveLength(PROJECTS.length);
+  });
+});
+
+describe('WorkStack stacking motion', () => {
+  const media = (reduced: boolean) =>
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q.includes('no-preference') ? !reduced : q.includes('reduce') ? reduced : q.includes('min-width') || q.includes('pointer: fine'),
+      media: q,
+      addListener() {},
+      removeListener() {},
+      addEventListener() {},
+      removeEventListener() {},
+    }));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('sets cards up to shrink as the next one stacks over them (desktop, motion allowed)', () => {
+    media(false);
+    const { container } = render(<WorkStack projects={PROJECTS} />);
+    const first = container.querySelector('article') as HTMLElement;
+    expect(first.style.transformOrigin).toMatch(/^(50% 0%|center top|top center)/); // anchored to the top edge
+  });
+
+  it('leaves the cards alone with reduced motion', () => {
+    media(true);
+    const { container } = render(<WorkStack projects={PROJECTS} />);
+    expect((container.querySelector('article') as HTMLElement).style.transformOrigin).toBe('');
   });
 });

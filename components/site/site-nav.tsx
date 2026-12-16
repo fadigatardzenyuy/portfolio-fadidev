@@ -3,11 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ArrowRight, ChevronDown, Command, Menu } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu } from 'lucide-react';
 import { NAV_ITEMS, activeNavId } from '@/lib/nav';
 import { BADGE, CONTACT } from '@/lib/profile';
 import { SERVICES } from '@/lib/services';
-import { openCommandCenter } from '@/components/command-center';
 import { MenuButton } from './menu-button';
 
 const subscribeScroll = (cb: () => void) => {
@@ -53,8 +52,8 @@ function ServicesMenu({ current, tab }: { current: boolean; tab: number }) {
           if (!open) hoverOpenedAt.current = Date.now();
           setOpen(true);
         }}
-        className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors min-[380px]:px-3 md:px-4 ${
-          current ? 'bg-paper-dark text-ink' : 'text-ink hover:bg-paper'
+        className={`flex h-9 shrink-0 items-center gap-1 rounded-full px-[15px] text-[13.5px] font-[540] transition-colors ${
+          current ? 'bg-ink/[0.07] text-ink' : 'text-ink hover:bg-ink/[0.04]'
         }`}
       >
         Services
@@ -99,8 +98,8 @@ export function SiteNav() {
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       }`}
     >
-      <div className="flex items-center gap-10">
-        <Link href="/" tabIndex={tab} className="font-display text-[22px] font-bold tracking-[-0.04em] text-ink">
+      <div className="flex items-center gap-10 xl:gap-[136px]">
+        <Link href="/" tabIndex={tab} className="font-display text-[24px] font-bold tracking-[-0.045em] text-ink">
           Abdul
         </Link>
         {!isHome && (
@@ -118,7 +117,8 @@ export function SiteNav() {
         )}
       </div>
 
-      <div className="flex min-w-0 items-center gap-1 rounded-full border border-hairline bg-white/90 p-1 max-lg:hidden shadow-[0_8px_24px_-12px_rgba(20,55,43,0.35)] backdrop-blur">
+      <div data-nav-right className="flex items-center gap-9">
+      <div className="flex min-w-0 items-center rounded-full border border-hairline bg-white p-[4px] shadow-[0_6px_20px_-12px_rgba(20,55,43,0.3)] max-lg:hidden">
         <nav aria-label="Main" className="flex min-w-0 items-center">
           {NAV_ITEMS.map((item) => {
             const current = active === item.id;
@@ -129,24 +129,15 @@ export function SiteNav() {
                 href={item.href}
                 tabIndex={tab}
                 aria-current={current ? 'page' : undefined}
-                className={`shrink-0 rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors min-[380px]:px-3 md:px-4 ${
-                  item.id === 'contact' ? 'max-sm:hidden ' : ''
-                }${current ? 'bg-paper-dark text-ink' : 'text-ink hover:bg-paper'}`}
+                className={`flex h-9 shrink-0 items-center rounded-full px-[15px] text-[13.5px] font-[540] transition-colors ${
+                  current ? 'bg-ink/[0.07] text-ink' : 'text-ink hover:bg-ink/[0.04]'
+                }`}
               >
                 {item.label}
               </Link>
             );
           })}
         </nav>
-        <button
-          type="button"
-          onClick={openCommandCenter}
-          tabIndex={tab}
-          aria-label="Open command menu"
-          className="hidden shrink-0 items-center gap-1 rounded-full px-3 py-2 font-mono text-[11px] text-muted transition hover:bg-paper hover:text-ink lg:flex"
-        >
-          <Command className="h-3 w-3" aria-hidden="true" />K
-        </button>
       </div>
 
       <Link
@@ -154,13 +145,14 @@ export function SiteNav() {
         data-magnetic
         tabIndex={tab}
         aria-label="Start a project"
-        className="group flex shrink-0 items-center gap-3 rounded-full bg-forest p-1 text-sm font-semibold text-paper transition hover:bg-ink max-lg:hidden md:pl-5"
+        className="group flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-forest pl-[18px] pr-1.5 text-[13.5px] font-semibold text-paper transition hover:bg-ink max-lg:hidden"
       >
-        <span className="hidden md:inline">Start a project</span>
-        <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-lime text-forest transition-transform group-hover:translate-x-0.5">
-          <ArrowRight className="h-4 w-4" />
+        Start a project
+        <span aria-hidden="true" className="grid h-[30px] w-[30px] place-items-center rounded-full bg-lime text-forest transition-transform group-hover:translate-x-0.5">
+          <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </Link>
+      </div>
       <MenuButton
         label="Menu"
         className="flex items-center gap-3 rounded-full border border-hairline bg-white px-5 py-3 text-[15px] font-medium text-ink shadow-[0_8px_24px_-12px_rgba(20,55,43,0.35)] lg:hidden"

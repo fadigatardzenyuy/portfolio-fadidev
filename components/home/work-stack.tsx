@@ -1,7 +1,10 @@
 'use client';
 
+import Image from 'next/image';
+
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { useRef } from 'react';
+import { DESKTOP, gsap, useGSAP } from '@/components/motion/gsap';
 import type { Project } from '@/lib/projects';
 import { Button } from '@/components/site/button';
 import { BrowserShot } from '@/components/site/browser-shot';
@@ -11,13 +14,34 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 // Card backgrounds cycle so stacked cards read as separate sheets.
 const THEMES = [
-  { card: 'bg-white text-ink', muted: 'text-muted', chip: 'border-hairline', stat: 'text-leaf', rule: 'border-hairline' },
-  { card: 'bg-paper-dark text-ink', muted: 'text-muted', chip: 'border-ink/15', stat: 'text-leaf', rule: 'border-ink/15' },
-  { card: 'bg-forest text-paper', muted: 'text-paper/65', chip: 'border-paper/20', stat: 'text-lime', rule: 'border-paper/15' },
+  { card: 'bg-white text-ink', muted: 'text-muted', chip: 'border-hairline', stat: 'text-leaf', rule: 'border-hairline', tint: 'bg-forest/55' },
+  { card: 'bg-paper-dark text-ink', muted: 'text-muted', chip: 'border-ink/15', stat: 'text-leaf', rule: 'border-ink/15', tint: 'bg-lime/45' },
+  { card: 'bg-forest text-paper', muted: 'text-paper/65', chip: 'border-paper/20', stat: 'text-lime', rule: 'border-paper/15', tint: 'bg-ink/45' },
 ];
 
 export function WorkStack({ projects, heading = 'Selected work' }: { projects: Project[]; heading?: string }) {
   const total = pad(projects.length);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Like the reference: each card shrinks slightly as the next one slides over it (desktop only).
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(DESKTOP, () => {
+        const cards = gsap.utils.toArray<HTMLElement>(listRef.current?.querySelectorAll('article') ?? []);
+        cards.slice(0, -1).forEach((card, i) => {
+          gsap.set(card, { transformOrigin: 'top center' });
+          gsap.to(card, {
+            scale: 0.96,
+            ease: 'none',
+            scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 120px', scrub: true },
+          });
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: listRef },
+  );
 
   return (
     <section id="work" aria-labelledby="work-heading" className="px-3 pt-24 md:px-6 md:pt-32">
@@ -34,7 +58,7 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
         </div>
       </div>
 
-      <div className="mt-10 flex flex-col gap-6 md:gap-0">
+      <div ref={listRef} className="mt-10 flex flex-col gap-6 md:gap-0">
         {projects.map((p, i) => {
           const t = THEMES[i % THEMES.length];
           return (
@@ -48,26 +72,14 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                   <span>
                     {pad(i + 1)} / {total}
                   </span>
-                  <span>{p.category}</span>
+                  <span data-platform>{p.stack[0]}</span>
                 </div>
                 <h3 className="mt-12 font-display text-[clamp(44px,5vw,76px)] font-semibold leading-[0.95] tracking-[-0.055em] md:mt-auto">
                   {p.title}
                 </h3>
-                <p className={`mt-2 flex flex-wrap items-center gap-x-3 font-mono text-[13px] ${t.muted}`}>
-                  <span>
-                    {p.client ? `${p.client}, ` : ''}
-                    {p.year} · {p.status}
-                  </span>
-                  {p.href && (
-                    <a
-                      href={p.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 font-sans text-[13px] font-semibold underline underline-offset-4 hover:opacity-80"
-                    >
-                      Live site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+                <p className={`mt-2 font-mono text-[13px] ${t.muted}`}>
+                  {p.category}
+                  {p.client && p.client !== 'Client Project' ? `, ${p.client}` : ''}, {p.year}
                 </p>
                 <p className="mt-6 max-w-[46ch] text-[18px] leading-relaxed">{p.tagline}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
@@ -94,13 +106,26 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                 data-cursor="View case"
                 aria-label={`${p.title} case study`}
                 tabIndex={-1}
-                className="group relative m-2 flex min-h-[240px] items-center justify-center overflow-hidden rounded-[18px] bg-paper-dark p-4 sm:p-8 md:m-3 md:p-10"
+                className="group relative m-2.5 block overflow-hidden rounded-[20px] bg-ink md:min-h-[260px]"
               >
-                <BrowserShot
+                {/* Full-bleed backdrop: the same screenshot, blurred and tinted, fills the panel edge to edge. */}
+                <Image
+                  data-shot-backdrop
                   src={p.coverImage}
-                  sizes="(min-width: 768px) 55vw, 100vw"
-                  className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]"
+                  alt=""
+                  fill
+                  sizes="40vw"
+                  className="scale-125 object-cover opacity-80 blur-2xl"
                 />
+                <div aria-hidden="true" className={`absolute inset-0 ${THEMES[i % THEMES.length].tint}`} />
+                {/* The real screenshot, whole, running off the right and bottom edges like a device mock-up. */}
+                <div className="absolute left-[7%] top-[12%] w-[118%] max-md:relative max-md:left-0 max-md:top-0 max-md:w-auto max-md:p-5">
+                  <BrowserShot
+                    src={p.coverImage}
+                    sizes="(min-width: 768px) 70vw, 100vw"
+                    className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-2 group-hover:-translate-y-2"
+                  />
+                </div>
               </Link>
             </article>
           );
