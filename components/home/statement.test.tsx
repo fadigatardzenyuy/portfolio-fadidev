@@ -18,18 +18,28 @@ describe('Statement', () => {
     expect(heading.textContent?.replace(/\s+/g, ' ').trim()).toBe(STATEMENT);
   });
 
-  it('shows every word fully when motion is reduced', () => {
+  it('reveals words by colour, and shows them fully when motion is reduced', () => {
     reduced = true;
     const { container } = render(<Statement />);
     const words = [...container.querySelectorAll('[data-word]')] as HTMLElement[];
     expect(words.length).toBeGreaterThan(5);
-    for (const w of words) expect(w.style.opacity === '' || w.style.opacity === '1').toBe(true);
+    for (const w of words) {
+      expect(w.style.color).toBe('');
+      expect(w.style.opacity).toBe('');
+    }
     reduced = false;
   });
 
-  it('lists tech chips with real project counts', () => {
-    render(<Statement />);
+  it('lists tech chips with icons and real project counts', () => {
+    const { container } = render(<Statement />);
     expect(screen.getByText('React')).toBeTruthy();
-    expect(screen.getAllByText(/\d+ projects?$/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/^\d+ projects?$/).length).toBeGreaterThan(0);
+    expect(container.querySelectorAll('ul[aria-label] svg').length).toBeGreaterThan(3);
+  });
+
+  it('has What I do / Who it’s for / What you get columns and an About me link', () => {
+    render(<Statement />);
+    for (const h of ['What I do', "Who it's for", 'What you get']) expect(screen.getByRole('heading', { level: 3, name: h })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'About me' }).getAttribute('href')).toBe('/about');
   });
 });
