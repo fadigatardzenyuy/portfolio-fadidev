@@ -1,6 +1,6 @@
 'use client';
 
-import { BrowserShot } from '@/components/site/browser-shot';
+import { ServiceVisual } from '@/components/site/service-visual';
 import Link from 'next/link';
 import { useState } from 'react';
 import { SERVICES } from '@/lib/services';
@@ -48,7 +48,7 @@ export function Services() {
                 </div>
                 {/* Touch / narrow screens: image inline under each row. */}
                 <div data-inline-preview className="mt-4 rounded-[14px] bg-paper-dark p-3 lg:hidden">
-                  <BrowserShot src={s.image} sizes="100vw" />
+                  <ServiceVisual image={s.image} photo={s.photo} sizes="100vw" photoClassName="aspect-[4/3] w-full" />
                 </div>
               </li>
             );
@@ -60,11 +60,11 @@ export function Services() {
             {SERVICES.map((s, i) => (
               <div
                 key={s.slug}
-                className={`col-start-1 row-start-1 w-full transition-all duration-500 ${
+                className={`col-start-1 row-start-1 w-full transition-all duration-500 ${s.photo ? 'h-full ' : ''}${
                   active === i ? 'scale-100 opacity-100' : 'pointer-events-none scale-[0.96] opacity-0'
                 }`}
               >
-                <BrowserShot src={s.image} sizes="35vw" />
+                <ServiceVisual image={s.image} photo={s.photo} sizes="35vw" />
               </div>
             ))}
             <span className="absolute bottom-7 left-7 rounded-full bg-white px-3 py-1.5 font-mono text-xs text-ink">

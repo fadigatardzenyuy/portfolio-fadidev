@@ -1,5 +1,13 @@
 /** What Abdul does. Tools come from his skills; images are his own project screenshots. Descriptions are DRAFT copy for Abdul to edit. */
-export type Service = { slug: string; title: string; desc: string; tools: string[]; image: string };
+export type Service = {
+  slug: string;
+  title: string;
+  desc: string;
+  tools: string[];
+  image: string;
+  /** Set when `image` is a real photo rather than a project screenshot. */
+  photo?: { alt: string; position?: string };
+};
 
 export const SERVICES: Service[] = [
   {
@@ -35,6 +43,7 @@ export const SERVICES: Service[] = [
     title: 'Mentoring & workshops',
     desc: 'Hands-on training for developer teams and communities, from React to REST APIs.', // DRAFT
     tools: ['Next.js', 'Node.js', 'Git'],
-    image: '/projects/zigex/opportunities.png',
+    image: '/services/mentoring-seed.jpg',
+    photo: { alt: "Abdul helping a student at their laptop during SEED's Summer Internship Program", position: '50% 30%' },
   },
 ];

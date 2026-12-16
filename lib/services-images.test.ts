@@ -12,7 +12,8 @@ describe('service images match what each service is about', () => {
     expect(imageOf('frontend-engineering')).toBe('/projects/rinork/home.png');
     expect(imageOf('full-stack-products')).toBe('/projects/camland/parcel.png');
     expect(imageOf('design-systems')).toBe('/projects/rinork/departments.png');
-    expect(imageOf('mentoring-workshops')).toBe('/projects/zigex/opportunities.png');
+    expect(imageOf('mentoring-workshops')).toBe('/services/mentoring-seed.jpg');
+    expect(SERVICES.find((s) => s.slug === 'mentoring-workshops')!.photo?.alt).toMatch(/SEED/);
   });
 
   it('uses a different image for every service, and every image exists', () => {
