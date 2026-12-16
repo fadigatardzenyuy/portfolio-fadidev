@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
         stack: ['Next.js', 'React', 'Express', 'JavaScript', 'Tailwind CSS', 'Supabase', 'Leaflet'],
         year: '2024',
         status: 'Live',
-        coverImage: '/projects/logistics-tracking/hero.png',
+        coverImage: '/projects/logistics-tracking/home.png',
         href: 'https://getglobaltrack.com/',
         description: "A shipment tracking system — customers punch in a tracking code and see exactly where their package is, from dispatch to delivery.",
         problem: "A regional logistics company was tracking shipments by hand. Customers called in dozens of times a day just asking where their package was, and staff spent more time on those calls than on actually moving packages.",
@@ -124,7 +124,7 @@ export const PROJECTS: Project[] = [
             'Coverage across active logistics corridors and country hubs',
             'Direct line to a logistics specialist for support on any shipment',
         ],
-        screenshots: ['/projects/logistics-tracking/hero.png', '/projects/logistics-tracking/tracking-detail.png', '/projects/logistics-tracking/corridors.png'],
+        screenshots: ['/projects/logistics-tracking/home.png', '/projects/logistics-tracking/tracking-detail.png', '/projects/logistics-tracking/corridors.png', '/projects/logistics-tracking/quote.png', '/projects/logistics-tracking/routes.png'],
         githubHref: 'https://github.com/fadigatardzenyuy',
     },
     {
