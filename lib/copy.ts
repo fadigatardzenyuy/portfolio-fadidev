@@ -11,7 +11,7 @@ export const COPY = {
   whoItsFor:
     'Startups, NGOs and product teams in Cameroon and abroad who need software that works as well as it looks.', // DRAFT
   whatYouGet: 'A fast, accessible product with clean code your team can keep building on.', // DRAFT
-  workBlurb: 'Products I designed and built end to end, from student matching to land records.', // DRAFT
+  workBlurb: 'Products I designed and built end to end, from student internships to land records.', // DRAFT
   servicesBlurb: 'One person from the first sketch to launch day and after: design, build and support.', // DRAFT
   heroAvailabilityDetail: 'Roles & freelance · Bamenda, Cameroon', // DRAFT
   processTitle: 'From first call to launch', // DRAFT

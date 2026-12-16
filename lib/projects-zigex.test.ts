@@ -25,3 +25,16 @@ describe('Zigex captures', () => {
     for (const f of USERS) for (const old of OLD) expect(readFileSync(f, 'utf8')).not.toContain(old);
   });
 });
+
+describe('Zigex case study copy', () => {
+  const p = getProjectBySlug('zigex')!;
+  const all = [p.tagline, p.description, p.problem, p.approach, p.outcome, ...(p.keyCapabilities ?? []), ...(p.technicalHighlights ?? [])].join(' ');
+
+  it('describes the product the live site shows: internships, training, events, one profile, verified companies, logbook', () => {
+    for (const word of [/internships?/i, /training/i, /events?/i, /one profile/i, /verif/i, /logbook/i, /Bamenda/]) expect(all).toMatch(word);
+  });
+
+  it('no longer claims an embedding-based matching engine the site never mentions', () => {
+    expect(all).not.toMatch(/embedding/i);
+  });
+});
