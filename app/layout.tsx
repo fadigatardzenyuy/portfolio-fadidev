@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "FadidevStudio",
     "Abdul Fadiga Developer",
     "UI/UX Engineer",
+    "DevOps Engineer",
     "Full-Stack Developer Cameroon",
     "Product-focused web developer",
     "Frontend Engineering",
@@ -98,7 +99,7 @@ export default function RootLayout({
                 "@id": "https://fadidev-studio.vercel.app/#person",
                 name: "Abdul Fadiga",
                 url: "https://fadidev-studio.vercel.app",
-                jobTitle: "UI/UX Engineer & Full-Stack Developer",
+                jobTitle: "Full-Stack & DevOps Engineer",
                 image: "https://fadidev-studio.vercel.app/profile.jpg",
                 sameAs: [
                   "https://github.com/fadigatardzenyuy",

@@ -5,7 +5,7 @@
 export const COPY = {
   footerReach: 'Working with teams remotely and in Bamenda', // DRAFT
   heroStrengths: ['Design and code, one person', 'Accessible, fast interfaces', 'Shipped to real users'], // DRAFT
-  heroRole: 'UI/UX engineer · Web Department Lead at SEED', // from résumé
+  heroRole: 'Full-Stack & DevOps Engineer · Co-Founder & CTO at Zigex', // from résumé
   whatIDo:
     'Interfaces designed in Figma and built in React and Next.js, from the first wireframe to the deployed product.', // DRAFT
   whoItsFor:
@@ -19,9 +19,9 @@ export const COPY = {
   aboutLead: "I'm Abdul.",
   aboutRest: 'I design the screens, then I build them.', // DRAFT
   aboutBody:
-    "I'm a UI/UX-focused full-stack developer in Bamenda, Cameroon. I lead frontend at SEED and the web team at GDG On Campus Bamenda, and I've taken products like Zigex and CamLand from the first wireframe to real users.", // DRAFT (facts from résumé)
+    "I'm a full-stack and DevOps engineer in Bamenda, Cameroon. I co-founded Zigex and run its tech, build and deploy software at Rinork, and lead frontend at SEED and the web team at GDG On Campus Bamenda.", // DRAFT (facts from résumé)
   resumeBlurb: 'The short version: experience, education and tools.', // DRAFT
-  resumeCardLine: 'UI/UX-focused full-stack developer, designing and building web products end to end.', // DRAFT
+  resumeCardLine: 'Full-stack and DevOps engineer, designing, building and deploying web products end to end.', // DRAFT
   faqBlurb: "Still deciding? Write a few lines about your project and I'll reply with an honest recommendation.", // DRAFT
   contactIntro: 'Four short steps, about two minutes. I read every enquiry myself.', // DRAFT
   contactWhere: 'Bamenda, Cameroon. Working remotely with teams anywhere.', // DRAFT

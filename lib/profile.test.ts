@@ -8,7 +8,7 @@ describe('profile content', () => {
   it('carries the badge text from the spec', () => {
     expect(BADGE).toEqual({
       name: 'Abdul Fadiga',
-      role: 'UI/UX Engineer & Full-Stack Developer',
+      role: 'Full-Stack & DevOps Engineer',
       studio: 'FadidevStudio',
       availability: 'Available for roles & freelance',
       email: 'fadidevstudio@gmail.com',
@@ -21,6 +21,8 @@ describe('profile content', () => {
   });
   it('has experience, skills, bio and contact', () => {
     expect(EXPERIENCE.map((e) => e.org)).toEqual([
+      'Zigex',
+      'Rinork',
       'SEED — Skills Enhancement and Empowerment through Digitalization',
       'GDG On Campus Bamenda',
     ]);

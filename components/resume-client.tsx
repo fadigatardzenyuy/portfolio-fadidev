@@ -25,7 +25,7 @@ export default function ResumeClient() {
                 <header className="border-b-4 border-black pb-8 mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                     <div>
                         <h1 className="text-5xl font-black uppercase tracking-tighter mb-2">Abdul Fadiga</h1>
-                        <p className="text-xl font-medium text-gray-600">Full-Stack JavaScript Developer</p>
+                        <p className="text-xl font-medium text-gray-600">Full-Stack & DevOps Engineer</p>
                     </div>
                     <div className="text-sm font-medium space-y-1 text-right">
                         <div className="flex items-center gap-2 justify-end">
@@ -57,7 +57,7 @@ export default function ResumeClient() {
                 {/* Summary */}
                 <section className="mb-10">
                     <p className="text-gray-700 leading-relaxed">
-                        Full-stack developer specialized in Next.js, React, TypeScript, and Node.js, with hands-on experience building payment-integrated web platforms using Supabase and PostgreSQL. Known for shipping on deadline, learning fast, and mentoring peers — eager to contribute to a product-focused engineering team.
+                        Full-stack and DevOps engineer specialized in Next.js, React, TypeScript, and Node.js/Express, with hands-on experience deploying to VPS and AWS, automating with Docker and GitHub Actions, and building payment-integrated platforms with Supabase and PostgreSQL. Co-founder and CTO of Zigex. Known for shipping on deadline, learning fast, and mentoring peers.
                     </p>
                 </section>
 
@@ -70,6 +70,33 @@ export default function ResumeClient() {
                         {/* Experience */}
                         <section>
                             <h2 className="text-2xl font-black uppercase tracking-widest border-b border-gray-200 pb-2 mb-6">Professional Experience</h2>
+
+                            <div className="mb-8">
+                                <div className="flex justify-between items-baseline mb-1">
+                                    <h3 className="text-xl font-bold">Co-Founder &amp; CTO</h3>
+                                    <span className="text-sm font-bold text-gray-500">Oct 2026 – Present</span>
+                                </div>
+                                <div className="text-leaf font-bold mb-3"><a href="https://www.zigexconnect.com/" className="hover:underline">Zigex</a></div>
+                                <ul className="list-disc list-outside ml-4 space-y-1 text-gray-700">
+                                    <li>Co-founded Zigex and run its technology side: architecture, engineering and deployment of <a href="https://www.zigexconnect.com/" className="underline">zigexconnect.com</a>, a live platform that matches students with internships.</li>
+                                    <li>Built the AI-powered matching engine: student profiles and internship requirements are embedded and ranked by similarity, served through REST APIs to a Next.js frontend.</li>
+                                </ul>
+                            </div>
+
+                            <div className="mb-8">
+                                <div className="flex justify-between items-baseline mb-1">
+                                    <h3 className="text-xl font-bold">Software &amp; DevOps Engineer</h3>
+                                    <span className="text-sm font-bold text-gray-500">2026 – Present</span>
+                                </div>
+                                <div className="text-leaf font-bold mb-3">Rinork</div>
+                                <ul className="list-disc list-outside ml-4 space-y-1 text-gray-700">
+                                    <li>Built and shipped Rinork’s company website in Next.js with an English/French switch and a CMS, deployed on a VPS; it is live.</li>
+                                    <li>Migrated the backend from Next.js to Express in stages using the strangler fig pattern.</li>
+                                    <li>KontriWiFi: ran end-to-end QA on the admin and partner consoles, and set up and debugged hotspot sites in the field, configuring routers and installing solar panels.</li>
+                                    <li>Designed a team knowledge-tracking system with Google Sheets, AppSheet and Gemini.</li>
+                                    <li>Set up and run the company’s social media accounts.</li>
+                                </ul>
+                            </div>
 
                             <div className="mb-8">
                                 <div className="flex justify-between items-baseline mb-1">
@@ -103,13 +130,6 @@ export default function ResumeClient() {
                         <section>
                             <h2 className="text-2xl font-black uppercase tracking-widest border-b border-gray-200 pb-2 mb-6">Key Projects</h2>
                             <div className="space-y-6">
-                                <div>
-                                    <h3 className="text-lg font-bold">
-                                        <a href="https://www.zigexconnect.com/" className="hover:underline">Zigex</a> <span className="text-sm font-normal text-gray-500">2025–2026</span>
-                                    </h3>
-                                    <p className="text-sm text-leaf font-bold mb-1">AI-Enabled Career Matching Engine</p>
-                                    <p className="text-gray-700 text-sm">Constructed an AI-powered internship-matching platform for students with a Next.js frontend built on REST APIs.</p>
-                                </div>
                                 <div>
                                     <h3 className="text-lg font-bold">CamLand</h3>
                                     <p className="text-sm text-leaf font-bold mb-1">Geospatial Land Registry · Rinork Inc</p>
@@ -148,6 +168,16 @@ export default function ResumeClient() {
                             </div>
                         </section>
 
+                        {/* DevOps */}
+                        <section>
+                            <h2 className="text-2xl font-black uppercase tracking-widest border-b border-gray-200 pb-2 mb-6">DevOps &amp; Infrastructure</h2>
+                            <ul className="list-disc list-outside ml-4 space-y-2 text-gray-700 text-sm">
+                                <li>Wrote a 21-page hosting audit, without changing anything on the server, of the host running the University of Bamenda Faculty of Law site and the live AJLP online journal.</li>
+                                <li>Set up New Relic monitoring for the journal and compared payment gateways for it.</li>
+                                <li>Built a LocalStack + Docker + GitHub Actions lab that reproduces a real AWS S3 storage failure.</li>
+                            </ul>
+                        </section>
+
                     </div>
 
                     {/* Sidebar Column */}
@@ -170,7 +200,7 @@ export default function ResumeClient() {
                                 <div>
                                     <h3 className="font-bold text-sm text-gray-400 uppercase mb-2">Languages & Frameworks</h3>
                                     <div className="flex flex-wrap gap-2">
-                                        {['JavaScript (ES6+)', 'TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'Tailwind CSS', 'HTML5', 'CSS3'].map(s => (
+                                        {['JavaScript (ES6+)', 'TypeScript', 'React', 'React Native', 'Next.js', 'Node.js', 'Python', 'Tailwind CSS', 'HTML5', 'CSS3'].map(s => (
                                             <span key={s} className="bg-gray-100 px-2 py-1 rounded text-xs font-medium">{s}</span>
                                         ))}
                                     </div>
@@ -178,7 +208,7 @@ export default function ResumeClient() {
                                 <div>
                                     <h3 className="font-bold text-sm text-gray-400 uppercase mb-2">Backend & APIs</h3>
                                     <div className="flex flex-wrap gap-2">
-                                        {['REST API Design', 'Express.js', 'Django REST Framework', 'MTN/Orange Mobile Money'].map(s => (
+                                        {['REST API Design', 'Express.js', 'Django REST Framework', 'Supabase', 'MTN/Orange Mobile Money'].map(s => (
                                             <span key={s} className="bg-gray-100 px-2 py-1 rounded text-xs font-medium">{s}</span>
                                         ))}
                                     </div>
@@ -186,10 +216,18 @@ export default function ResumeClient() {
                                 <div>
                                     <h3 className="font-bold text-sm text-gray-400 uppercase mb-2">Tools & Databases</h3>
                                     <div className="flex flex-wrap gap-2">
-                                        {['PostgreSQL', 'Supabase', 'Git', 'VS Code', 'Figma', 'Postman', 'Vercel', 'CI/CD'].map(s => (
+                                        {['PostgreSQL', 'Git', 'VS Code', 'Figma', 'Postman', 'Vercel'].map(s => (
                                             <span key={s} className="bg-gray-100 px-2 py-1 rounded text-xs font-medium">{s}</span>
                                         ))}
                                     </div>
+                                <div>
+                                    <h3 className="font-bold text-sm text-gray-400 uppercase mb-2">DevOps &amp; Cloud</h3>
+                                    <div className="flex flex-wrap gap-2">
+                                        {['Docker', 'GitHub Actions', 'AWS (EC2, S3, IAM, CloudWatch)', 'VPS deployment', 'New Relic', 'Plesk', 'Networking (routers, Wi-Fi access points)'].map(s => (
+                                            <span key={s} className="bg-gray-100 px-2 py-1 rounded text-xs font-medium">{s}</span>
+                                        ))}
+                                    </div>
+                                </div>
                                 </div>
                             </div>
                         </section>
@@ -203,6 +241,12 @@ export default function ResumeClient() {
                                     <p className="text-gray-600 text-xs">1st place — Best Technical Architecture</p>
                                 </li>
                             </ul>
+                        </section>
+
+                        {/* Teaching */}
+                        <section>
+                            <h2 className="text-lg font-black uppercase tracking-widest border-b border-gray-200 pb-2 mb-4">Teaching</h2>
+                            <p className="text-sm text-gray-700">Tutor in Angular, React, JavaScript and backend development. Course material published on DEV.to and Medium.</p>
                         </section>
 
                         {/* Languages */}

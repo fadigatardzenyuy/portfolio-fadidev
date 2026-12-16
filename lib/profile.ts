@@ -4,7 +4,7 @@ export const PITCH = 'Abdul Fadiga — UI/UX-focused full-stack developer. Avail
 
 export const BADGE = {
   name: 'Abdul Fadiga',
-  role: 'UI/UX Engineer & Full-Stack Developer',
+  role: 'Full-Stack & DevOps Engineer',
   studio: 'FadidevStudio',
   availability: 'Available for roles & freelance',
   email: 'fadidevstudio@gmail.com',
@@ -17,6 +17,20 @@ export const BIO =
 export type Experience = { role: string; org: string; period: string; summary: string };
 
 export const EXPERIENCE: Experience[] = [
+  {
+    role: 'Co-Founder & CTO',
+    org: 'Zigex',
+    period: 'Oct 2026 – Present',
+    summary:
+      'Co-founded Zigex and run its technology side: architecture, engineering and deployment of zigexconnect.com, a live platform that matches students with internships.',
+  },
+  {
+    role: 'Software & DevOps Engineer',
+    org: 'Rinork',
+    period: '2026 – Present',
+    summary:
+      "Built and shipped Rinork's bilingual company website on a VPS, migrated its backend from Next.js to Express, and ran QA and field setup for the KontriWiFi hotspot network.",
+  },
   {
     role: 'Web Department Lead',
     org: 'SEED — Skills Enhancement and Empowerment through Digitalization',
@@ -83,7 +97,7 @@ export const EDUCATION = {
 } as const;
 
 /** Main tools, from the résumé's skills lists. */
-export const TOOLS = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'Figma', 'Git', 'Vercel'];
+export const TOOLS = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'Docker', 'GitHub Actions', 'AWS', 'Figma'];
 
 /** What Abdul holds to — moved verbatim from the old philosophy section. */
 export const VALUES: { title: string; desc: string }[] = [

@@ -178,7 +178,7 @@ export function Hero() {
 
           <div className="relative flex flex-col gap-4 p-5 md:p-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-gradient-to-t lg:from-forest lg:via-forest/70 lg:to-transparent lg:pt-32">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-lime/80">
-              — UI/UX engineer & full-stack
+              — Full-stack & DevOps engineer
             </p>
             <div className="flex flex-wrap items-center gap-5">
               <Button href="#work" variant="paper">
