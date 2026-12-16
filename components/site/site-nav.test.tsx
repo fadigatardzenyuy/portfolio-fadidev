@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 let pathname = '/blog';
@@ -8,7 +8,10 @@ vi.mock('lenis/react', () => ({ useLenis: () => undefined }));
 
 import { SiteNav } from './site-nav';
 
-afterEach(() => { cleanup(); pathname = '/blog'; });
+afterEach(() => {
+  pathname = '/blog';
+  window.scrollY = 0;
+});
 
 describe('SiteNav', () => {
   it('marks the current page and points Contact back home', () => {
@@ -18,11 +21,33 @@ describe('SiteNav', () => {
     expect(within(nav).getByRole('link', { name: 'Contact' }).getAttribute('href')).toBe('/#contact');
   });
 
-  it('has a home link with his photo', () => {
+  it('sends Start a project to the contact section', () => {
     render(<SiteNav />);
-    const home = screen.getByRole('link', { name: 'Abdul Fadiga — home' });
-    expect(home.getAttribute('href')).toBe('/');
-    expect(home.querySelector('img')).not.toBeNull();
+    expect(screen.getByRole('link', { name: 'Start a project' }).getAttribute('href')).toBe('/#contact');
+  });
+
+  it('scrolls in place on the homepage', () => {
+    pathname = '/';
+    render(<SiteNav />);
+    expect(screen.getByRole('link', { name: 'Start a project', hidden: true }).getAttribute('href')).toBe('#contact');
+  });
+
+  it('stays out of the way of the homepage hero until you scroll', () => {
+    pathname = '/';
+    Object.defineProperty(window, 'innerHeight', { value: 900, configurable: true });
+    render(<SiteNav />);
+    const header = screen.getByRole('banner', { hidden: true });
+    expect(header.getAttribute('data-visible')).toBe('false');
+    act(() => {
+      window.scrollY = 2000;
+      fireEvent.scroll(window);
+    });
+    expect(header.getAttribute('data-visible')).toBe('true');
+  });
+
+  it('is always visible on other pages', () => {
+    render(<SiteNav />);
+    expect(screen.getByRole('banner').getAttribute('data-visible')).toBe('true');
   });
 
   it('opens the command menu', () => {
@@ -32,14 +57,6 @@ describe('SiteNav', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Open command menu' }));
     expect(spy).toHaveBeenCalledTimes(1);
     window.removeEventListener('command-center:open', spy);
-  });
-
-  it('keeps every link visible on phones', () => {
-    render(<SiteNav />);
-    const nav = screen.getByRole('navigation', { name: 'Main' });
-    for (const a of within(nav).getAllByRole('link')) {
-      expect(a.className).not.toMatch(/(^|\s)hidden(\s|$)/);
-    }
   });
 
   it('is hidden when printing', () => {
