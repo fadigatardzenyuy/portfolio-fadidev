@@ -1,87 +1,65 @@
 'use client';
 
-import Link from 'next/link';
-import { ArrowUpRight, Search } from 'lucide-react';
-import { BlogPost } from '@/lib/blog';
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
+import type { BlogPost } from '@/lib/blog';
+import { PostCard } from '@/components/blog/post-card';
 
-interface BlogListProps {
-    posts: BlogPost[];
-    categories: string[];
-}
+type BlogListProps = { posts: BlogPost[]; categories: string[] };
 
 export function BlogList({ posts, categories }: BlogListProps) {
-    const [query, setQuery] = useState('');
-    const [activeCategory, setActiveCategory] = useState('All');
+  const [query, setQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState('All');
 
-    const filtered = useMemo(() => {
-        return posts.filter(post => {
-            const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
-            const q = query.toLowerCase();
-            const matchesQuery = !q || post.title.toLowerCase().includes(q) || post.excerpt.toLowerCase().includes(q);
-            return matchesCategory && matchesQuery;
-        });
-    }, [posts, query, activeCategory]);
-
-    return (
-        <>
-            {/* Search + filter */}
-            <div className="flex flex-col sm:flex-row gap-4 mt-8 mb-2">
-                <div className="relative flex-1 max-w-sm">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
-                    <input
-                        type="text"
-                        placeholder="Search articles..."
-                        value={query}
-                        onChange={e => setQuery(e.target.value)}
-                        className="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-full text-sm font-medium placeholder:text-white/20 outline-none focus:border-primary/50 transition-all"
-                    />
-                </div>
-                <div className="flex flex-wrap gap-2">
-                    {['All', ...categories].map(cat => (
-                        <button
-                            key={cat}
-                            onClick={() => setActiveCategory(cat)}
-                            className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
-                                activeCategory === cat
-                                    ? 'bg-primary text-white'
-                                    : 'border border-white/10 text-white/40 hover:border-white/30 hover:text-white/70'
-                            }`}
-                        >
-                            {cat}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            {/* Grid */}
-            {filtered.length === 0 ? (
-                <div className="py-24 text-center opacity-30">
-                    <p className="text-sm font-bold uppercase tracking-widest">No articles found</p>
-                </div>
-            ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-                    {filtered.map((post) => (
-                        <Link key={post.slug} href={`/blog/${post.slug}`} className="glass-card p-0 group hover:bg-white/5 transition-all overflow-hidden flex flex-col">
-                            <div className="h-48 w-full relative overflow-hidden">
-                                <img src={post.coverImage} alt={post.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                                <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
-                            </div>
-                            <div className="p-8 flex flex-col flex-grow">
-                                <div className="flex justify-between items-start mb-6">
-                                    <span className="text-xs font-bold uppercase tracking-widest text-primary">{post.category}</span>
-                                    <span className="text-xs font-bold uppercase tracking-widest text-[#555]">{post.readTime}</span>
-                                </div>
-                                <h2 className="text-2xl font-black mb-4 group-hover:text-primary transition-colors">{post.title}</h2>
-                                <p className="text-white/60 font-medium mb-8 line-clamp-3 leading-relaxed flex-grow">{post.excerpt}</p>
-                                <div className="flex items-center gap-2 font-bold text-sm mt-auto">
-                                    Read Article <ArrowUpRight className="h-4 w-4 opacity-50 group-hover:opacity-100 transition-opacity" />
-                                </div>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            )}
-        </>
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return posts.filter(
+      (p) =>
+        (activeCategory === 'All' || p.category === activeCategory) &&
+        (!q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q)),
     );
+  }, [posts, query, activeCategory]);
+
+  return (
+    <>
+      <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-2">
+          {['All', ...categories].map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              aria-pressed={activeCategory === cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`rounded-full px-4 py-2 text-[14px] font-medium transition-colors ${
+                activeCategory === cat ? 'bg-forest text-paper' : 'border border-hairline bg-white text-ink hover:bg-paper-dark'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <label className="relative w-full sm:max-w-xs">
+          <span className="sr-only">Search articles</span>
+          <Search aria-hidden="true" className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search articles…"
+            className="w-full rounded-full border border-hairline bg-white py-2.5 pl-11 pr-4 text-[15px] text-ink outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-lime"
+          />
+        </label>
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-24 text-center font-mono text-[13px] text-muted">No articles found</p>
+      ) : (
+        <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </div>
+      )}
+    </>
+  );
 }

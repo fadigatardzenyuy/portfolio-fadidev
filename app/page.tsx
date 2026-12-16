@@ -1,23 +1,26 @@
-import { BentoHero } from '@/components/bento-hero';
-import { BentoProjects } from '@/components/bento-projects';
-import { SkillsGrid } from '@/components/skills-grid';
-import { BentoProcess } from '@/components/bento-process';
-import { BentoFooter } from '@/components/bento-footer';
-import { TestimonialsSection } from '@/components/testimonials-section';
-import { getAllPosts } from '@/lib/blog';
+import { Hero } from '@/components/home/hero';
+import { Statement } from '@/components/home/statement';
+import { WorkStack } from '@/components/home/work-stack';
+import { Services } from '@/components/home/services';
+import { Process } from '@/components/home/process';
+import { About } from '@/components/home/about';
+import { Resume } from '@/components/home/resume';
+import { Faq } from '@/components/home/faq';
+import { Cta } from '@/components/home/cta';
+import { PROJECTS } from '@/lib/projects';
 
 export default function Home() {
-  const posts = getAllPosts();
-  const latestPost = posts[0];
-
   return (
-    <main className="flex min-h-screen flex-col bg-[#030303] selection:bg-primary selection:text-white">
-      <BentoHero latestPost={latestPost} />
-      <BentoProjects />
-      <BentoProcess />
-      <SkillsGrid />
-      <TestimonialsSection />
-      <BentoFooter />
+    <main className="min-h-screen bg-paper selection:bg-lime selection:text-forest">
+      <Hero />
+      <Statement />
+      <WorkStack projects={PROJECTS} />
+      <Services />
+      <Process />
+      <About />
+      <Resume />
+      <Faq />
+      <Cta />
     </main>
   );
 }

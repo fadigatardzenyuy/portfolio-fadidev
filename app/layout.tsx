@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { CommandCenter } from "@/components/command-center";
-import { MobileFAB } from "@/components/mobile-fab";
+import { SiteChrome } from "@/components/site-chrome";
 import { JsonLd } from "@/components/JsonLd";
+import { INTRO_HEAD_SCRIPT } from "@/lib/intro";
 
-const inter = Inter({ subsets: ["latin"] });
+// Self-hosted (Latin subset) so builds never depend on reaching Google Fonts.
+const inter = localFont({ src: "./fonts/inter-latin.woff2", weight: "100 900", variable: "--font-inter", display: "swap" });
+const interTight = localFont({ src: "./fonts/inter-tight-latin.woff2", weight: "200 700", variable: "--font-inter-tight", display: "swap" });
+const anton = localFont({ src: "./fonts/anton-latin.woff2", weight: "400", variable: "--font-anton", display: "swap" });
+const jetbrains = localFont({ src: "./fonts/jetbrains-mono-latin.woff2", weight: "400 500", variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fadidev-studio.vercel.app"),
@@ -21,6 +25,7 @@ export const metadata: Metadata = {
     "FadidevStudio",
     "Abdul Fadiga Developer",
     "UI/UX Engineer",
+    "DevOps Engineer",
     "Full-Stack Developer Cameroon",
     "Product-focused web developer",
     "Frontend Engineering",
@@ -66,12 +71,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6366F1",
-  colorScheme: "dark",
+  themeColor: "#14372B",
+  colorScheme: "light",
 };
 
 import { LenisProvider } from "@/components/lenis-provider";
-import { CustomCursor } from "@/components/custom-cursor";
 import { Analytics } from "@vercel/analytics/react";
 
 export default function RootLayout({
@@ -80,8 +84,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} ${anton.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
+        <noscript>
+          <style>{"[data-intro]{display:none}"}</style>
+        </noscript>
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -91,7 +99,7 @@ export default function RootLayout({
                 "@id": "https://fadidev-studio.vercel.app/#person",
                 name: "Abdul Fadiga",
                 url: "https://fadidev-studio.vercel.app",
-                jobTitle: "UI/UX Engineer & Full-Stack Developer",
+                jobTitle: "Full-Stack & DevOps Engineer",
                 image: "https://fadidev-studio.vercel.app/profile.jpg",
                 sameAs: [
                   "https://github.com/fadigatardzenyuy",
@@ -116,22 +124,16 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} antialiased`}>
+      <body className="font-sans bg-paper text-ink antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="light"
+          forcedTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <LenisProvider>
-            <CustomCursor />
-            <div className="aurora-bg">
-              <div className="aurora-mesh" />
-            </div>
-            <div className="noise-overlay" />
-            <CommandCenter />
-            {children}
-            <MobileFAB />
+            <SiteChrome>{children}</SiteChrome>
             <Analytics />
           </LenisProvider>
         </ThemeProvider>

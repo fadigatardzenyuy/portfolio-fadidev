@@ -1,5 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { PostCard } from '@/components/blog/post-card';
 import { getPostBySlug, getAllPosts } from '@/lib/blog';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
@@ -57,12 +58,12 @@ const codeComponents = {
             return (
                 <div className="relative my-6">
                     {match && (
-                        <span className="absolute top-3 right-4 text-[10px] font-mono font-bold uppercase tracking-widest text-white/25 select-none">
+                        <span className="absolute top-3 right-4 text-[10px] font-mono font-bold uppercase tracking-widest text-paper/40 select-none">
                             {match[1]}
                         </span>
                     )}
-                    <pre className="bg-white/5 border border-white/10 rounded-2xl p-6 overflow-x-auto">
-                        <code className={`font-mono text-sm text-white/80 ${className || ''}`} {...props}>
+                    <pre className="bg-ink border border-hairline rounded-2xl p-6 overflow-x-auto">
+                        <code className={`font-mono text-sm text-paper/90 ${className || ''}`} {...props}>
                             {children}
                         </code>
                     </pre>
@@ -70,7 +71,7 @@ const codeComponents = {
             );
         }
         return (
-            <code className="text-primary bg-primary/10 px-1.5 py-0.5 rounded text-[0.875em] font-mono" {...props}>
+            <code className="text-forest bg-lime/30 px-1.5 py-0.5 rounded text-[0.875em] font-mono" {...props}>
                 {children}
             </code>
         );
@@ -93,7 +94,7 @@ export default async function BlogPostPage({ params }: Props) {
     const headings = parseHeadings(post.content);
 
     return (
-        <main className="min-h-screen bg-[#030303] text-white selection:bg-primary selection:text-white pb-24">
+        <main className="pb-10 pt-28 md:pt-36">
             <JsonLd
                 data={{
                     '@context': 'https://schema.org',
@@ -122,61 +123,36 @@ export default async function BlogPostPage({ params }: Props) {
             />
             <ReadingProgress />
 
-            {/* Hero */}
-            <header className="relative w-full min-h-[70vh] md:min-h-[85vh] flex items-end pt-24 pb-12 md:pb-24 overflow-hidden">
-                <div className="absolute inset-0 z-0">
-                    <img
-                        src={post.coverImage}
-                        alt={post.title}
-                        className="h-full w-full object-cover opacity-40 scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/60 to-transparent" />
-                    <div className="absolute inset-0 bg-[#030303]/30" />
-                </div>
-
-                <div className="px-6 md:px-12 lg:px-24 w-full relative z-10">
-                    <div className="mx-auto max-w-4xl">
-                        <Link
-                            href="/blog"
-                            className="inline-flex items-center gap-2 text-white/40 hover:text-primary transition-all mb-12 md:mb-20 font-black text-[10px] md:text-xs tracking-[0.3em] uppercase group"
-                        >
-                            <ArrowLeft className="h-3 w-3 group-hover:-translate-x-1 transition-transform" />
-                            Back to Writing
+            <header className="px-5 md:px-8">
+                <div className="mx-auto max-w-5xl">
+                    <div className="flex items-center justify-between font-mono text-[13px] text-muted">
+                        <Link href="/blog" className="hover:text-ink">
+                            ← All writing
                         </Link>
-
-                        <div className="flex items-center gap-4 mb-6 md:mb-10">
-                            <span className="px-3 py-1 rounded-full bg-primary/20 backdrop-blur-md border border-primary/20 text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-primary">
-                                {post.category}
-                            </span>
-                            <div className="h-px w-8 bg-white/20" />
-                            <span className="text-white/40 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
-                                {post.readTime}
-                            </span>
-                        </div>
-
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.1] md:leading-[1.0] mb-8 md:mb-12">
-                            {post.title}
-                        </h1>
-                        <p className="text-xl md:text-2xl text-white/50 font-medium leading-relaxed max-w-3xl border-l border-white/10 pl-6 md:pl-10 ml-1">
-                            {post.excerpt}
-                        </p>
+                        <span>
+                            <span className="text-leaf">{post.category}</span> · {post.readTime}
+                        </span>
                     </div>
+                    <h1 className="mt-12 font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-[0.95] tracking-[-0.055em] text-ink">
+                        {post.title}
+                    </h1>
+                    <p className="mt-8 max-w-[52ch] text-[clamp(18px,1.6vw,22px)] leading-relaxed text-ink/75">{post.excerpt}</p>
+                </div>
+                <div className="relative mx-auto mt-12 aspect-[21/9] max-w-6xl overflow-hidden rounded-[28px] bg-paper-dark">
+                    <Image src={post.coverImage} alt="" fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
                 </div>
             </header>
 
-            {/* Content + TOC */}
-            <div className="px-6 md:px-12 lg:px-24 py-12 md:py-24">
-                <div className="mx-auto max-w-7xl flex gap-16 items-start">
-                    <article className="flex-1 min-w-0">
-                        <div className="prose prose-invert prose-lg md:prose-xl max-w-3xl
-                            prose-headings:font-black prose-headings:tracking-tight
-                            prose-p:text-white/70 prose-p:leading-relaxed
-                            prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-                            prose-li:text-white/70
-                            prose-strong:text-white
+            <div className="px-5 py-16 md:px-8 md:py-24">
+                <div className="mx-auto flex max-w-6xl items-start gap-16">
+                    <article className="min-w-0 flex-1">
+                        <div className="prose prose-lg mx-auto max-w-[68ch] md:prose-xl
+                            prose-headings:font-display prose-headings:font-semibold prose-headings:tracking-[-0.035em] prose-headings:text-ink
+                            prose-p:text-ink/80 prose-p:leading-relaxed
+                            prose-a:text-leaf prose-a:underline prose-a:underline-offset-4
+                            prose-li:text-ink/80 prose-strong:text-ink
                             prose-img:rounded-2xl
-                            prose-code:text-primary prose-code:before:content-none prose-code:after:content-none
-                            prose-pre:bg-white/5 prose-pre:border prose-pre:border-white/10 prose-pre:rounded-2xl
+                            prose-code:before:content-none prose-code:after:content-none
                             [&_[data-rehype-pretty-code-figure]]:my-6
                             [&_pre]:overflow-x-auto
                             [&_[data-language]]:text-xs [&_[data-language]]:font-mono">
@@ -194,33 +170,15 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
             </div>
 
-            {/* Related Posts */}
             {fallbackPosts.length > 0 && (
-                <section className="px-6 md:px-12 lg:px-24 pt-12 border-t border-white/5">
-                    <div className="mx-auto max-w-7xl">
-                        <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-white/30 mb-8">
-                            {relatedPosts.length ? 'More in ' + post.category : 'More Writing'}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            {fallbackPosts.map(p => (
-                                <Link
-                                    key={p.slug}
-                                    href={`/blog/${p.slug}`}
-                                    className="glass-card p-0 group hover:bg-white/5 transition-all overflow-hidden flex flex-col"
-                                >
-                                    <div className="h-36 w-full relative overflow-hidden">
-                                        <img src={p.coverImage} alt={p.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-70" />
-                                    </div>
-                                    <div className="p-6">
-                                        <span className="text-xs font-bold uppercase tracking-widest text-primary block mb-3">{p.category}</span>
-                                        <h3 className="font-black text-lg mb-2 group-hover:text-primary transition-colors leading-snug">{p.title}</h3>
-                                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-white/30 mt-4">
-                                            Read <ArrowUpRight className="h-3 w-3" />
-                                        </div>
-                                    </div>
-                                </Link>
-                            ))}
-                        </div>
+                <section aria-labelledby="more-writing" className="border-t border-hairline px-5 pt-16 md:px-8">
+                    <h2 id="more-writing" className="font-display text-[clamp(32px,4vw,56px)] font-semibold tracking-[-0.045em] text-ink">
+                        {relatedPosts.length ? `More in ${post.category}` : 'More writing'}
+                    </h2>
+                    <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-3">
+                        {fallbackPosts.map((p) => (
+                            <PostCard key={p.slug} post={p} />
+                        ))}
                     </div>
                 </section>
             )}
