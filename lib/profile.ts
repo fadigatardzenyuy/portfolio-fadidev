@@ -74,3 +74,13 @@ export const PROCESS: { title: string; desc: string }[] = [
   { title: 'Integrate', desc: 'Wire the frontend to whatever backend and APIs are behind it.' },
   { title: 'Iterate', desc: 'Fix what turns out to be wrong once real people are using it.' },
 ];
+
+/** From the résumé. */
+export const EDUCATION = {
+  school: 'University of Bamenda',
+  degree: 'B.Eng. in Computer Engineering',
+  period: 'Expected Dec 2026',
+} as const;
+
+/** Main tools, from the résumé's skills lists. */
+export const TOOLS = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'Figma', 'Git', 'Vercel'];

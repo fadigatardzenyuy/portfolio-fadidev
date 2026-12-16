@@ -4,7 +4,8 @@ import { WorkStack } from '@/components/home/work-stack';
 import { Services } from '@/components/home/services';
 import { Process } from '@/components/home/process';
 import { About } from '@/components/home/about';
-import { Testimonials } from '@/components/home/testimonials';
+import { Resume } from '@/components/home/resume';
+import { Faq } from '@/components/home/faq';
 import { Cta } from '@/components/home/cta';
 import { PROJECTS } from '@/lib/projects';
 
@@ -17,7 +18,8 @@ export default function Home() {
       <Services />
       <Process />
       <About />
-      <Testimonials />
+      <Resume />
+      <Faq />
       <Cta />
     </main>
   );
