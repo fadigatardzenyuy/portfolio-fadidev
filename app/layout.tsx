@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteChrome } from "@/components/site-chrome";
 import { JsonLd } from "@/components/JsonLd";
 import { INTRO_HEAD_SCRIPT } from "@/lib/intro";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const interTight = Inter_Tight({ subsets: ["latin"], weight: ["200", "600", "700"], variable: "--font-inter-tight" });
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains" });
+// Self-hosted (Latin subset) so builds never depend on reaching Google Fonts.
+const inter = localFont({ src: "./fonts/inter-latin.woff2", weight: "100 900", variable: "--font-inter", display: "swap" });
+const interTight = localFont({ src: "./fonts/inter-tight-latin.woff2", weight: "200 700", variable: "--font-inter-tight", display: "swap" });
+const anton = localFont({ src: "./fonts/anton-latin.woff2", weight: "400", variable: "--font-anton", display: "swap" });
+const jetbrains = localFont({ src: "./fonts/jetbrains-mono-latin.woff2", weight: "400 500", variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fadidev-studio.vercel.app"),
