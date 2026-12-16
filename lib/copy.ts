@@ -26,6 +26,12 @@ export const COPY = {
   contactIntro: 'Four short steps, about two minutes. I read every enquiry myself.', // DRAFT
   contactWhere: 'Bamenda, Cameroon. Working remotely with teams anywhere.', // DRAFT
   contactReply: 'By email, usually within a couple of working days.', // DRAFT
+  aboutOnePerson:
+    'The person who designs your product is the one who builds it, from the first sketch to the deployed app and the fixes after.', // DRAFT
+  behindTheWork: 'Paper and Figma first, then the code, then the people who will use it.', // DRAFT
+  servicesIntro:
+    'Design, build and look after web products. The person on your first call is the one who designs it, builds it and supports it once it is live.', // DRAFT
+  stackBlurb: 'The tools behind the products in my portfolio, counted by how many projects use them.',
   ctaTitleLead: "Let's build something",
   ctaTitleAccent: 'useful.',
 } as const;

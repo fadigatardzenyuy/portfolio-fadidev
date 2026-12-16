@@ -15,6 +15,8 @@ const subscribeScroll = (cb: () => void) => {
 };
 /** True once the homepage hero (which has its own nav) is mostly scrolled past. */
 const pastHero = () => window.scrollY > window.innerHeight * 0.6;
+/** The availability line beside the logo only shows at the very top (it would overlap content). */
+const atTop = () => window.scrollY < 40;
 
 function ServicesMenu({ current, tab }: { current: boolean; tab: number }) {
   const [open, setOpen] = useState(false);
@@ -75,6 +77,7 @@ export function SiteNav() {
   const pathname = usePathname() ?? '/';
   const isHome = pathname === '/';
   const scrolled = useSyncExternalStore(subscribeScroll, pastHero, () => false);
+  const top = useSyncExternalStore(subscribeScroll, atTop, () => true);
   const active = activeNavId(pathname);
   const visible = !isHome || scrolled;
   const tab = visible ? 0 : -1;
@@ -92,7 +95,9 @@ export function SiteNav() {
           Abdul
         </Link>
         {!isHome && (
-          <div className="hidden text-[13px] leading-tight text-ink xl:block">
+          <div
+            className={`hidden text-[13px] leading-tight text-ink transition-opacity duration-300 xl:block ${top ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+          >
             <p className="flex items-center gap-2">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#7fae0f]" />
               {BADGE.availability}

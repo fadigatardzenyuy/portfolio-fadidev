@@ -84,3 +84,11 @@ export const EDUCATION = {
 
 /** Main tools, from the résumé's skills lists. */
 export const TOOLS = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'Figma', 'Git', 'Vercel'];
+
+/** What Abdul holds to — moved verbatim from the old philosophy section. */
+export const VALUES: { title: string; desc: string }[] = [
+  { title: 'User-first thinking', desc: "Start from what the person needs, not what's easiest to build." },
+  { title: 'Design clarity', desc: 'Every screen should make sense without an explanation.' },
+  { title: 'Scalable systems', desc: 'Code that still makes sense once the product doubles in size.' },
+  { title: 'Knowledge sharing', desc: 'Teaching what I know in the open, instead of sitting on it.' },
+];

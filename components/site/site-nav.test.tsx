@@ -59,3 +59,16 @@ describe('SiteNav', () => {
     expect(screen.getByRole('banner').className).toMatch(/print:hidden/);
   });
 });
+
+describe('SiteNav availability line', () => {
+  it('fades out once you scroll, so it never overlaps content', () => {
+    render(<SiteNav />);
+    const line = screen.getByText('Available for roles & freelance').closest('div') as HTMLElement;
+    expect(line.className).toMatch(/opacity-100/);
+    act(() => {
+      window.scrollY = 300;
+      fireEvent.scroll(window);
+    });
+    expect(line.className).toMatch(/opacity-0/);
+  });
+});
