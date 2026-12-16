@@ -44,6 +44,21 @@ describe('WorkStack', () => {
     reduced = false;
   });
 
+  it('ends each card with a feature count stat', () => {
+    const { container } = render(<WorkStack projects={PROJECTS} />);
+    const cards = [...container.querySelectorAll('article')] as HTMLElement[];
+    PROJECTS.forEach((p, i) => {
+      const stat = cards[i].querySelector('[data-stat]') as HTMLElement;
+      expect(stat.textContent).toContain(String(p.keyCapabilities?.length ?? 0));
+      expect(stat.textContent).toMatch(/features, designed and built/);
+    });
+  });
+
+  it('links to all projects from the header', () => {
+    render(<WorkStack projects={PROJECTS} />);
+    expect(screen.getByRole('link', { name: `All ${PROJECTS.length} projects` }).getAttribute('href')).toBe('/projects');
+  });
+
   it('anchors the section as #work', () => {
     const { container } = render(<WorkStack projects={PROJECTS} />);
     expect(container.querySelector('section#work')).not.toBeNull();

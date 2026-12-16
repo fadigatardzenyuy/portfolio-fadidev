@@ -11,5 +11,6 @@ export const COPY = {
   whoItsFor:
     'Startups, NGOs and product teams in Cameroon and abroad who need software that works as well as it looks.', // DRAFT
   whatYouGet: 'A fast, accessible product with clean code your team can keep building on.', // DRAFT
+  workBlurb: 'Products I designed and built end to end, from student matching to land records.', // DRAFT
   heroAvailabilityDetail: 'Roles & freelance · Bamenda, Cameroon', // DRAFT
 } as const;
