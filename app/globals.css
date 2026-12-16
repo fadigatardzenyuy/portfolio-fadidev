@@ -6,6 +6,8 @@
   --color-foreground: #0F1A16;
   --color-forest: #14372B;
   --color-lime: #C8F135;
+  /* Accessible green for accent text on paper (lime fails contrast there). */
+  --color-leaf: #3D7A1E;
   --color-paper: #F3F1EA;
   --color-paper-dark: #E9E6DC;
   --color-ink: #0F1A16;

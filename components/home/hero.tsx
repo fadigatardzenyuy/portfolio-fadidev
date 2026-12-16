@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { BADGE, PITCH, TESTIMONIALS } from "@/lib/profile";
 import { NAV_ITEMS } from "@/lib/nav";
 import { Button } from "@/components/site/button";
+import { COPY } from "@/lib/copy";
 
 /** Organisations behind the testimonials ("Role · Org"), in order. */
 export function trustedOrgs(): string[] {
@@ -34,10 +35,7 @@ function Pitch() {
         typeof p === "string" ? (
           p
         ) : (
-          <span
-            key={i}
-            className="text-forest underline decoration-lime decoration-[6px] underline-offset-[-1px] [text-decoration-skip-ink:none]"
-          >
+          <span key={i} className="text-leaf">
             {p.hl}
           </span>
         ),
@@ -49,9 +47,24 @@ function Pitch() {
 export function Hero() {
   return (
     <section id="top" className="p-2 md:p-3">
-      <div className="grid min-h-[calc(100svh-16px)] overflow-hidden rounded-[28px] bg-forest md:min-h-[calc(100svh-24px)] lg:grid-cols-[1.6fr_1fr]">
+      <div className="relative grid min-h-[calc(100svh-16px)] overflow-hidden rounded-[28px] bg-forest md:min-h-[calc(100svh-24px)] lg:grid-cols-[1.6fr_1fr]">
+        <Link
+          href="/"
+          aria-label="Abdul — home"
+          className="absolute left-5 top-5 z-20 flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.03em] text-paper md:left-8 md:top-7"
+        >
+          <Image
+            src="/badge/portrait.jpg"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full object-cover object-[50%_20%] ring-2 ring-paper/80"
+          />
+          Abdul
+        </Link>
+
         {/* Panel first in the DOM so phones and screen readers get the pitch first. */}
-        <div className="relative z-10 m-2 flex flex-col gap-6 rounded-[22px] bg-paper p-6 md:m-3 md:p-8 lg:order-2">
+        <div className="relative z-10 m-2 mt-16 flex flex-col gap-6 rounded-[22px] bg-paper p-6 md:m-3 md:mt-20 md:p-8 lg:order-2 lg:mt-3">
           <nav
             aria-label="Hero"
             className="hidden flex-wrap justify-end gap-x-5 gap-y-1 text-sm font-medium text-ink lg:flex"
@@ -70,41 +83,56 @@ export function Hero() {
           <div className="lg:mt-10">
             <Pitch />
             <ul className="mt-6 space-y-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              <li>— {BADGE.role}</li>
-              <li>— {BADGE.location}</li>
-              <li>— {BADGE.studio}</li>
+              {COPY.heroStrengths.map((s) => (
+                <li key={s}>
+                  <span className="text-leaf">—</span> {s}
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div className="mt-auto space-y-4">
-            <div className="rounded-2xl bg-paper-dark p-4">
+          <div className="mt-auto space-y-5">
+            <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
                 Résumé
               </p>
-              <p className="mt-2 font-display text-lg font-semibold text-ink">
-                {BADGE.name}
-              </p>
-              <p className="text-sm text-muted">{BADGE.role}</p>
+              <div className="mt-2 rounded-2xl bg-paper-dark p-4">
+                <p className="font-display text-lg font-semibold text-ink">
+                  {BADGE.name}
+                </p>
+                <p className="text-sm text-muted">{COPY.heroRole}</p>
+                <Link
+                  href="/resume"
+                  className="group mt-3 flex items-center justify-between rounded-full bg-forest py-1.5 pl-4 pr-1.5 text-sm font-semibold text-paper"
+                >
+                  Download CV
+                  <span
+                    aria-hidden="true"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-lime text-forest transition-transform group-hover:translate-x-0.5"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              </div>
               <Link
                 href="/resume"
-                className="group mt-3 flex items-center justify-between rounded-full bg-forest py-1.5 pl-4 pr-1.5 text-sm font-semibold text-paper"
+                className="mt-2 inline-block font-mono text-[10px] uppercase tracking-[0.18em] text-muted hover:text-ink"
               >
-                View résumé
-                <span
-                  aria-hidden="true"
-                  className="grid h-8 w-8 place-items-center rounded-full bg-lime text-forest transition-transform group-hover:translate-x-0.5"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </span>
+                View in browser · 1 page
               </Link>
             </div>
-            <p className="flex items-center gap-2 text-sm font-medium text-forest">
-              <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-80 motion-reduce:animate-none" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#7fae0f]" />
-              </span>
-              {BADGE.availability}
-            </p>
+            <div className="border-t border-hairline pt-4">
+              <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-leaf">
+                <span aria-hidden="true" className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-80 motion-reduce:animate-none" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-leaf" />
+                </span>
+                <span>Available for work</span>
+              </p>
+              <p className="mt-1.5 text-sm text-muted">
+                {COPY.heroAvailabilityDetail}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -113,11 +141,28 @@ export function Hero() {
           {/* Phones: a fixed-ratio stage; desktop: fills the card. */}
           <div className="relative h-[125cqw] shrink-0 lg:absolute lg:inset-0 lg:h-auto">
             <div
-              data-giant-name
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-[4%] select-none text-center font-name text-[41cqw] uppercase leading-[0.82] text-lime"
+              className="pointer-events-none absolute inset-x-[4%] top-[9%] select-none"
             >
-              ABDUL
+              <span
+                data-code-tag
+                className="block font-mono text-[11px] text-lime/60"
+              >
+                {"<h1>"}
+              </span>
+              <div
+                data-giant-name
+                aria-hidden="true"
+                className="text-center font-name text-[38cqw] uppercase leading-[0.82] text-lime"
+              >
+                ABDUL
+              </div>
+              <span
+                data-code-tag
+                className="block text-right font-mono text-[11px] text-lime/60"
+              >
+                {"</h1>"}
+              </span>
             </div>
             <div className="absolute bottom-0 left-1/2 h-[84%] w-full -translate-x-1/2 lg:h-[88%] lg:w-[min(100%,72cqw)] lg:-translate-x-[42%]">
               <Image
@@ -140,7 +185,7 @@ export function Hero() {
                 View my work
               </Button>
               <a
-                href="#contact"
+                href="/contact"
                 className="text-sm font-semibold text-paper underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime"
               >
                 Get in touch

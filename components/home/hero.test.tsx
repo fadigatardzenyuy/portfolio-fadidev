@@ -23,8 +23,22 @@ describe('Hero', () => {
   it('links to work, contact and the résumé', () => {
     render(<Hero />);
     expect(screen.getByRole('link', { name: /View my work/ }).getAttribute('href')).toBe('#work');
-    expect(screen.getByRole('link', { name: /Get in touch/ }).getAttribute('href')).toBe('#contact');
-    expect(screen.getByRole('link', { name: /View résumé/ }).getAttribute('href')).toBe('/resume');
+    expect(screen.getByRole('link', { name: /Get in touch/ }).getAttribute('href')).toBe('/contact');
+    expect(screen.getByRole('link', { name: /Download CV/ }).getAttribute('href')).toBe('/resume');
+    expect(screen.getByRole('link', { name: /View in browser/ }).getAttribute('href')).toBe('/resume');
+  });
+
+  it('has the avatar logo chip and decorative code tags around the name', () => {
+    const { container } = render(<Hero />);
+    expect(screen.getByRole('link', { name: 'Abdul — home' }).getAttribute('href')).toBe('/');
+    const tags = [...container.querySelectorAll('[data-code-tag]')].map((t) => t.textContent);
+    expect(tags).toEqual(['<h1>', '</h1>']);
+    for (const t of container.querySelectorAll('[data-code-tag]')) expect(t.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it('shows availability under a label', () => {
+    render(<Hero />);
+    expect(screen.getByText('Available for work')).toBeTruthy();
   });
 
   it('shows who trusts him, from the real testimonials', () => {
