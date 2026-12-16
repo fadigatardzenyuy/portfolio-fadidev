@@ -5,7 +5,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 // Bento like the reference: photo · dark / white · photo. Photos are placeholders until Abdul sends his own.
 const CARDS = [
-  { span: 'lg:col-span-7', theme: 'photo', image: '/projects/zigex/community.png' },
+  { span: 'lg:col-span-7', theme: 'photo', image: '/projects/zigex/features.png' },
   { span: 'lg:col-span-5', theme: 'dark' },
   { span: 'lg:col-span-5', theme: 'light' },
   { span: 'lg:col-span-7', theme: 'photo', image: '/projects/camland/map-view.png' },

@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
         stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
         year: '2025',
         status: 'Live',
-        coverImage: '/projects/zigex/landing.png',
+        coverImage: '/projects/zigex/home.png',
         href: 'https://www.zigexconnect.com/',
         description: "Zigex pulls internship listings into one place and matches students to roles based on their actual skills and field of study, instead of leaving it to luck and whoever saw the WhatsApp message first.",
         problem: "In Cameroon, internship listings mostly travel by word of mouth — they show up in WhatsApp groups and are often gone before most students even see them. Nobody's really matched to anything; students apply to whatever they can find, and companies end up sorting through applicants who don't fit.",
@@ -44,7 +44,7 @@ export const PROJECTS: Project[] = [
             'A REST API handling profile, matching, and listings data',
             "Matching runs on embedding similarity rather than a rules engine — closer to \"these two read alike\" than checking boxes",
         ],
-        screenshots: ['/projects/zigex/landing.png', '/projects/zigex/matching-results.png', '/projects/zigex/community.png'],
+        screenshots: ['/projects/zigex/home.png', '/projects/zigex/opportunities.png', '/projects/zigex/features.png', '/projects/zigex/companies.png'],
         githubHref: 'https://github.com/fadigatardzenyuy',
     },
     {

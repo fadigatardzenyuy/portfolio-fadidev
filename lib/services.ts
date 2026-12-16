@@ -7,14 +7,14 @@ export const SERVICES: Service[] = [
     title: 'UI/UX design',
     desc: 'Flows, wireframes and interfaces shaped around how people actually use the product.', // DRAFT
     tools: ['Figma', 'Framer'],
-    image: '/projects/zigex/matching-results.png',
+    image: '/projects/zigex/opportunities.png',
   },
   {
     slug: 'frontend-engineering',
     title: 'Frontend engineering',
     desc: 'Fast, accessible React and Next.js interfaces that look exactly like the design.', // DRAFT
     tools: ['React', 'Next.js', 'TypeScript', 'Tailwind'],
-    image: '/projects/zigex/landing.png',
+    image: '/projects/zigex/home.png',
   },
   {
     slug: 'full-stack-products',
