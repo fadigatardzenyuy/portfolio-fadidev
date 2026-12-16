@@ -16,7 +16,7 @@ export function About() {
           </div>
         </div>
         <div className="lg:pt-24">
-          <p className="font-display text-[clamp(22px,2.4vw,34px)] font-medium leading-snug tracking-[-0.02em] text-ink">{BIO}</p>
+          <p className="text-[clamp(22px,2.4vw,34px)] font-normal leading-snug tracking-[-0.02em] text-ink">{BIO}</p>
           <ol className="mt-12 border-t border-hairline">
             {EXPERIENCE.map((e) => (
               <li key={e.org} className="grid gap-2 border-b border-hairline py-6 md:grid-cols-[180px_1fr]">
