@@ -65,3 +65,12 @@ export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abdul-fadiga-775a5a284/' },
   { label: 'X', href: 'https://x.com/fadidev' },
 ] as const;
+
+/** How Abdul works — moved verbatim from the old process section. */
+export const PROCESS: { title: string; desc: string }[] = [
+  { title: 'Understand', desc: "Figure out what's actually being asked for, not just what's on the ticket." },
+  { title: 'Design', desc: 'Sketch out how it should work before touching any code.' },
+  { title: 'Build', desc: 'Write it, then test it against how people will actually use it.' },
+  { title: 'Integrate', desc: 'Wire the frontend to whatever backend and APIs are behind it.' },
+  { title: 'Iterate', desc: 'Fix what turns out to be wrong once real people are using it.' },
+];

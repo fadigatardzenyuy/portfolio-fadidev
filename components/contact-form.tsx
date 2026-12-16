@@ -31,7 +31,7 @@ export function ContactForm() {
         }
     };
 
-    const inputClass = "w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-white/20 font-medium outline-none focus:border-primary/50 focus:bg-white/8 transition-all";
+    const inputClass = "w-full rounded-2xl border border-hairline bg-white px-5 py-4 font-medium text-ink outline-none transition-all placeholder:text-muted/70 focus:border-forest focus:ring-2 focus:ring-lime";
 
     return (
         <AnimatePresence mode="wait">
@@ -42,12 +42,12 @@ export function ContactForm() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="flex flex-col items-center justify-center py-16 gap-4 text-center"
                 >
-                    <CheckCircle className="h-10 w-10 text-emerald-400" />
-                    <h3 className="text-xl font-black">Message sent!</h3>
-                    <p className="text-white/50 text-sm max-w-xs">I&apos;ll get back to you within 24 hours.</p>
+                    <CheckCircle className="h-10 w-10 text-forest" />
+                    <h3 className="font-display text-xl font-semibold text-forest">Message sent!</h3>
+                    <p className="max-w-xs text-sm text-muted">I&apos;ll get back to you within 24 hours.</p>
                     <button
                         onClick={() => setStatus('idle')}
-                        className="mt-4 text-xs font-bold uppercase tracking-widest text-primary hover:underline"
+                        className="mt-4 text-xs font-bold uppercase tracking-widest text-forest hover:underline"
                     >
                         Send another
                     </button>
@@ -62,7 +62,7 @@ export function ContactForm() {
                 >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label className="text-xs font-bold uppercase tracking-widest text-white/30 block mb-2">Name</label>
+                            <label className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Name</label>
                             <input
                                 name="name"
                                 value={form.name}
@@ -73,7 +73,7 @@ export function ContactForm() {
                             />
                         </div>
                         <div>
-                            <label className="text-xs font-bold uppercase tracking-widest text-white/30 block mb-2">Email</label>
+                            <label className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Email</label>
                             <input
                                 name="email"
                                 type="email"
@@ -86,7 +86,7 @@ export function ContactForm() {
                         </div>
                     </div>
                     <div>
-                        <label className="text-xs font-bold uppercase tracking-widest text-white/30 block mb-2">Message</label>
+                        <label className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Message</label>
                         <textarea
                             name="message"
                             value={form.message}
@@ -99,7 +99,7 @@ export function ContactForm() {
                     </div>
 
                     {status === 'error' && (
-                        <div className="flex items-center gap-2 text-red-400 text-sm font-medium">
+                        <div className="flex items-center gap-2 text-sm font-medium text-red-700">
                             <AlertCircle className="h-4 w-4" />
                             Something went wrong. Try emailing directly: fadidevstudio@gmail.com
                         </div>
@@ -108,7 +108,7 @@ export function ContactForm() {
                     <button
                         type="submit"
                         disabled={status === 'loading'}
-                        className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-primary text-white rounded-full font-black hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex w-full items-center justify-center gap-3 rounded-full bg-forest px-8 py-4 font-semibold text-paper transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {status === 'loading' ? (
                             <><Loader2 className="h-4 w-4 animate-spin" /> Sending...</>
