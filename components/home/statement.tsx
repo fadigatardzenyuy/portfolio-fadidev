@@ -79,7 +79,7 @@ export function Statement() {
         ))}
       </h2>
 
-      <ul aria-label="Technologies across my projects" className="relative mt-12 flex flex-wrap gap-2.5">
+      <ul aria-label="Technologies across my projects" data-reveal className="relative mt-12 flex flex-wrap gap-2.5">
         {chips.map((c) => {
           const Icon = ICONS[c.tech] ?? Braces;
           return (
@@ -99,7 +99,7 @@ export function Statement() {
 
       <div className="relative mt-20 grid border-t border-ink/70 md:grid-cols-3">
         {COLUMNS.map((col, i) => (
-          <div key={col.title} className={`py-7 ${i < 2 ? 'border-hairline md:border-r md:pr-8' : ''} ${i > 0 ? 'md:pl-8' : ''}`}>
+          <div key={col.title} data-reveal className={`py-7 ${i < 2 ? 'border-hairline md:border-r md:pr-8' : ''} ${i > 0 ? 'md:pl-8' : ''}`}>
             <h3 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">{col.title}</h3>
             <p className="mt-3 max-w-[38ch] text-[17px] leading-relaxed text-muted">
               {col.body}

@@ -7,7 +7,7 @@ export function WorksGrid({ projects }: { projects: Project[] }) {
   return (
     <main className="px-5 pb-10 pt-32 md:px-8 md:pt-40">
       <header className="flex items-end justify-between gap-6 border-b border-ink/70 pb-6">
-        <h1 className="font-display text-[clamp(64px,10vw,160px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">Work</h1>
+        <h1 data-reveal-words className="font-display text-[clamp(64px,10vw,160px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">Work</h1>
         <p className="pb-2 font-mono text-[13px] text-muted">
           Showing <span className="text-ink">({projects.length})</span> projects
         </p>
@@ -19,7 +19,7 @@ export function WorksGrid({ projects }: { projects: Project[] }) {
           const narrow = i % 4 === 1 || i % 4 === 2;
           const offset = i % 2 === 1 ? 'md:mt-32' : '';
           return (
-            <article key={p.slug} data-work-card className={`${offset} ${narrow ? 'md:mx-auto md:w-[78%]' : ''}`}>
+            <article key={p.slug} data-reveal data-work-card className={`${offset} ${narrow ? 'md:mx-auto md:w-[78%]' : ''}`}>
               <Link
                 href={`/projects/${p.slug}`}
                 data-cursor="View case"

@@ -35,13 +35,13 @@ export function Button({ href, variant = 'solid', children, className = '', arro
   );
   if (/^(https?:|mailto:)/.test(href)) {
     return (
-      <a href={href} className={cls} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+      <a href={href} data-magnetic className={cls} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
         {inner}
       </a>
     );
   }
   return (
-    <Link href={href} className={cls}>
+    <Link href={href} data-magnetic className={cls}>
       {inner}
     </Link>
   );

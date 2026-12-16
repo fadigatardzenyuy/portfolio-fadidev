@@ -22,7 +22,7 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
   return (
     <section id="work" aria-labelledby="work-heading" className="px-3 pt-24 md:px-6 md:pt-32">
       <div className="flex flex-col gap-6 px-2 md:flex-row md:items-end md:justify-between">
-        <h2 id="work-heading" className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
+        <h2 id="work-heading" data-reveal-words className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
           {heading}
           <sup className="ml-1 align-super font-mono text-[0.22em] font-normal tracking-normal text-muted">({total})</sup>
         </h2>

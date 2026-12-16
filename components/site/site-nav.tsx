@@ -150,6 +150,7 @@ export function SiteNav() {
 
       <Link
         href="/contact"
+        data-magnetic
         tabIndex={tab}
         aria-label="Start a project"
         className="group flex shrink-0 items-center gap-3 rounded-full bg-forest p-1 text-sm font-semibold text-paper transition hover:bg-ink md:pl-5"

@@ -15,7 +15,7 @@ export function Services() {
   return (
     <section aria-labelledby="services-heading" className="px-5 pt-28 md:px-8 md:pt-36">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h2 id="services-heading" className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
+        <h2 id="services-heading" data-reveal-words className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
           Five things I do well
         </h2>
         <div className="max-w-[420px] md:text-right">
@@ -33,6 +33,7 @@ export function Services() {
             return (
               <li
                 key={s.slug}
+                data-reveal
                 tabIndex={0}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}

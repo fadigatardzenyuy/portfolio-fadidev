@@ -15,7 +15,7 @@ export function Process() {
   return (
     <section aria-labelledby="process-heading" className="px-5 pt-28 md:px-8 md:pt-36">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h2 id="process-heading" className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
+        <h2 id="process-heading" data-reveal-words className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
           {COPY.processTitle}
         </h2>
         <p className="max-w-[380px] text-[17px] leading-relaxed text-muted md:text-right">{COPY.processBlurb}</p>
@@ -30,6 +30,7 @@ export function Process() {
             <article
               key={p.title}
               data-phase
+              data-reveal
               className={`relative flex min-h-[380px] flex-col overflow-hidden rounded-[24px] p-7 md:min-h-[460px] md:p-9 ${card.span} ${
                 card.theme === 'dark' ? 'bg-forest text-paper' : card.theme === 'light' ? 'border border-hairline bg-white text-ink' : 'bg-ink text-paper'
               }`}
