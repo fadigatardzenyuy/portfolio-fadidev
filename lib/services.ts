@@ -35,6 +35,6 @@ export const SERVICES: Service[] = [
     title: 'Mentoring & workshops',
     desc: 'Hands-on training for developer teams and communities, from React to REST APIs.', // DRAFT
     tools: ['Next.js', 'Node.js', 'Git'],
-    image: '/projects/camland/hero.png',
+    image: '/projects/camland/country.png',
   },
 ];

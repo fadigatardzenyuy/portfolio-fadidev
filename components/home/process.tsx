@@ -8,7 +8,7 @@ const CARDS = [
   { span: 'lg:col-span-7', theme: 'photo', image: '/projects/zigex/features.png' },
   { span: 'lg:col-span-5', theme: 'dark' },
   { span: 'lg:col-span-5', theme: 'light' },
-  { span: 'lg:col-span-7', theme: 'photo', image: '/projects/camland/map-view.png' },
+  { span: 'lg:col-span-7', theme: 'photo', image: '/projects/camland/map.png' },
 ] as const;
 
 export function Process() {

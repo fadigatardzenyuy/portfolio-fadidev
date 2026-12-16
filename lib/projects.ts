@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
         year: '2026',
         status: 'In Progress',
         client: 'Rinork Inc',
-        coverImage: '/projects/camland/hero.png',
+        coverImage: '/projects/camland/map.png',
         description: "CamLand turns the land registry into something you can actually search. Every parcel is mapped as a polygon with its ownership history, documents, and boundaries attached, so pulling up a record takes seconds instead of weeks in a paper archive.",
         problem: "Land ownership records in Cameroon are still mostly on paper. They're slow to check, easy to lose, and a big part of why land disputes and duplicate sales keep happening. Verifying a single parcel can mean weeks of digging through physical archives.",
         approach: "I modeled the parcel data in PostgreSQL with PostGIS so boundaries and spatial queries hold up, then served it through a Django REST API to a Next.js/TypeScript frontend. Parcels show up as polygons on an interactive Google Maps view, so boundaries are something you look at rather than read out of a document.",
@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
             'A Django REST API in front of it, feeding parcel geometry and ownership data to the Next.js/TypeScript frontend',
             'Map rendering on the Google Maps API, tuned so polygon overlays stay smooth as parcel counts grow',
         ],
-        screenshots: ['/projects/camland/hero.png', '/projects/camland/map-view.png', '/projects/camland/parcel-detail.png'],
+        screenshots: ['/projects/camland/map.png', '/projects/camland/country.png', '/projects/camland/parcel.png', '/projects/camland/browse.png'],
     },
     {
         slug: 'logistics-tracking',

@@ -20,7 +20,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const H2 = 'font-display text-[clamp(40px,5.6vw,84px)] font-semibold leading-none tracking-[-0.05em] text-ink';
 
 // Placeholders until Abdul sends photos of himself at work.
-const BEHIND = ['/projects/zigex/features.png', '/projects/camland/map-view.png', '/projects/logistics-tracking/corridors.png'];
+const BEHIND = ['/projects/zigex/features.png', '/projects/camland/map.png', '/projects/logistics-tracking/corridors.png'];
 
 export default function AboutPage() {
   return (
