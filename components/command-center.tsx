@@ -82,7 +82,7 @@ export function CommandCenter() {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             onClick={() => setIsOpen(false)}
-                            className="fixed inset-0 bg-[#030303]/80 backdrop-blur-sm pointer-events-auto"
+                            className="fixed inset-0 bg-ink/40 backdrop-blur-sm pointer-events-auto"
                         />
 
                         <motion.div
@@ -90,20 +90,23 @@ export function CommandCenter() {
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: -20 }}
                             transition={{ duration: 0.2, ease: "easeOut" }}
-                            className="relative w-full max-w-2xl glass-card !rounded-2xl border border-white/15 shadow-[0_32px_128px_rgba(0,0,0,0.8)] overflow-hidden pointer-events-auto"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label="Command menu"
+                            className="relative w-full max-w-2xl rounded-2xl border border-hairline bg-white text-ink shadow-[0_32px_96px_-24px_rgba(20,55,43,0.5)] overflow-hidden pointer-events-auto"
                         >
-                            <div className="flex items-center px-6 py-4 border-b border-white/10">
+                            <div className="flex items-center px-6 py-4 border-b border-hairline">
                                 <Search className="h-5 w-5 opacity-30" />
                                 <input
                                     autoFocus
                                     placeholder="Search commands..."
                                     value={query}
                                     onChange={(e) => setQuery(e.target.value)}
-                                    className="flex-1 bg-transparent border-none outline-none px-4 py-2 text-lg font-medium placeholder:opacity-20"
+                                    className="flex-1 bg-transparent border-none outline-none px-4 py-2 text-lg font-medium placeholder:text-muted"
                                 />
                                 <button
                                     onClick={() => setIsOpen(false)}
-                                    className="p-2 hover:bg-white/5 rounded-lg transition-colors"
+                                    className="p-2 hover:bg-paper rounded-lg transition-colors"
                                 >
                                     <X className="h-4 w-4 opacity-30" />
                                 </button>
@@ -115,20 +118,20 @@ export function CommandCenter() {
                                         <button
                                             key={action.id}
                                             onClick={() => handleSelect(action.url)}
-                                            className="w-full flex items-center justify-between p-4 rounded-xl hover:bg-white/5 group transition-all text-left"
+                                            className="w-full flex items-center justify-between p-4 rounded-xl hover:bg-paper group transition-all text-left"
                                         >
                                             <div className="flex items-center gap-4">
-                                                <div className="h-10 w-10 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center group-hover:bg-primary/20 group-hover:border-primary/20 group-hover:text-primary transition-all">
+                                                <div className="h-10 w-10 rounded-lg bg-paper border border-hairline flex items-center justify-center group-hover:bg-lime group-hover:border-lime group-hover:text-forest transition-all">
                                                     <action.icon className="h-5 w-5" />
                                                 </div>
                                                 <div>
                                                     <p className="font-bold">{action.name}</p>
-                                                    <p className="text-xs font-medium opacity-30 uppercase tracking-widest">{action.url}</p>
+                                                    <p className="text-xs font-medium text-muted uppercase tracking-widest">{action.url}</p>
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                 <span className="text-[10px] font-black opacity-20 uppercase tracking-tighter decoration-slice">Navigate</span>
-                                                <ArrowRight className="h-4 w-4 text-primary" />
+                                                <ArrowRight className="h-4 w-4 text-forest" />
                                             </div>
                                         </button>
                                     ))
@@ -139,11 +142,11 @@ export function CommandCenter() {
                                 )}
                             </div>
 
-                            <div className="px-6 py-4 border-t border-white/5 bg-white/[0.02] flex items-center justify-between opacity-30">
+                            <div className="px-6 py-4 border-t border-hairline bg-paper flex items-center justify-between opacity-30">
                                 <p className="text-[10px] font-bold uppercase tracking-[0.2em]">Select an action to continue</p>
                                 <div className="flex gap-4">
                                     <div className="flex items-center gap-1.5 uppercase tracking-tighter text-[10px] font-black">
-                                        <Command className="h-3 w-3" /> <span className="underline decoration-primary">K</span> to toggle
+                                        <Command className="h-3 w-3" /> <span className="underline decoration-lime">K</span> to toggle
                                     </div>
                                     <div className="flex items-center gap-1.5 uppercase tracking-tighter text-[10px] font-black">
                                         ESC to Close

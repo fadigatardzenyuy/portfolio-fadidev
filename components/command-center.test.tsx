@@ -12,3 +12,11 @@ it('opens when the nav asks for it', () => {
   act(() => openCommandCenter());
   expect(screen.getByPlaceholderText(/search|type/i)).toBeTruthy();
 });
+
+it('is readable on the light site: light panel with dark text', () => {
+  render(<CommandCenter />);
+  act(() => openCommandCenter());
+  const panel = screen.getByRole('dialog', { name: 'Command menu' });
+  expect(panel.className).toMatch(/bg-white/);
+  expect(panel.className).not.toMatch(/glass-card/);
+});

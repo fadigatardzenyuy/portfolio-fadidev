@@ -21,6 +21,8 @@ const atTop = () => window.scrollY < 40;
 function ServicesMenu({ current, tab }: { current: boolean; tab: number }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  // A tap fires mouseenter then click; don't let the click undo the hover-open.
+  const hoverOpenedAt = useRef(0);
 
   useEffect(() => {
     if (!open) return;
@@ -42,8 +44,14 @@ function ServicesMenu({ current, tab }: { current: boolean; tab: number }) {
         aria-expanded={open}
         aria-controls="services-menu"
         tabIndex={tab}
-        onClick={() => setOpen((o) => !o)}
-        onMouseEnter={() => setOpen(true)}
+        onClick={() => {
+          if (Date.now() - hoverOpenedAt.current < 400) return;
+          setOpen((o) => !o);
+        }}
+        onMouseEnter={() => {
+          if (!open) hoverOpenedAt.current = Date.now();
+          setOpen(true);
+        }}
         className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors min-[380px]:px-3 md:px-4 ${
           current ? 'bg-paper-dark text-ink' : 'text-ink hover:bg-paper'
         }`}

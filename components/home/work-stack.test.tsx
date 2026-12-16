@@ -1,12 +1,6 @@
 // @vitest-environment jsdom
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-
-let reduced = false;
-vi.mock('framer-motion', async (orig) => {
-  const mod = await orig<typeof import('framer-motion')>();
-  return { ...mod, useReducedMotion: () => reduced };
-});
+import { describe, expect, it } from 'vitest';
 
 import { PROJECTS } from '@/lib/projects';
 import { WorkStack } from './work-stack';
@@ -37,11 +31,9 @@ describe('WorkStack', () => {
     expect(container.querySelectorAll('[data-cursor="View case"]')).toHaveLength(PROJECTS.length);
   });
 
-  it('lays cards out normally when motion is reduced', () => {
-    reduced = true;
+  it('lays cards out normally when motion is reduced (via CSS, so hydration matches)', () => {
     const { container } = render(<WorkStack projects={PROJECTS} />);
-    for (const a of container.querySelectorAll('article')) expect((a as HTMLElement).className).not.toMatch(/\bsticky\b/);
-    reduced = false;
+    for (const a of container.querySelectorAll('article')) expect((a as HTMLElement).className).toMatch(/motion-reduce:!static/);
   });
 
   it('ends each card with a feature count stat', () => {

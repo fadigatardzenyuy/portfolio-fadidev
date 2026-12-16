@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/lib/projects';
 import { Button } from '@/components/site/button';
@@ -18,7 +17,6 @@ const THEMES = [
 ];
 
 export function WorkStack({ projects, heading = 'Selected work' }: { projects: Project[]; heading?: string }) {
-  const reduced = useReducedMotion() ?? false;
   const total = pad(projects.length);
 
   return (
@@ -42,8 +40,8 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
           return (
             <article
               key={p.slug}
-              style={reduced ? undefined : { top: `calc(88px + ${i * 14}px)` }}
-              className={`${reduced ? 'relative' : 'md:sticky'} grid overflow-hidden rounded-[24px] border border-hairline shadow-[0_-12px_40px_-20px_rgba(20,55,43,0.35)] md:mb-10 md:min-h-[78vh] md:grid-cols-[1fr_1.4fr] ${t.card}`}
+              style={{ top: `calc(88px + ${i * 14}px)` }}
+              className={`relative grid md:sticky motion-reduce:!static motion-reduce:!top-auto overflow-hidden rounded-[24px] border border-hairline shadow-[0_-12px_40px_-20px_rgba(20,55,43,0.35)] md:mb-10 md:min-h-[78vh] md:grid-cols-[1fr_1.4fr] ${t.card}`}
             >
               <div className="flex flex-col p-6 md:p-10">
                 <div className={`flex justify-between font-mono text-xs ${t.muted}`}>

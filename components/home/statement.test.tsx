@@ -1,12 +1,6 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-
-let reduced = false;
-vi.mock('framer-motion', async (orig) => {
-  const mod = await orig<typeof import('framer-motion')>();
-  return { ...mod, useReducedMotion: () => reduced };
-});
+import { describe, expect, it } from 'vitest';
 
 import { Statement, STATEMENT } from './statement';
 
@@ -18,16 +12,11 @@ describe('Statement', () => {
     expect(heading.textContent?.replace(/\s+/g, ' ').trim()).toBe(STATEMENT);
   });
 
-  it('reveals words by colour, and shows them fully when motion is reduced', () => {
-    reduced = true;
+  it('reveals words by colour, and shows them fully when motion is reduced (via CSS)', () => {
     const { container } = render(<Statement />);
     const words = [...container.querySelectorAll('[data-word]')] as HTMLElement[];
     expect(words.length).toBeGreaterThan(5);
-    for (const w of words) {
-      expect(w.style.color).toBe('');
-      expect(w.style.opacity).toBe('');
-    }
-    reduced = false;
+    for (const w of words) expect(w.className).toMatch(/motion-reduce:!text-ink/);
   });
 
   it('lists tech chips with icons and real project counts', () => {

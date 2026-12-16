@@ -72,3 +72,13 @@ describe('SiteNav availability line', () => {
     expect(line.className).toMatch(/opacity-0/);
   });
 });
+
+describe('Services menu on touch screens', () => {
+  it('stays open after a tap (mouseenter immediately followed by click)', () => {
+    render(<SiteNav />);
+    const toggle = screen.getByRole('button', { name: 'Services' });
+    fireEvent.mouseEnter(toggle);
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  });
+});

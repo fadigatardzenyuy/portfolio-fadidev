@@ -14,7 +14,6 @@ describe('EnquiryForm', () => {
     render(<EnquiryForm />);
 
     expect(screen.getByText('Step 1 of 4')).toBeTruthy();
-    expect((screen.getByRole('button', { name: /Continue/ }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole('checkbox', { name: /UI\/UX design/ }));
     next();
 
@@ -66,5 +65,45 @@ describe('EnquiryForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     expect(screen.getByText('Step 1 of 4')).toBeTruthy();
     expect((screen.getByRole('checkbox', { name: /UI\/UX design/ }) as HTMLInputElement).checked).toBe(true);
+  });
+});
+
+describe('EnquiryForm feedback and focus', () => {
+  it('explains what is missing instead of silently refusing to continue', () => {
+    render(<EnquiryForm />);
+    next();
+    expect(screen.getByText('Step 1 of 4')).toBeTruthy();
+    expect(screen.getByRole('alert').textContent).toMatch(/Choose at least one service/);
+  });
+
+  it('flags an invalid email on the details step and links the message to the field', () => {
+    render(<EnquiryForm />);
+    fireEvent.click(screen.getByRole('checkbox', { name: /UI\/UX design/ }));
+    next();
+    fireEvent.click(screen.getAllByRole('radio')[0]);
+    fireEvent.click(screen.getByRole('radio', { name: /Flexible/ }));
+    next();
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Ada' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ada@gmail' } });
+    fireEvent.change(screen.getByLabelText(/Tell me about it/), { target: { value: 'Hi' } });
+    next();
+    const email = screen.getByLabelText('Email');
+    expect(email.getAttribute('aria-invalid')).toBe('true');
+    const msg = document.getElementById(email.getAttribute('aria-describedby') as string);
+    expect(msg?.textContent).toMatch(/valid email/);
+    expect(screen.getByText('Step 3 of 4')).toBeTruthy();
+  });
+
+  it('moves focus to the new step heading', () => {
+    render(<EnquiryForm />);
+    fireEvent.click(screen.getByRole('checkbox', { name: /UI\/UX design/ }));
+    next();
+    expect(document.activeElement?.textContent).toMatch(/What stage is it at\?/);
+  });
+
+  it('shows where keyboard focus is on choice cards', () => {
+    render(<EnquiryForm />);
+    const label = screen.getByRole('checkbox', { name: /UI\/UX design/ }).closest('label') as HTMLElement;
+    expect(label.className).toMatch(/has-\[:focus-visible\]:ring-2/);
   });
 });

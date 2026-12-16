@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useRef, type ComponentType } from 'react';
 import {
   SiDjango,
@@ -48,7 +48,7 @@ const INK = '#0F1A16';
 function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
   const color = useTransform(progress, range, [PALE, INK]);
   return (
-    <motion.span data-word style={{ color }} className="inline-block">
+    <motion.span data-word style={{ color }} className="inline-block motion-reduce:!text-ink">
       {word}&nbsp;
     </motion.span>
   );
@@ -61,7 +61,6 @@ const COLUMNS = [
 ];
 
 export function Statement() {
-  const reduced = useReducedMotion() ?? false;
   const ref = useRef<HTMLHeadingElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.4'] });
   const words = STATEMENT.split(' ');
@@ -75,15 +74,9 @@ export function Statement() {
         ref={ref}
         className="relative max-w-[18ch] font-display text-[clamp(40px,6.4vw,96px)] font-semibold leading-[0.98] tracking-[-0.05em] text-ink"
       >
-        {reduced
-          ? words.map((w, i) => (
-              <span key={i} data-word className="inline-block">
-                {w}&nbsp;
-              </span>
-            ))
-          : words.map((w, i) => (
-              <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
-            ))}
+        {words.map((w, i) => (
+          <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
+        ))}
       </h2>
 
       <ul aria-label="Technologies across my projects" className="relative mt-12 flex flex-wrap gap-2.5">
