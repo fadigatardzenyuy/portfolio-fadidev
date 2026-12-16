@@ -22,7 +22,9 @@ describe('Statement', () => {
   it('lists tech chips with icons and real project counts', () => {
     const { container } = render(<Statement />);
     expect(screen.getByText('React')).toBeTruthy();
-    expect(screen.getAllByText(/^\d+ projects?$/).length).toBeGreaterThan(0);
+    const counts = [...container.querySelectorAll('ul[aria-label] li span.ml-auto')].map((el) => el.textContent?.replace(/\s+/g, ' ').trim());
+    expect(counts.length).toBeGreaterThan(0);
+    for (const c of counts) expect(c).toMatch(/^\d+ projects?$/);
     expect(container.querySelectorAll('ul[aria-label] svg').length).toBeGreaterThan(3);
   });
 
@@ -30,5 +32,13 @@ describe('Statement', () => {
     render(<Statement />);
     for (const h of ['What I do', "Who it's for", 'What you get']) expect(screen.getByRole('heading', { level: 3, name: h })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'About me' }).getAttribute('href')).toBe('/about');
+  });
+});
+
+describe('Statement chips on phones', () => {
+  it('lay out as a two-column grid with the count on the right', () => {
+    render(<Statement />);
+    const list = screen.getByRole('list', { name: 'Technologies across my projects' });
+    expect(list.className).toMatch(/max-md:grid-cols-2/);
   });
 });

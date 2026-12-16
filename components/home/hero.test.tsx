@@ -79,3 +79,12 @@ describe('Hero 3D layers', () => {
     expect(container.querySelectorAll('[data-hero-line]').length).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('Hero on phones', () => {
+  it('shows the photo first, with a round menu button in the card header', () => {
+    const { container } = render(<Hero />);
+    expect(screen.getByRole('button', { name: 'Open menu' }).className).toMatch(/lg:hidden/);
+    expect((container.querySelector('[data-hero-panel]') as HTMLElement).className).toMatch(/(^|\s)order-2/);
+    expect((container.querySelector('[data-hero-stage]')?.parentElement as HTMLElement).className).toMatch(/(^|\s)order-1/);
+  });
+});

@@ -6,6 +6,8 @@ import { NAV_ITEMS } from "@/lib/nav";
 import { Button } from "@/components/site/button";
 import { COPY } from "@/lib/copy";
 import { HeroMotion } from "./hero-motion";
+import { MenuButton } from "@/components/site/menu-button";
+import { Menu } from "lucide-react";
 
 /** Organisations behind the testimonials ("Role · Org"), in order. */
 export function trustedOrgs(): string[] {
@@ -63,11 +65,17 @@ export function Hero() {
           />
           Abdul
         </Link>
+        <MenuButton
+          label="Open menu"
+          className="absolute right-4 top-4 z-20 grid h-12 w-12 place-items-center rounded-full bg-paper text-ink shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)] lg:hidden"
+        >
+          <Menu aria-hidden="true" className="h-5 w-5" />
+        </MenuButton>
 
         {/* Panel first in the DOM so phones and screen readers get the pitch first. */}
         <div
           data-hero-panel
-          className="relative z-10 m-2 mt-16 flex flex-col gap-6 rounded-[22px] bg-paper p-6 md:m-3 md:mt-20 md:p-8 lg:order-2 lg:mt-3"
+          className="relative z-10 order-2 m-2 flex flex-col gap-6 rounded-[22px] bg-paper p-6 md:m-3 md:p-8 lg:mt-3"
         >
           <nav
             aria-label="Hero"
@@ -146,7 +154,7 @@ export function Hero() {
         </div>
 
         {/* Photo stage */}
-        <div className="relative flex flex-col overflow-hidden [container-type:inline-size] [perspective:1200px] lg:order-1 lg:block">
+        <div className="relative order-1 flex flex-col overflow-hidden [container-type:inline-size] [perspective:1200px] lg:block">
           {/* Phones: a fixed-ratio stage; desktop: fills the card. */}
           <div
             data-hero-stage

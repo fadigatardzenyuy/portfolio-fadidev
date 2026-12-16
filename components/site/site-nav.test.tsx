@@ -82,3 +82,17 @@ describe('Services menu on touch screens', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
   });
 });
+
+describe('SiteNav on phones', () => {
+  it('collapses to the logo and a Menu pill that opens the mobile menu', () => {
+    const spy = vi.fn();
+    window.addEventListener('mobile-menu:open', spy);
+    render(<SiteNav />);
+    const menu = screen.getByRole('button', { name: 'Menu' });
+    expect(menu.className).toMatch(/lg:hidden/);
+    fireEvent.click(menu);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('navigation', { name: 'Main' }).parentElement?.className).toMatch(/max-lg:hidden/);
+    window.removeEventListener('mobile-menu:open', spy);
+  });
+});

@@ -79,18 +79,19 @@ export function Statement() {
         ))}
       </h2>
 
-      <ul aria-label="Technologies across my projects" data-reveal className="relative mt-12 flex flex-wrap gap-2.5">
+      <ul aria-label="Technologies across my projects" data-reveal className="relative mt-12 flex flex-wrap gap-2.5 max-md:grid max-md:grid-cols-2">
         {chips.map((c) => {
           const Icon = ICONS[c.tech] ?? Braces;
           return (
             <li
               key={c.tech}
-              className="flex items-center gap-2.5 rounded-full border border-hairline bg-white px-4 py-2.5 text-[15px] font-medium text-ink shadow-[0_1px_2px_rgba(20,55,43,0.06)]"
+              className="flex items-center gap-2.5 rounded-full border border-hairline bg-white px-4 py-2.5 text-[15px] font-medium text-ink shadow-[0_1px_2px_rgba(20,55,43,0.06)] max-md:min-h-[52px] max-md:rounded-2xl max-md:px-3.5 max-md:py-2 max-md:text-[14px] max-md:leading-tight"
             >
-              <Icon className="h-4 w-4 text-forest" aria-hidden="true" />
+              <Icon className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
               {c.tech}
-              <span className="font-mono text-[12px] italic text-muted">
-                {c.count} {c.count === 1 ? 'project' : 'projects'}
+              <span className="ml-auto shrink-0 font-mono text-[12px] italic text-muted">
+                {c.count}
+                <span className="max-md:sr-only"> {c.count === 1 ? 'project' : 'projects'}</span>
               </span>
             </li>
           );
