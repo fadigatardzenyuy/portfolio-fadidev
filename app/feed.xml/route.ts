@@ -1,6 +1,7 @@
 import { getAllPosts } from '@/lib/blog';
+import { SITE_URL } from '@/lib/seo';
 
-const BASE_URL = 'https://fadidev-studio.vercel.app';
+const BASE_URL = SITE_URL;
 
 export function GET() {
     const posts = getAllPosts();

@@ -12,7 +12,7 @@ import { BrowserShot } from '@/components/site/browser-shot';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Abdul Fadiga designs web products, then builds them. UI/UX-focused full-stack developer in Bamenda, Cameroon.',
+  description: 'Abdul Fadiga designs web products, then builds and runs them: full-stack & DevOps engineer in Bamenda, Cameroon, and co-founder & CTO of Zigex.',
   alternates: { canonical: '/about' },
 };
 

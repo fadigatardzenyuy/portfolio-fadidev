@@ -1,24 +1,7 @@
-import { ImageResponse } from "next/og";
+import { ImageResponse } from 'next/og';
+import { LogoMark } from '@/lib/brand';
 
+/** Full-bleed so it also works as a maskable icon. */
 export async function GET() {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#6366F1",
-          color: "#FAFAFA",
-          fontSize: 240,
-          fontWeight: 900,
-        }}
-      >
-        AF
-      </div>
-    ),
-    { width: 512, height: 512 }
-  );
+  return new ImageResponse(<LogoMark size={512} radius={0} />, { width: 512, height: 512 });
 }
