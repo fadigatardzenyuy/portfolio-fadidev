@@ -117,3 +117,13 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+/* Intro loader: hidden on repeat visits (class set in <head>), without JS, and for reduced motion. */
+.intro-seen [data-intro] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-intro] {
+    display: none;
+  }
+}

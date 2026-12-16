@@ -4,9 +4,10 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteChrome } from "@/components/site-chrome";
 import { JsonLd } from "@/components/JsonLd";
+import { INTRO_HEAD_SCRIPT } from "@/lib/intro";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const interTight = Inter_Tight({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-inter-tight" });
+const interTight = Inter_Tight({ subsets: ["latin"], weight: ["200", "600", "700"], variable: "--font-inter-tight" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains" });
 
@@ -83,6 +84,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} ${anton.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
+        <noscript>
+          <style>{"[data-intro]{display:none}"}</style>
+        </noscript>
         <JsonLd
           data={{
             "@context": "https://schema.org",
