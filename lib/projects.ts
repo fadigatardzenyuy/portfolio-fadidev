@@ -136,7 +136,7 @@ export const PROJECTS: Project[] = [
         year: '2025',
         status: 'Live',
         client: 'Client Project',
-        coverImage: '/projects/pet-rental/catalog.png',
+        coverImage: '/projects/pet-rental/home.png',
         href: 'https://roxypuppyclub.com',
         description: "Customers can browse the catalog, filter by breed, check pricing and availability, and go straight from a listing into a purchase conversation without any extra steps.",
         problem: "The client's pet business ran entirely on word of mouth and DMs. There was nowhere for customers to browse what was available or compare options, every inquiry meant manual back-and-forth, and once a dog sold, people who hadn't heard yet would still message asking about it.",
@@ -156,7 +156,7 @@ export const PROJECTS: Project[] = [
             'Availability and discount states handled consistently across the whole catalog',
             'An admin dashboard on top of a database, so the client posts and edits listings without touching code',
         ],
-        screenshots: ['/projects/pet-rental/catalog.png', '/projects/pet-rental/gallery.png'],
+        screenshots: ['/projects/pet-rental/home.png', '/projects/pet-rental/catalog.png', '/projects/pet-rental/dog.png', '/projects/pet-rental/gallery.png', '/projects/pet-rental/request.png'],
     },
 ];
 
