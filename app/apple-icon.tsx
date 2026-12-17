@@ -1,27 +1,10 @@
-import { ImageResponse } from "next/og";
+import { ImageResponse } from 'next/og';
+import { LogoMark } from '@/lib/brand';
 
 export const size = { width: 180, height: 180 };
-export const contentType = "image/png";
+export const contentType = 'image/png';
 
+/** Full-bleed square: iOS rounds the corners itself. */
 export default function AppleIcon() {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#6366F1",
-          color: "#FAFAFA",
-          fontSize: 84,
-          fontWeight: 900,
-        }}
-      >
-        AF
-      </div>
-    ),
-    { ...size }
-  );
+  return new ImageResponse(<LogoMark size={180} radius={0} />, { ...size });
 }

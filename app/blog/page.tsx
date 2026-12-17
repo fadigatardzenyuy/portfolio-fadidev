@@ -17,7 +17,7 @@ export default function BlogListingPage() {
         <main className="px-5 pb-10 pt-32 md:px-8 md:pt-40">
             <header className="flex flex-col gap-6 border-b border-ink/70 pb-6 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <h1 className="font-display text-[clamp(64px,10vw,160px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">
+                    <h1 data-reveal-words className="font-display text-[clamp(64px,10vw,160px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">
                         Writing
                     </h1>
                     <p className="mt-5 max-w-[48ch] text-[19px] leading-relaxed text-ink/80">

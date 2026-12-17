@@ -11,8 +11,8 @@ import { ReadingProgress } from '@/components/reading-progress';
 import { TableOfContents } from '@/components/table-of-contents';
 import { parseHeadings } from '@/lib/utils';
 import { JsonLd } from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/seo';
 
-const SITE_URL = 'https://fadidev-studio.vercel.app';
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title: post.title,
             description: post.excerpt,
             type: 'article',
-            url: `https://fadidev-studio.vercel.app/blog/${post.slug}`,
+            url: `${SITE_URL}/blog/${post.slug}`,
             images: [{ url: post.coverImage, width: 1200, height: 630, alt: post.title }],
             publishedTime: post.date,
             authors: ['Abdul Fadiga'],

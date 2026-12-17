@@ -33,6 +33,7 @@ export function IntroLoader() {
     try {
       window.sessionStorage.setItem(INTRO_KEY, '1');
     } catch {}
+    window.dispatchEvent(new Event('intro:done'));
     setLeaving(true);
   }, []);
 

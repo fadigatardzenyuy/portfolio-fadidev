@@ -1,4 +1,1 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="16" fill="#6366F1"/>
-  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-size="32" font-weight="900" font-family="Inter, sans-serif">FD</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#14372B"/><path d="M20 47 L32 16 L44 47" fill="none" stroke="#C8F135" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 37 H39" fill="none" stroke="#C8F135" stroke-width="6" stroke-linecap="round"/></svg>

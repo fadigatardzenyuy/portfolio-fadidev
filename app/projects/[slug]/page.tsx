@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { CaseStudy, nextProject } from '@/components/projects/case-study';
+import { SITE_URL } from '@/lib/seo';
 
-const SITE_URL = 'https://fadidev-studio.vercel.app';
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -22,11 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: project.title,
         description: project.tagline,
         alternates: { canonical: `/projects/${slug}` },
-        openGraph: {
-            title: project.title,
-            description: project.tagline,
-            images: [{ url: project.coverImage, width: 1200, height: 630, alt: project.title }],
-        },
+        openGraph: { title: project.title, description: project.tagline, type: 'article', url: `${SITE_URL}/projects/${slug}` },
+        twitter: { card: 'summary_large_image', title: project.title, description: project.tagline },
     };
 }
 

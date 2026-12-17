@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { BrowserShot } from '@/components/site/browser-shot';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { PROJECTS, type Project } from '@/lib/projects';
@@ -77,8 +77,8 @@ export function CaseStudy({ project: p, next }: { project: Project; next: Projec
 
       <div data-gallery className="mx-3 mt-3 grid gap-3 md:mx-6 md:grid-cols-2">
         {gallery.map((src, i) => (
-          <div key={src} className={`relative overflow-hidden rounded-[24px] bg-paper-dark ${i === 0 ? 'aspect-[16/9] md:col-span-2' : 'aspect-[4/3]'}`}>
-            <Image src={src} alt={`${p.title} screenshot ${i + 1}`} fill sizes={i === 0 ? '100vw' : '50vw'} className="object-cover object-top" priority={i === 0} />
+          <div key={src} className={`rounded-[24px] bg-paper-dark p-3 sm:p-6 md:p-10 ${i === 0 ? 'md:col-span-2' : ''}`}>
+            <BrowserShot src={src} alt={`${p.title} screenshot ${i + 1}`} sizes={i === 0 ? '100vw' : '50vw'} priority={i === 0} />
           </div>
         ))}
       </div>

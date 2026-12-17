@@ -6,7 +6,7 @@ import type { BlogPost } from '@/lib/blog';
 /** Blog post card: cover, category, title, excerpt, date · read time. */
 export function PostCard({ post }: { post: BlogPost }) {
   return (
-    <article className="h-full">
+    <article data-reveal className="h-full">
       <Link href={`/blog/${post.slug}`} data-cursor="Read" className="group flex h-full flex-col">
         <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-paper-dark">
           <Image

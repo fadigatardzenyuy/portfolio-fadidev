@@ -5,7 +5,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="px-5 pt-28 md:px-8 md:pt-36">
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-paper-dark">
+        <div data-reveal className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-paper-dark">
           <Image src="/badge/hero.jpg" alt="Abdul Fadiga" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_25%]" />
         </div>
         <div>

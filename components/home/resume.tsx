@@ -10,14 +10,14 @@ export function Resume() {
   return (
     <section aria-labelledby="resume-heading" className="px-5 pt-28 md:px-8 md:pt-36">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h2 id="resume-heading" className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
+        <h2 id="resume-heading" data-reveal-words className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
           My résumé
         </h2>
         <p className="max-w-[380px] text-[17px] leading-relaxed text-muted md:text-right">{COPY.resumeBlurb}</p>
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.2fr] lg:gap-14">
-        <div className="flex flex-col rounded-[24px] bg-forest p-8 text-paper md:p-11">
+        <div data-reveal className="flex flex-col rounded-[24px] bg-forest p-8 text-paper md:p-11">
           <p className="font-mono text-[13px] text-paper/70">{BADGE.name}</p>
           <p className="mt-4 font-display text-[clamp(28px,2.6vw,40px)] font-semibold leading-[1.08] tracking-[-0.035em]">{COPY.resumeCardLine}</p>
           <div className="mt-10 flex flex-wrap items-center gap-5">
@@ -36,7 +36,7 @@ export function Resume() {
 
         <div className="border-t border-ink/70">
           {EXPERIENCE.map((e, i) => (
-            <div key={e.org} className={ROW}>
+            <div key={e.org} data-reveal className={ROW}>
               <span className={LABEL}>{i === 0 ? 'Now' : 'Also'}</span>
               <div>
                 <h3 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">

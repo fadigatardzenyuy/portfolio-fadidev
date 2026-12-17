@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { ServiceVisual } from '@/components/site/service-visual';
 import Link from 'next/link';
 import { useState } from 'react';
 import { SERVICES } from '@/lib/services';
@@ -15,7 +15,7 @@ export function Services() {
   return (
     <section aria-labelledby="services-heading" className="px-5 pt-28 md:px-8 md:pt-36">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h2 id="services-heading" className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
+        <h2 id="services-heading" data-reveal-words className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.05em] text-ink">
           Five things I do well
         </h2>
         <div className="max-w-[420px] md:text-right">
@@ -33,6 +33,7 @@ export function Services() {
             return (
               <li
                 key={s.slug}
+                data-reveal
                 tabIndex={0}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
@@ -46,8 +47,8 @@ export function Services() {
                   <p className={`max-w-[34ch] text-[16px] leading-relaxed ${on ? 'lg:text-paper/80' : 'text-muted'}`}>{s.desc}</p>
                 </div>
                 {/* Touch / narrow screens: image inline under each row. */}
-                <div data-inline-preview className="relative mt-4 aspect-[16/10] overflow-hidden rounded-[14px] bg-paper-dark lg:hidden">
-                  <Image src={s.image} alt="" fill sizes="100vw" className="object-cover object-top" />
+                <div data-inline-preview className="mt-4 rounded-[14px] bg-paper-dark p-3 lg:hidden">
+                  <ServiceVisual image={s.image} photo={s.photo} sizes="100vw" photoClassName="aspect-[4/3] w-full" />
                 </div>
               </li>
             );
@@ -55,15 +56,15 @@ export function Services() {
         </ul>
 
         <div aria-hidden="true" className="hidden lg:block">
-          <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[24px] bg-lime p-4">
+          <div className="sticky top-28 grid aspect-[4/5] place-items-center overflow-hidden rounded-[24px] bg-lime p-6">
             {SERVICES.map((s, i) => (
               <div
                 key={s.slug}
-                className={`absolute inset-4 overflow-hidden rounded-[16px] transition-all duration-500 ${
-                  active === i ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'
+                className={`col-start-1 row-start-1 w-full transition-all duration-500 ${s.photo ? 'h-full ' : ''}${
+                  active === i ? 'scale-100 opacity-100' : 'pointer-events-none scale-[0.96] opacity-0'
                 }`}
               >
-                <Image src={s.image} alt="" fill sizes="35vw" className="object-cover object-top" />
+                <ServiceVisual image={s.image} photo={s.photo} sizes="35vw" />
               </div>
             ))}
             <span className="absolute bottom-7 left-7 rounded-full bg-white px-3 py-1.5 font-mono text-xs text-ink">

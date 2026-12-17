@@ -13,7 +13,7 @@ export function Faq() {
     <section aria-labelledby="faq-heading" className="px-5 pt-28 md:px-8 md:pt-36">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr]">
         <div>
-          <h2 id="faq-heading" className="font-display text-[clamp(44px,5.6vw,84px)] font-semibold leading-[0.95] tracking-[-0.05em] text-ink">
+          <h2 id="faq-heading" data-reveal-words className="font-display text-[clamp(44px,5.6vw,84px)] font-semibold leading-[0.95] tracking-[-0.05em] text-ink">
             Questions,
             <br />
             answered
@@ -34,7 +34,7 @@ export function Faq() {
             const isOpen = open === i;
             const id = `faq-${i}`;
             return (
-              <li key={item.q} className="border-b border-hairline">
+              <li key={item.q} data-reveal className="border-b border-hairline">
                 <button
                   type="button"
                   aria-expanded={isOpen}

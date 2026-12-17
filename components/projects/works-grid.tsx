@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { BrowserShot } from '@/components/site/browser-shot';
 import Link from 'next/link';
 import type { Project } from '@/lib/projects';
 
@@ -7,7 +7,7 @@ export function WorksGrid({ projects }: { projects: Project[] }) {
   return (
     <main className="px-5 pb-10 pt-32 md:px-8 md:pt-40">
       <header className="flex items-end justify-between gap-6 border-b border-ink/70 pb-6">
-        <h1 className="font-display text-[clamp(64px,10vw,160px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">Work</h1>
+        <h1 data-reveal-words className="font-display text-[clamp(64px,10vw,160px)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink">Work</h1>
         <p className="pb-2 font-mono text-[13px] text-muted">
           Showing <span className="text-ink">({projects.length})</span> projects
         </p>
@@ -19,20 +19,18 @@ export function WorksGrid({ projects }: { projects: Project[] }) {
           const narrow = i % 4 === 1 || i % 4 === 2;
           const offset = i % 2 === 1 ? 'md:mt-32' : '';
           return (
-            <article key={p.slug} data-work-card className={`${offset} ${narrow ? 'md:mx-auto md:w-[78%]' : ''}`}>
+            <article key={p.slug} data-reveal data-work-card className={`${offset} ${narrow ? 'md:mx-auto md:w-[78%]' : ''}`}>
               <Link
                 href={`/projects/${p.slug}`}
                 data-cursor="View case"
                 className="group block"
                 aria-label={`${p.title} — ${p.tagline}`}
               >
-                <div className={`relative overflow-hidden rounded-[22px] bg-paper-dark ${narrow ? 'aspect-square' : 'aspect-[4/3]'}`}>
-                  <Image
+                <div className={`flex items-center overflow-hidden rounded-[22px] bg-paper-dark ${narrow ? 'p-5 sm:p-8' : 'p-5 sm:p-10'}`}>
+                  <BrowserShot
                     src={p.coverImage}
-                    alt=""
-                    fill
                     sizes="(min-width: 768px) 45vw, 100vw"
-                    className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]"
                   />
                 </div>
                 <div className="mt-4 flex items-baseline justify-between gap-4">

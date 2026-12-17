@@ -43,3 +43,12 @@ it('cycles a status word while loading, on a dark screen', () => {
   act(() => vi.advanceTimersByTime(400));
   expect(word()).not.toBe(first);
 });
+
+it('announces intro:done when it starts leaving, so the hero can play its entrance', () => {
+  const spy = vi.fn();
+  window.addEventListener('intro:done', spy);
+  const { container } = render(<IntroLoader />);
+  fireEvent.click(container.querySelector('[data-intro]') as Element);
+  expect(spy).toHaveBeenCalledTimes(1);
+  window.removeEventListener('intro:done', spy);
+});

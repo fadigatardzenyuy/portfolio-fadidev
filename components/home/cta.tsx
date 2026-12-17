@@ -30,7 +30,7 @@ export function Cta() {
     <section id="contact" aria-labelledby="contact-heading" className="px-3 pt-28 md:px-8 md:pt-36">
       <div className="grid gap-3 lg:grid-cols-[1.2fr_0.85fr]">
         <div className="relative flex min-h-[520px] flex-col overflow-hidden rounded-[28px] bg-forest p-8 text-paper md:p-12">
-          <h2 id="contact-heading" className="relative font-display text-[clamp(44px,5.6vw,88px)] font-semibold leading-[0.95] tracking-[-0.05em]">
+          <h2 id="contact-heading" data-reveal-words className="relative font-display text-[clamp(44px,5.6vw,88px)] font-semibold leading-[0.95] tracking-[-0.05em]">
             {COPY.ctaTitleLead} <span className="text-lime">{COPY.ctaTitleAccent}</span>
           </h2>
           <div className="relative mt-auto flex flex-wrap items-center gap-6 pt-12">

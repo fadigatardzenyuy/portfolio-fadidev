@@ -1,19 +1,19 @@
-import { ImageResponse } from "next/og";
-import { OgCard, ogSize, ogContentType } from "@/lib/og";
+import { ImageResponse } from 'next/og';
+import { OgCard, ogContentType, ogFonts, ogSize, publicDataUrl } from '@/lib/og';
+import { SITE_NAME, SITE_ROLE } from '@/lib/seo';
 
-export const alt = "Abdul Fadiga — UI/UX-Focused Full-Stack Developer";
+export const alt = `${SITE_NAME}, ${SITE_ROLE}`;
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export default async function Image() {
   return new ImageResponse(
-    (
-      <OgCard
-        eyebrow="Full-Stack Developer"
-        title="Building scalable, user-centered web products."
-        subtitle="UI/UX-focused engineering, lead at SEED and GDG On Campus."
-      />
-    ),
-    { ...size }
+    <OgCard
+      eyebrow={SITE_ROLE}
+      title="I design and build web products, end to end."
+      subtitle="Co-founder & CTO at Zigex. Based in Bamenda, Cameroon."
+      photo={await publicDataUrl('badge/hero-cutout.png')}
+    />,
+    { ...size, fonts: await ogFonts() },
   );
 }
