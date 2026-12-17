@@ -129,3 +129,10 @@ html {
     display: none;
   }
 }
+
+/* Word-by-word heading reveals mask each word; with tight leading the mask would clip letters that
+   drop below the line (g, p, y). Extend the mask downward without moving the layout. */
+.reveal-word-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}

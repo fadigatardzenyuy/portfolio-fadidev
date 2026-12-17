@@ -3,38 +3,18 @@
 import { LayoutGrid, List } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useRef, useState } from 'react';
 
 import { BrowserShot } from '@/components/site/browser-shot';
 import { LaptopShot } from '@/components/site/laptop-shot';
 import { COPY } from '@/lib/copy';
 import type { Project } from '@/lib/projects';
+import { toSlug, useQueryParam } from '@/lib/use-query-param';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** URL-safe form of a project type, for ?type= links. */
-export const typeSlug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-
-// The ?type= filter lives in the URL so a filtered view can be shared. Read through
-// useSyncExternalStore: the server renders "All", the client switches without a hydration mismatch.
-const URL_EVENT = 'works:url';
-const subscribe = (cb: () => void) => {
-  window.addEventListener('popstate', cb);
-  window.addEventListener(URL_EVENT, cb);
-  return () => {
-    window.removeEventListener('popstate', cb);
-    window.removeEventListener(URL_EVENT, cb);
-  };
-};
-const readType = () => new URLSearchParams(window.location.search).get('type') ?? '';
-
-function setTypeInUrl(slug: string) {
-  const url = new URL(window.location.href);
-  if (slug) url.searchParams.set('type', slug);
-  else url.searchParams.delete('type');
-  window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-  window.dispatchEvent(new Event(URL_EVENT));
-}
+export const typeSlug = toSlug;
 
 const chip = (on: boolean) =>
   `flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[15px] font-medium transition-colors ${
@@ -44,7 +24,7 @@ const chip = (on: boolean) =>
 /** The Works page, like the reference: count beside the title, intro, type filter, Grid / Index views. */
 export function WorksGrid({ projects }: { projects: Project[] }) {
   const types = [...new Set(projects.map((p) => p.category))];
-  const slug = useSyncExternalStore(subscribe, readType, () => '');
+  const [slug, setSlug] = useQueryParam('type');
   const active = types.find((t) => typeSlug(t) === slug) ?? null;
   const shown = active ? projects.filter((p) => p.category === active) : projects;
   const [view, setView] = useState<'grid' | 'index'>('grid');
@@ -91,7 +71,7 @@ export function WorksGrid({ projects }: { projects: Project[] }) {
               const n = t ? projects.filter((p) => p.category === t).length : projects.length;
               const on = t === active;
               return (
-                <button key={t ?? 'all'} type="button" aria-pressed={on} onClick={() => setTypeInUrl(t ? typeSlug(t) : '')} className={chip(on)}>
+                <button key={t ?? 'all'} type="button" aria-pressed={on} onClick={() => setSlug(t ? typeSlug(t) : '')} className={chip(on)}>
                   {t ?? 'All'}{' '}
                   <sup className={`font-mono text-[11px] ${on ? 'text-paper/70' : 'text-muted'}`}>{n}</sup>
                 </button>
