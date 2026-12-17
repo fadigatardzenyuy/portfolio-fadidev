@@ -17,10 +17,10 @@ export function Resume() {
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.2fr] lg:gap-14">
-        <div data-reveal className="flex flex-col rounded-[24px] bg-forest p-8 text-paper md:p-11">
+        <div data-reveal className="flex flex-col rounded-[24px] bg-forest p-6 text-paper md:p-11">
           <p className="font-mono text-[13px] text-paper/70">{BADGE.name}</p>
           <p className="mt-4 font-display text-[clamp(28px,2.6vw,40px)] font-semibold leading-[1.08] tracking-[-0.035em]">{COPY.resumeCardLine}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-5">
+          <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-4">
             <Link href="/resume" className="group flex items-center gap-3 rounded-full bg-lime py-1.5 pl-5 pr-1.5 text-sm font-semibold text-forest">
               Download CV
               <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-forest text-lime transition-transform group-hover:translate-x-0.5">

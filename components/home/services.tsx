@@ -1,6 +1,7 @@
 'use client';
 
 import { ServiceVisual } from '@/components/site/service-visual';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { SERVICES } from '@/lib/services';
@@ -37,18 +38,18 @@ export function Services() {
                 tabIndex={0}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className={`rounded-[18px] px-3 py-5 outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-forest md:px-5 md:py-6 ${
+                className={`px-1 py-5 outline-none max-lg:border-b max-lg:border-hairline lg:rounded-[18px] lg:px-5 lg:py-6 ${i === 0 ? 'max-lg:border-t ' : ''} transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-forest ${
                   on ? 'lg:bg-forest lg:text-paper' : 'text-ink'
                 }`}
               >
-                <div className="grid items-center gap-x-6 gap-y-2 lg:grid-cols-[auto_minmax(0,1.35fr)_minmax(0,1fr)]">
-                  <span className={`font-mono text-[13px] ${on ? 'lg:text-lime' : 'text-muted'}`}>{pad(i + 1)}</span>
+                <div className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-x-5 gap-y-2 lg:grid-cols-[auto_minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-x-6">
+                  <span className={`hidden font-mono text-[13px] lg:inline ${on ? 'lg:text-lime' : 'text-muted'}`}>{pad(i + 1)}</span>
+                  {/* Phones: a small thumbnail beside the title, like the reference. */}
+                  <div data-thumb aria-hidden="true" className="relative h-16 w-16 overflow-hidden rounded-[12px] bg-paper-dark ring-1 ring-hairline lg:hidden">
+                    <Image src={s.image} alt="" fill sizes="64px" className="object-cover" style={{ objectPosition: s.photo?.position ?? 'left top' }} />
+                  </div>
                   <h3 className="font-display text-[clamp(34px,3.15vw,56px)] font-semibold leading-[0.95] tracking-[-0.055em] lg:whitespace-nowrap">{s.title}</h3>
-                  <p className={`max-w-[34ch] text-[16px] leading-relaxed ${on ? 'lg:text-paper/80' : 'text-muted'}`}>{s.desc}</p>
-                </div>
-                {/* Touch / narrow screens: image inline under each row. */}
-                <div data-inline-preview className="mt-4 rounded-[14px] bg-paper-dark p-3 lg:hidden">
-                  <ServiceVisual image={s.image} photo={s.photo} sizes="100vw" photoClassName="aspect-[4/3] w-full" />
+                  <p className={`max-w-[34ch] text-[16px] leading-relaxed max-lg:hidden ${on ? 'lg:text-paper/80' : 'text-muted'}`}>{s.desc}</p>
                 </div>
               </li>
             );

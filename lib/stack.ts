@@ -1,5 +1,16 @@
 import type { Project } from './projects';
 
+/** Core stack first when counts tie, so the short list leads with what Abdul works in most. */
+const CORE = ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Node.js', 'Express', 'Django REST Framework', 'Supabase'];
+
+/** The `n` most-used technologies, like the reference's short platform list. */
+export function topStack(projects: Pick<Project, 'stack'>[], n = 7): { tech: string; count: number }[] {
+  const rank = (t: string) => (CORE.includes(t) ? CORE.indexOf(t) : CORE.length);
+  return stackCounts(projects)
+    .sort((a, b) => b.count - a.count || rank(a.tech) - rank(b.tech) || a.tech.localeCompare(b.tech))
+    .slice(0, n);
+}
+
 /** How many projects use each technology, most used first, ties by name. */
 export function stackCounts(projects: Pick<Project, 'stack'>[]): { tech: string; count: number }[] {
   const counts = new Map<string, number>();

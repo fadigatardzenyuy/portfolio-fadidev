@@ -1,6 +1,6 @@
 /** Single source for who Abdul is: used by the homepage, badge, nav and footer. */
 
-export const PITCH = 'Abdul Fadiga — UI/UX-focused full-stack developer. Available for roles & freelance.';
+export const PITCH = "Hi, I'm Abdul Fadiga. I design and build fast, reliable web products for startups, teams and founders.";
 
 export const BADGE = {
   name: 'Abdul Fadiga',

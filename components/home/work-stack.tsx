@@ -7,7 +7,7 @@ import { useRef } from 'react';
 import { DESKTOP, gsap, useGSAP } from '@/components/motion/gsap';
 import type { Project } from '@/lib/projects';
 import { Button } from '@/components/site/button';
-import { BrowserShot } from '@/components/site/browser-shot';
+import { LaptopShot } from '@/components/site/laptop-shot';
 import { COPY } from '@/lib/copy';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -64,8 +64,9 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
           return (
             <article
               key={p.slug}
-              style={{ top: `calc(88px + ${i * 14}px)` }}
-              className={`relative grid md:sticky motion-reduce:!static motion-reduce:!top-auto overflow-hidden rounded-[24px] border border-hairline shadow-[0_-12px_40px_-20px_rgba(20,55,43,0.35)] md:mb-10 md:min-h-[78vh] md:grid-cols-[1fr_1.4fr] ${t.card}`}
+              // Sticky offset for the desktop stack only; on phones cards sit in normal flow.
+              style={{ '--stack-top': `calc(88px + ${i * 14}px)` } as React.CSSProperties}
+              className={`relative grid md:sticky md:top-[var(--stack-top)] motion-reduce:!static motion-reduce:!top-auto overflow-hidden rounded-[24px] border border-hairline shadow-[0_-12px_40px_-20px_rgba(20,55,43,0.35)] md:mb-10 md:min-h-[78vh] md:grid-cols-[1fr_1.4fr] ${t.card}`}
             >
               <div className="flex flex-col p-6 md:p-10">
                 <div className={`flex justify-between font-mono text-xs ${t.muted}`}>
@@ -106,7 +107,7 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                 data-cursor="View case"
                 aria-label={`${p.title} case study`}
                 tabIndex={-1}
-                className="group relative m-2.5 block overflow-hidden rounded-[20px] bg-ink md:min-h-[260px]"
+                className="group relative m-2.5 block overflow-hidden rounded-[20px] bg-ink max-md:order-first md:min-h-[260px]"
               >
                 {/* Full-bleed backdrop: the same screenshot, blurred and tinted, fills the panel edge to edge. */}
                 <Image
@@ -118,12 +119,12 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                   className="scale-125 object-cover opacity-80 blur-2xl"
                 />
                 <div aria-hidden="true" className={`absolute inset-0 ${THEMES[i % THEMES.length].tint}`} />
-                {/* The real screenshot, whole, running off the right and bottom edges like a device mock-up. */}
-                <div className="absolute left-[7%] top-[12%] w-[118%] max-md:relative max-md:left-0 max-md:top-0 max-md:w-auto max-md:p-5">
-                  <BrowserShot
-                    src={p.coverImage}
-                    sizes="(min-width: 768px) 70vw, 100vw"
-                    className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-2 group-hover:-translate-y-2"
+                {/* Like the reference: the live site on a laptop, centred on the blurred backdrop. */}
+                <div className="relative px-5 pb-10 pt-9 md:absolute md:inset-0 md:flex md:items-center md:justify-center md:px-[8%] md:py-[6%]">
+                  <LaptopShot
+                    src={p.laptopImage ?? p.coverImage}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="max-w-[760px] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.02]"
                   />
                 </div>
               </Link>

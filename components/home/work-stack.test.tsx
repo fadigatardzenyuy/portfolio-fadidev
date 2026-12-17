@@ -66,7 +66,10 @@ describe('WorkStack', () => {
 describe('WorkStack screenshots', () => {
   it('fit inside browser frames instead of being cropped to fill the card', () => {
     const { container } = render(<WorkStack projects={PROJECTS} />);
-    expect(container.querySelectorAll('article [data-browser-shot]')).toHaveLength(PROJECTS.length);
+    // Like the reference: each project shown on a laptop, its laptop-shaped capture whole on the screen.
+    const laptops = [...container.querySelectorAll('article [data-laptop-shot]')];
+    expect(laptops).toHaveLength(PROJECTS.length);
+    PROJECTS.forEach((p, i) => expect(decodeURIComponent(laptops[i].querySelector('img')!.getAttribute('src')!)).toContain(p.laptopImage));
   });
 });
 

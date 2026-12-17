@@ -25,3 +25,9 @@ it('ends with the giant name wordmark, hidden from screen readers', () => {
   expect(mark.getAttribute('aria-hidden')).toBe('true');
   expect(mark.className).toMatch(/font-display/);
 });
+
+it('names Fadidev Studio as the trading name beside Abdul', () => {
+  const { container } = render(<SiteFooter />);
+  const line = [...container.querySelectorAll('footer p')].find((p) => p.textContent?.startsWith('©'))!;
+  expect(line.textContent).toMatch(/Abdul Fadiga · Fadidev Studio/);
+});
