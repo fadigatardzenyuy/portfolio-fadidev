@@ -1,14 +1,15 @@
-import Image from 'next/image';
+import { BrowserShot } from '@/components/site/browser-shot';
 import { COPY, PHASES } from '@/lib/copy';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-// Bento like the reference: photo · dark / white · photo. Photos are placeholders until Abdul sends his own.
+// Bento like the reference: picture · dark / white · picture. Each picture is a real screen matched to its step,
+// shown whole in a browser frame so the card's text never sits on top of a busy screenshot.
 const CARDS = [
-  { span: 'lg:col-span-7', theme: 'photo', image: '/projects/zigex/features.png' },
+  { span: 'lg:col-span-7', theme: 'shot', image: '/projects/zigex/journey.png' }, // Understand: the user journey, mapped
   { span: 'lg:col-span-5', theme: 'dark' },
   { span: 'lg:col-span-5', theme: 'light' },
-  { span: 'lg:col-span-7', theme: 'photo', image: '/projects/camland/map.png' },
+  { span: 'lg:col-span-7', theme: 'shot', image: '/projects/rinork/home.png' }, // Launch & support: a site he deployed and runs
 ] as const;
 
 export function Process() {
@@ -24,8 +25,7 @@ export function Process() {
       <div className="mt-12 grid gap-3 lg:grid-cols-12">
         {PHASES.map((p, i) => {
           const card = CARDS[i];
-          const onPhoto = card.theme === 'photo';
-          const dark = card.theme === 'dark' || onPhoto;
+          const dark = card.theme !== 'light';
           return (
             <article
               key={p.title}
@@ -35,16 +35,21 @@ export function Process() {
                 card.theme === 'dark' ? 'bg-forest text-paper' : card.theme === 'light' ? 'border border-hairline bg-white text-ink' : 'bg-ink text-paper'
               }`}
             >
-              {card.theme === 'photo' && (
-                <>
-                  <Image src={card.image} alt="" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-top" />
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
-                </>
-              )}
+
               <div className={`relative flex justify-between font-mono text-[13px] ${dark ? 'text-paper/75' : 'text-muted'}`}>
                 <span>{pad(i + 1)}</span>
                 <span>{p.when}</span>
               </div>
+              {card.theme === 'shot' && (
+                // Runs off the right edge, like the project cards.
+                <div className="group relative -mr-12 ml-[4%] mt-8 mb-10 md:-mr-20">
+                  <BrowserShot
+                    src={card.image}
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1"
+                  />
+                </div>
+              )}
               <div className="relative mt-auto">
                 <h3 className="font-display text-[clamp(40px,4.4vw,64px)] font-semibold leading-none tracking-[-0.055em]">{p.title}</h3>
                 <p className={`mt-4 max-w-[44ch] text-[17px] leading-relaxed ${dark ? 'text-paper/85' : 'text-muted'}`}>{p.desc}</p>
