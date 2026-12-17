@@ -7,7 +7,7 @@ import { useRef } from 'react';
 import { DESKTOP, gsap, useGSAP } from '@/components/motion/gsap';
 import type { Project } from '@/lib/projects';
 import { Button } from '@/components/site/button';
-import { BrowserShot } from '@/components/site/browser-shot';
+import { LaptopShot } from '@/components/site/laptop-shot';
 import { COPY } from '@/lib/copy';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -119,12 +119,12 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                   className="scale-125 object-cover opacity-80 blur-2xl"
                 />
                 <div aria-hidden="true" className={`absolute inset-0 ${THEMES[i % THEMES.length].tint}`} />
-                {/* The real screenshot, whole, running off the right and bottom edges like a device mock-up. */}
-                <div className="absolute left-[7%] top-[12%] w-[118%] max-md:relative max-md:left-0 max-md:top-0 max-md:w-auto max-md:p-5">
-                  <BrowserShot
-                    src={p.coverImage}
-                    sizes="(min-width: 768px) 70vw, 100vw"
-                    className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-2 group-hover:-translate-y-2"
+                {/* Like the reference: the live site on a laptop, centred on the blurred backdrop. */}
+                <div className="relative px-5 pb-10 pt-9 md:absolute md:inset-0 md:flex md:items-center md:justify-center md:px-[8%] md:py-[6%]">
+                  <LaptopShot
+                    src={p.laptopImage ?? p.coverImage}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="max-w-[760px] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.02]"
                   />
                 </div>
               </Link>

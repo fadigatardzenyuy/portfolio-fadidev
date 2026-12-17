@@ -20,7 +20,7 @@ describe('CaseStudy, laid out like the reference', () => {
   it('shows the cover full width, then a facts row', () => {
     const p = PROJECTS[0];
     const { container } = render(<CaseStudy project={p} next={nextProject(p.slug)} />);
-    expect(decodeURIComponent(container.querySelector('[data-hero-shot] img')!.getAttribute('src')!)).toContain(p.coverImage);
+    expect(decodeURIComponent(container.querySelector('[data-hero-shot] [data-laptop-shot] img')!.getAttribute('src')!)).toContain(p.laptopImage);
     const facts = screen.getByRole('list', { name: 'Project facts' });
     for (const k of ['Project', 'Client', 'Stack', 'Year', 'Live site']) expect(within(facts).getByText(k)).toBeTruthy();
   });
@@ -71,7 +71,7 @@ describe('CaseStudy, laid out like the reference', () => {
     render(<CaseStudy project={p} next={nextProject(p.slug)} />);
     const link = screen.getByRole('link', { name: /Next project/ });
     expect(link.getAttribute('href')).toBe(`/projects/${PROJECTS[0].slug}`);
-    expect(decodeURIComponent(link.querySelector('img')!.getAttribute('src')!)).toContain(PROJECTS[0].coverImage);
+    expect(decodeURIComponent(link.querySelector('[data-laptop-shot] img')!.getAttribute('src')!)).toContain(PROJECTS[0].laptopImage);
   });
 
   it('shows the live link only when the project has one', () => {
@@ -82,6 +82,12 @@ describe('CaseStudy, laid out like the reference', () => {
     const without = { ...withLink, href: undefined };
     render(<CaseStudy project={without} next={nextProject(without.slug)} />);
     expect(screen.queryByRole('link', { name: new RegExp(host(withLink.href!).replace('.', '\\.')) })).toBeNull();
+  });
+});
+
+describe('laptop captures', () => {
+  it('every project has a 16:10 laptop capture of its live site', () => {
+    for (const p of PROJECTS) expect(p.laptopImage).toBe(`/projects/${p.slug}/laptop.jpg`);
   });
 });
 

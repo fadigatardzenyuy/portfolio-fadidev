@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import Link from 'next/link';
 
 import { BrowserShot } from '@/components/site/browser-shot';
+import { LaptopShot } from '@/components/site/laptop-shot';
 import { PhoneShot } from '@/components/site/phone-shot';
 import { PROJECTS, type Project } from '@/lib/projects';
 
@@ -94,8 +95,8 @@ export function CaseStudy({ project: p, next }: { project: Project; next: Projec
         </div>
       </header>
 
-      <div data-hero-shot className="mx-3 mt-10 rounded-[24px] bg-paper-dark p-3 sm:p-6 md:mx-8 md:mt-14 md:p-12">
-        <BrowserShot src={p.coverImage} alt={`${p.title} home page`} sizes="100vw" priority />
+      <div data-hero-shot className="mx-3 mt-10 rounded-[24px] bg-gradient-to-b from-paper-dark to-[#dcd8cb] px-4 pb-10 pt-12 sm:px-10 sm:pb-16 sm:pt-20 md:mx-8 md:mt-14 md:px-[12%] md:pb-20 md:pt-24">
+        <LaptopShot src={p.laptopImage ?? p.coverImage} alt={`${p.title} on a laptop`} sizes="(min-width: 768px) 76vw, 100vw" priority />
       </div>
 
       <ul aria-label="Project facts" className="mx-5 mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ink/70 pt-6 md:mx-8 md:grid-cols-5 md:gap-0">
@@ -193,10 +194,10 @@ export function CaseStudy({ project: p, next }: { project: Project; next: Projec
           </span>
         </div>
         <div className="mt-10 px-6 md:mt-14 md:px-16">
-          <BrowserShot
-            src={next.coverImage}
-            sizes="(min-width: 768px) 80vw, 100vw"
-            className="translate-y-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-2"
+          <LaptopShot
+            src={next.laptopImage ?? next.coverImage}
+            sizes="(min-width: 768px) 70vw, 100vw"
+            className="mx-auto max-w-[920px] translate-y-[12%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-[6%]"
           />
         </div>
       </Link>

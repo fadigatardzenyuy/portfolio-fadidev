@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRef, useState, useSyncExternalStore } from 'react';
 
 import { BrowserShot } from '@/components/site/browser-shot';
+import { LaptopShot } from '@/components/site/laptop-shot';
 import { COPY } from '@/lib/copy';
 import type { Project } from '@/lib/projects';
 
@@ -116,9 +117,10 @@ function Grid({ projects }: { projects: Project[] }) {
         return (
           <article key={p.slug} data-reveal data-work-card className={`${offset} ${narrow ? 'md:mx-auto md:w-[78%]' : ''}`}>
             <Link href={`/projects/${p.slug}`} data-cursor="View case" className="group block" aria-label={`${p.title} — ${p.tagline}`}>
-              <div className={`flex items-center overflow-hidden rounded-[22px] bg-paper-dark ${narrow ? 'p-4 sm:p-8' : 'p-4 sm:p-10'}`}>
-                <BrowserShot
-                  src={p.coverImage}
+              <div className={`flex items-center overflow-hidden rounded-[22px] bg-gradient-to-b from-paper-dark to-[#dcd8cb] ${narrow ? 'px-4 pb-8 pt-10 sm:px-8 sm:pb-12 sm:pt-14' : 'px-4 pb-8 pt-10 sm:px-10 sm:pb-14 sm:pt-16'}`}>
+                <LaptopShot
+                  src={p.laptopImage ?? p.coverImage}
+                  alt=""
                   sizes="(min-width: 768px) 45vw, 100vw"
                   className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]"
                 />

@@ -76,6 +76,12 @@ describe('Works Grid / Index views', () => {
   });
 });
 
+it('shows each project on a laptop, like the reference', () => {
+  const { container } = render(<WorksGrid projects={PROJECTS} />);
+  const cards = [...container.querySelectorAll('[data-work-card]')];
+  PROJECTS.forEach((p, i) => expect(decodeURIComponent(cards[i].querySelector('[data-laptop-shot] img')!.getAttribute('src')!)).toContain(p.laptopImage));
+});
+
 it('keeps phone cards close together', () => {
   const { container } = render(<WorksGrid projects={PROJECTS} />);
   expect((container.querySelector('[data-work-card]')!.parentElement as HTMLElement).className).toMatch(/gap-y-12 md:gap-y-20/);
