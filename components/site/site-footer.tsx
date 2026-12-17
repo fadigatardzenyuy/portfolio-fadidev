@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { BADGE, CONTACT, SOCIALS } from '@/lib/profile';
 import { SERVICES } from '@/lib/services';
 import { COPY } from '@/lib/copy';
+import { FooterWordmark } from './footer-wordmark';
 
 const SITE = [
   { label: 'Works', href: '/projects' },
@@ -78,13 +79,7 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div
-        data-wordmark
-        aria-hidden="true"
-        className="mt-16 select-none overflow-hidden border-t border-paper/15 pb-2 pt-8 whitespace-nowrap text-center font-display text-[clamp(110px,36.5vw,640px)] font-semibold leading-[0.78] tracking-[-0.065em] text-paper"
-      >
-        Abdul
-      </div>
+      <FooterWordmark word="Abdul" />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 py-6 text-sm text-paper/70">
         <p>© {new Date().getFullYear()} Abdul Fadiga. Full-stack & DevOps engineering.</p>
