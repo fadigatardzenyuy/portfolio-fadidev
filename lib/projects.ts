@@ -7,6 +7,8 @@ export interface Project {
     year: string;
     status: 'Live' | 'In Progress' | 'Archived';
     coverImage: string;
+    /** Phone-size capture of the live site, for the case study's Live site panel. */
+    phoneImage?: string;
     description: string;
     problem: string;
     approach: string;
@@ -29,6 +31,7 @@ export const PROJECTS: Project[] = [
         year: '2025',
         status: 'Live',
         coverImage: '/projects/zigex/home.png',
+        phoneImage: '/projects/zigex/phone.jpg',
         href: 'https://www.zigexconnect.com/',
         description: "Zigex is where students in Bamenda and across Cameroon find real work experience before they graduate. Internships, training programs, events and remote roles from verified companies sit in one feed, students apply with one profile, and once they're in, the internship itself (check-ins, daily logs, supervisor feedback) runs on Zigex too.",
         problem: "Opportunities for students in Cameroon mostly travel by word of mouth. Internships, bootcamps and hackathons show up in WhatsApp groups and are gone before most students see them, every application means retyping the same CV, and there's no easy way to tell whether a company posting a role is real. Once an internship starts, the logbook schools ask for is usually kept on paper.",
@@ -59,6 +62,7 @@ export const PROJECTS: Project[] = [
         status: 'Live',
         client: 'Rinork Inc',
         coverImage: '/projects/rinork/home.png',
+        phoneImage: '/projects/rinork/phone.jpg',
         href: 'https://rinork.com',
         description: "Rinork runs three departments under one name: Rinork Solutions for software and cloud, Rinork Electricals for solar, wiring and internet through KontriWiFi, and Rinork Automotive for vehicle care. The site brings all three together, so a visitor can see what each team does and reach the right one from a single place.",
         problem: "With three very different services under one company, it was easy for a visitor to land on the wrong page or not know who to contact. The site had to make the three departments clear at a glance, show real work, and work for both English- and French-speaking clients across Cameroon.",
@@ -87,6 +91,7 @@ export const PROJECTS: Project[] = [
         status: 'In Progress',
         client: 'Rinork Inc',
         coverImage: '/projects/camland/map.png',
+        phoneImage: '/projects/camland/phone.jpg',
         description: "CamLand turns the land registry into something you can actually search. Every parcel is mapped as a polygon with its ownership history, documents, and boundaries attached, so pulling up a record takes seconds instead of weeks in a paper archive.",
         problem: "Land ownership records in Cameroon are still mostly on paper. They're slow to check, easy to lose, and a big part of why land disputes and duplicate sales keep happening. Verifying a single parcel can mean weeks of digging through physical archives.",
         approach: "I modeled the parcel data in PostgreSQL with PostGIS so boundaries and spatial queries hold up, then served it through a Django REST API to a Next.js/TypeScript frontend. Parcels show up as polygons on an interactive Google Maps view, so boundaries are something you look at rather than read out of a document.",
@@ -113,6 +118,7 @@ export const PROJECTS: Project[] = [
         year: '2024',
         status: 'Live',
         coverImage: '/projects/logistics-tracking/home.png',
+        phoneImage: '/projects/logistics-tracking/phone.jpg',
         href: 'https://getglobaltrack.com/',
         description: "A shipment tracking system — customers punch in a tracking code and see exactly where their package is, from dispatch to delivery.",
         problem: "A regional logistics company was tracking shipments by hand. Customers called in dozens of times a day just asking where their package was, and staff spent more time on those calls than on actually moving packages.",
@@ -137,6 +143,7 @@ export const PROJECTS: Project[] = [
         status: 'Live',
         client: 'Client Project',
         coverImage: '/projects/pet-rental/home.png',
+        phoneImage: '/projects/pet-rental/phone.jpg',
         href: 'https://roxypuppyclub.com',
         description: "Customers can browse the catalog, filter by breed, check pricing and availability, and go straight from a listing into a purchase conversation without any extra steps.",
         problem: "The client's pet business ran entirely on word of mouth and DMs. There was nowhere for customers to browse what was available or compare options, every inquiry meant manual back-and-forth, and once a dog sold, people who hadn't heard yet would still message asking about it.",
