@@ -17,8 +17,8 @@ const heading = 'font-mono text-[11px] tracking-[0.06em] text-paper/50';
 export function SiteFooter() {
   return (
     <footer className="mt-24 rounded-t-[28px] bg-forest px-5 pt-14 text-paper print:hidden md:px-8 md:pt-20">
-      <div className="grid gap-12 lg:grid-cols-[1.7fr_0.6fr_0.8fr_0.6fr]">
-        <div>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.7fr_0.6fr_0.8fr_0.6fr]">
+        <div className="col-span-2 lg:col-span-1">
           <p className={heading}>Say hello</p>
           <a
             href={`mailto:${CONTACT.email}`}
@@ -87,7 +87,7 @@ export function SiteFooter() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 py-6 text-sm text-paper/70">
-        <p>© {new Date().getFullYear()} Abdul Fadiga. UI/UX-focused full-stack development.</p>
+        <p>© {new Date().getFullYear()} Abdul Fadiga. Full-stack & DevOps engineering.</p>
         <a href="#top" className="hover:text-lime">
           Back to top ↑
         </a>

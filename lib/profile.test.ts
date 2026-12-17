@@ -3,7 +3,7 @@ import { BADGE, BIO, CONTACT, EXPERIENCE, PITCH, SKILLS, SOCIALS, TESTIMONIALS }
 
 describe('profile content', () => {
   it('keeps the pitch verbatim', () => {
-    expect(PITCH).toBe('Abdul Fadiga — UI/UX-focused full-stack developer. Available for roles & freelance.');
+    expect(PITCH).toBe("Hi, I'm Abdul Fadiga. I design and build fast, reliable web products for startups, teams and founders.");
   });
   it('carries the badge text from the spec', () => {
     expect(BADGE).toEqual({

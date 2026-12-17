@@ -53,6 +53,17 @@ describe('Hero', () => {
     expect(screen.getByText('Available for work')).toBeTruthy();
   });
 
+  it('highlights his name and the promise in the pitch, like the reference', () => {
+    const { container } = render(<Hero />);
+    const marks = [...container.querySelectorAll('h1 [data-hl]')].map((m) => m.textContent);
+    expect(marks).toEqual(['Abdul Fadiga', 'fast, reliable']);
+  });
+
+  it('hides the trusted-by row on phones, as the reference does', () => {
+    const { container } = render(<Hero />);
+    expect((container.querySelector('[data-trusted]') as HTMLElement).className).toMatch(/max-md:hidden/);
+  });
+
   it('shows who trusts him, from the real testimonials', () => {
     render(<Hero />);
     for (const initials of ['VT', 'NS', 'BE']) expect(screen.getByText(initials)).toBeTruthy();

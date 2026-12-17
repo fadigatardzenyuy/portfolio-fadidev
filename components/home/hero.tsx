@@ -20,7 +20,7 @@ const listJoin = (items: string[]) =>
     : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
 // Words in the pitch shown in forest green.
-const HIGHLIGHTS = ["Abdul Fadiga", "UI/UX-focused"];
+const HIGHLIGHTS = ["Abdul Fadiga", "fast, reliable"];
 
 function Pitch() {
   const parts: (string | { hl: string })[] = [];
@@ -38,7 +38,7 @@ function Pitch() {
         typeof p === "string" ? (
           p
         ) : (
-          <span key={i} className="text-leaf">
+          <span key={i} data-hl className="text-leaf">
             {p.hl}
           </span>
         ),
@@ -223,7 +223,8 @@ export function Hero() {
                 Get in touch
               </a>
             </div>
-            <div className="flex items-center gap-3">
+            {/* Desktop only, like the reference: phones go straight from the buttons to the pitch card. */}
+            <div data-trusted className="flex items-center gap-3 max-md:hidden">
               <div className="flex -space-x-2">
                 {TESTIMONIALS.map((t) => (
                   <span

@@ -64,8 +64,9 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
           return (
             <article
               key={p.slug}
-              style={{ top: `calc(88px + ${i * 14}px)` }}
-              className={`relative grid md:sticky motion-reduce:!static motion-reduce:!top-auto overflow-hidden rounded-[24px] border border-hairline shadow-[0_-12px_40px_-20px_rgba(20,55,43,0.35)] md:mb-10 md:min-h-[78vh] md:grid-cols-[1fr_1.4fr] ${t.card}`}
+              // Sticky offset for the desktop stack only; on phones cards sit in normal flow.
+              style={{ '--stack-top': `calc(88px + ${i * 14}px)` } as React.CSSProperties}
+              className={`relative grid md:sticky md:top-[var(--stack-top)] motion-reduce:!static motion-reduce:!top-auto overflow-hidden rounded-[24px] border border-hairline shadow-[0_-12px_40px_-20px_rgba(20,55,43,0.35)] md:mb-10 md:min-h-[78vh] md:grid-cols-[1fr_1.4fr] ${t.card}`}
             >
               <div className="flex flex-col p-6 md:p-10">
                 <div className={`flex justify-between font-mono text-xs ${t.muted}`}>
@@ -106,7 +107,7 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                 data-cursor="View case"
                 aria-label={`${p.title} case study`}
                 tabIndex={-1}
-                className="group relative m-2.5 block overflow-hidden rounded-[20px] bg-ink md:min-h-[260px]"
+                className="group relative m-2.5 block overflow-hidden rounded-[20px] bg-ink max-md:order-first md:min-h-[260px]"
               >
                 {/* Full-bleed backdrop: the same screenshot, blurred and tinted, fills the panel edge to edge. */}
                 <Image

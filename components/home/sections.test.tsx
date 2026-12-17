@@ -13,7 +13,7 @@ import { Resume } from './resume';
 import { Services } from './services';
 
 describe('Services', () => {
-  it('lists five services, each with an inline image for touch screens', () => {
+  it('lists five services, each with a small thumbnail beside its title on phones', () => {
     expect(SERVICES.map((s) => s.title)).toEqual([
       'UI/UX design',
       'Frontend engineering',
@@ -23,7 +23,14 @@ describe('Services', () => {
     ]);
     const { container } = render(<Services />);
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(5);
-    expect(container.querySelectorAll('[data-inline-preview]')).toHaveLength(5);
+    expect(container.querySelectorAll('[data-thumb]')).toHaveLength(5);
+    for (const t of container.querySelectorAll('[data-thumb]')) expect((t as HTMLElement).className).toMatch(/lg:hidden/);
+    expect(container.querySelectorAll('[data-inline-preview]')).toHaveLength(0);
+  });
+
+  it('keeps phone rows compact like the reference: descriptions only on desktop', () => {
+    render(<Services />);
+    for (const s of SERVICES) expect(screen.getByText(s.desc).className).toMatch(/max-lg:hidden/);
   });
 
   it('matches the reference header and puts each description beside its title', () => {

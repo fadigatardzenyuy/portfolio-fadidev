@@ -35,6 +35,21 @@ describe('Statement', () => {
   });
 });
 
+describe('Statement chips like the reference', () => {
+  it('shows the seven most-used technologies, core stack first on ties', () => {
+    render(<Statement />);
+    const items = [...screen.getByRole('list', { name: 'Technologies across my projects' }).querySelectorAll('li')];
+    expect(items).toHaveLength(7);
+    expect(items.slice(0, 4).map((li) => li.textContent?.replace(/\d.*$/, '').trim())).toEqual(['Next.js', 'React', 'TypeScript', 'Tailwind CSS']);
+  });
+
+  it('stretches an odd last chip across both columns on phones', () => {
+    render(<Statement />);
+    const items = [...screen.getByRole('list', { name: 'Technologies across my projects' }).querySelectorAll('li')];
+    expect(items.at(-1)!.className).toMatch(/max-md:col-span-2/);
+  });
+});
+
 describe('Statement chips on phones', () => {
   it('lay out as a two-column grid with the count on the right', () => {
     render(<Statement />);

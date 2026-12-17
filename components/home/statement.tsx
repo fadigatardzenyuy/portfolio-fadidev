@@ -19,7 +19,7 @@ import {
 import { Braces } from 'lucide-react';
 import { BIO } from '@/lib/profile';
 import { PROJECTS } from '@/lib/projects';
-import { stackCounts } from '@/lib/stack';
+import { topStack } from '@/lib/stack';
 import { COPY } from '@/lib/copy';
 import { Pattern } from './pattern';
 
@@ -64,7 +64,7 @@ export function Statement() {
   const ref = useRef<HTMLHeadingElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.4'] });
   const words = STATEMENT.split(' ');
-  const chips = stackCounts(PROJECTS);
+  const chips = topStack(PROJECTS, 7);
 
   return (
     <section aria-labelledby="statement-heading" className="relative overflow-hidden px-5 pb-10 pt-24 md:px-8 md:pt-32">
@@ -80,12 +80,12 @@ export function Statement() {
       </h2>
 
       <ul aria-label="Technologies across my projects" data-reveal className="relative mt-12 flex flex-wrap gap-2.5 max-md:grid max-md:grid-cols-2">
-        {chips.map((c) => {
+        {chips.map((c, i) => {
           const Icon = ICONS[c.tech] ?? Braces;
           return (
             <li
               key={c.tech}
-              className="flex items-center gap-2.5 rounded-full border border-hairline bg-white px-4 py-2.5 text-[15px] font-medium text-ink shadow-[0_1px_2px_rgba(20,55,43,0.06)] max-md:min-h-[52px] max-md:rounded-2xl max-md:px-3.5 max-md:py-2 max-md:text-[14px] max-md:leading-tight"
+              className={`${i === chips.length - 1 && chips.length % 2 ? 'max-md:col-span-2 ' : ''}flex items-center gap-2.5 rounded-full border border-hairline bg-white px-4 py-2.5 text-[15px] font-medium text-ink shadow-[0_1px_2px_rgba(20,55,43,0.06)] max-md:min-h-[52px] max-md:rounded-2xl max-md:px-3.5 max-md:py-2 max-md:text-[14px] max-md:leading-tight`}
             >
               <Icon className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
               {c.tech}
