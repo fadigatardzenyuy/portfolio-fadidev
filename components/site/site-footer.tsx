@@ -82,7 +82,7 @@ export function SiteFooter() {
       <FooterWordmark word="Abdul" />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 py-6 text-sm text-paper/70">
-        <p>© {new Date().getFullYear()} Abdul Fadiga. Full-stack & DevOps engineering.</p>
+        <p>© {new Date().getFullYear()} Abdul Fadiga · Fadidev Studio. Full-stack & DevOps engineering.</p>
         <a href="#top" className="hover:text-lime">
           Back to top ↑
         </a>
