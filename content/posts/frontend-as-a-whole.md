@@ -4,7 +4,7 @@ excerpt: "Beyond components and hooks—exploring the evolution of frontend deve
 date: "2026-01-05"
 readTime: "6 min read"
 category: "Architecture"
-coverImage: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop"
+coverImage: "/blog/frontend-as-a-whole.jpg"
 ---
 
 The days of the frontend being a simple "view layer" are long gone. In 2026, building a modern web application requires a shift in perspective: from building individual components to architecting entire digital ecosystems.
