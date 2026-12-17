@@ -15,3 +15,14 @@ describe('Process images', () => {
     expect(container.querySelectorAll('[data-phase] [data-browser-shot]')).toHaveLength(2);
   });
 });
+
+describe('Process photo', () => {
+  it('shows Abdul at his workstation on the Build card', () => {
+    const { container } = render(<Process />);
+    const build = [...container.querySelectorAll('[data-phase]')][2] as HTMLElement;
+    const img = build.querySelector('[data-service-photo] img') as HTMLImageElement;
+    expect(img).not.toBeNull();
+    expect(decodeURIComponent(img.getAttribute('src') ?? '')).toContain('/process/workstation.jpg');
+    expect(img.alt).toMatch(/workstation/i);
+  });
+});

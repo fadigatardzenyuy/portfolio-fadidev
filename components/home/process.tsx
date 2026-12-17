@@ -1,4 +1,5 @@
 import { BrowserShot } from '@/components/site/browser-shot';
+import { ServiceVisual } from '@/components/site/service-visual';
 import { COPY, PHASES } from '@/lib/copy';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -8,7 +9,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const CARDS = [
   { span: 'lg:col-span-7', theme: 'shot', image: '/projects/zigex/journey.png' }, // Understand: the user journey, mapped
   { span: 'lg:col-span-5', theme: 'dark' },
-  { span: 'lg:col-span-5', theme: 'light' },
+  {
+    span: 'lg:col-span-5',
+    theme: 'light',
+    photo: { src: '/process/workstation.jpg', alt: 'Abdul coding at his workstation', position: '55% 66%' },
+  }, // Build: Abdul at his desk
   { span: 'lg:col-span-7', theme: 'shot', image: '/projects/rinork/home.png' }, // Launch & support: a site he deployed and runs
 ] as const;
 
@@ -48,6 +53,11 @@ export function Process() {
                     sizes="(min-width: 1024px) 55vw, 100vw"
                     className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1"
                   />
+                </div>
+              )}
+              {'photo' in card && (
+                <div className="mt-7 mb-9">
+                  <ServiceVisual image={card.photo.src} photo={{ alt: card.photo.alt, position: card.photo.position }} sizes="(min-width: 1024px) 40vw, 100vw" photoClassName="aspect-[4/3] w-full" />
                 </div>
               )}
               <div className="relative mt-auto">
