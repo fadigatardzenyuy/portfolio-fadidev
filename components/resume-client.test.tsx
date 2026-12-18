@@ -37,3 +37,14 @@ describe('Résumé', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Teaching' })).toBeTruthy();
   });
 });
+
+describe('Résumé: portfolio analytics', () => {
+  it('lists the analytics system as a key project and MongoDB as a skill', () => {
+    render(<ResumeClient />);
+    const projects = screen.getByRole('heading', { level: 2, name: 'Key Projects' }).parentElement as HTMLElement;
+    expect(projects.textContent).toMatch(/Portfolio Analytics/);
+    expect(projects.textContent).toMatch(/MongoDB Atlas/);
+    expect(projects.textContent).toMatch(/no IP addresses/);
+    expect(screen.getByText('MongoDB')).toBeTruthy();
+  });
+});
