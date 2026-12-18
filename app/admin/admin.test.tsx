@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { signSession, SESSION_COOKIE } from '@/lib/analytics/session';
 
@@ -20,16 +20,19 @@ vi.mock('next/navigation', () => ({ redirect: (to: string) => { throw new Redire
 let collection: unknown = null;
 vi.mock('@/lib/analytics/db', () => ({ eventsCollection: () => collection, RETENTION_DAYS: 400 }));
 const dashboard = vi.fn();
-vi.mock('@/lib/analytics/queries', () => ({ dashboard: (...a: unknown[]) => dashboard(...a) }));
+const journey = vi.fn();
+vi.mock('@/lib/analytics/queries', () => ({ dashboard: (...a: unknown[]) => dashboard(...a), journey: (...a: unknown[]) => journey(...a), CONVERSIONS: ['cv_download'] }));
 
 const { default: AdminPage } = await import('./page');
 const { login, logout } = await import('./actions');
+const { default: RefPage } = await import('./ref/[ref]/page');
 
 const SECRET = 'admin-secret-long-enough-for-tests';
 beforeEach(() => {
   jar.clear();
   collection = null;
   dashboard.mockReset();
+  journey.mockReset();
   process.env.ADMIN_SECRET = SECRET;
   process.env.ADMIN_PASSWORD = 'open-sesame';
 });
@@ -49,10 +52,10 @@ describe('/admin', () => {
   it('shows the dashboard for the chosen range, 30 days by default', async () => {
     signedIn();
     collection = Promise.resolve({});
-    dashboard.mockResolvedValue({ range: 30, summary: { visitors: 9, pageviews: 20, events: 2, pagesPerVisitor: 2.2 }, daily: [], pages: [], sources: [], countries: [], cities: [], devices: [], browsers: [], refs: [], events: [], recent: [] });
+    dashboard.mockResolvedValue({ range: 30, summary: { visitors: 9, pageviews: 20, events: 2, pagesPerVisitor: 2.2 }, previous: { visitors: 0, pageviews: 0, events: 0, pagesPerVisitor: 0 }, funnel: { visited: 9, caseStudy: 3, converted: 1 }, daily: [], pages: [], sources: [], countries: [], cities: [], devices: [], browsers: [], refs: [], events: [], recent: [] });
     render(await AdminPage({ searchParams: Promise.resolve({ range: 'nonsense' }) }));
     expect(dashboard.mock.calls[0][1]).toBe(30);
-    expect(screen.getByText('9')).toBeTruthy();
+    expect(within(screen.getByRole('list', { name: 'Summary' })).getByText('9')).toBeTruthy();
     expect(screen.getByRole('link', { name: '7 days' }).getAttribute('href')).toBe('/admin?range=7');
   });
 });
@@ -80,5 +83,29 @@ describe('login and logout', () => {
     signedIn();
     await expect(logout()).rejects.toMatchObject({ to: '/admin/login' });
     expect(jar.has(SESSION_COOKIE)).toBe(false);
+  });
+});
+
+describe('/admin/ref/[ref]', () => {
+  const params = (ref: string) => ({ params: Promise.resolve({ ref }) });
+
+  it('needs a valid session', async () => {
+    await expect(RefPage(params('acme'))).rejects.toMatchObject({ to: '/admin/login' });
+  });
+
+  it('shows the visits made through that ref link', async () => {
+    signedIn();
+    collection = Promise.resolve({});
+    journey.mockResolvedValue([{ start: '2026-12-18T09:00:00.000Z', country: 'CM', city: 'Bamenda', device: 'desktop', browser: 'Chrome', referrer: '', steps: [{ ts: '2026-12-18T09:00:00.000Z', type: 'pageview', path: '/resume', name: '', seconds: null }] }]);
+    render(await RefPage(params('Acme%20Corp')));
+    expect(journey.mock.calls[0][1]).toBe('acmecorp');
+    expect(screen.getByRole('heading', { level: 1, name: /acmecorp/ })).toBeTruthy();
+    expect(screen.getByText('/resume')).toBeTruthy();
+  });
+
+  it('sends a ref with nothing usable in it back to the dashboard', async () => {
+    signedIn();
+    collection = Promise.resolve({});
+    await expect(RefPage(params('%20%20'))).rejects.toMatchObject({ to: '/admin' });
   });
 });

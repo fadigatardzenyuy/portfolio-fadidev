@@ -1,18 +1,10 @@
+import Link from 'next/link';
+
 import { EVENTS, type EventName } from '@/lib/analytics/core';
 import type { Dashboard } from '@/lib/analytics/queries';
+import { change, country, percent, place, plural, when } from './format';
 
-const regions = new Intl.DisplayNames(['en'], { type: 'region' });
-const country = (code: string) => {
-  if (!code || code === 'Unknown') return 'Unknown';
-  try {
-    return regions.of(code) ?? code;
-  } catch {
-    return code;
-  }
-};
 const dayLabel = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const when = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 const CARD = 'rounded-[20px] border border-hairline bg-white p-6';
 const H2 = 'font-display text-[22px] font-semibold tracking-[-0.03em] text-ink';
@@ -47,20 +39,28 @@ function Ranking({ title, rows, unit, format = (k: string) => k }: { title: stri
 export function DashboardView({ data }: { data: Dashboard }) {
   const s = data.summary;
   const maxDay = Math.max(1, ...data.daily.map((d) => d.visitors));
-  const tiles: [string, string | number][] = [
-    ['Visitors', s.visitors],
-    ['Page views', s.pageviews],
-    ['Pages per visitor', s.pagesPerVisitor],
-    ['Key moments', s.events],
+  const p = data.previous;
+  const tiles: [string, number, number][] = [
+    ['Visitors', s.visitors, p.visitors],
+    ['Page views', s.pageviews, p.pageviews],
+    ['Pages per visitor', s.pagesPerVisitor, p.pagesPerVisitor],
+    ['Key moments', s.events, p.events],
+  ];
+  const fn = data.funnel;
+  const steps: [string, number][] = [
+    ['Visited the site', fn.visited],
+    ['Opened a case study', fn.caseStudy],
+    ['Got in touch', fn.converted],
   ];
 
   return (
     <div className="space-y-4">
       <ul aria-label="Summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {tiles.map(([label, value]) => (
+        {tiles.map(([label, value, before]) => (
           <li key={label} className={CARD}>
             <span className="font-mono text-[12px] text-muted">{label}</span>
             <span className="mt-2 block font-display text-[44px] font-semibold leading-none tracking-[-0.05em] text-ink">{value}</span>
+            <span className="mt-3 block text-[13px] text-muted">{change(value, before, data.range)}</span>
           </li>
         ))}
       </ul>
@@ -110,9 +110,53 @@ export function DashboardView({ data }: { data: Dashboard }) {
         </table>
       </section>
 
+      <section aria-label="From visit to getting in touch" className={CARD}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className={H2}>From visit to getting in touch</h2>
+          <span className="font-mono text-[12px] text-muted">Got in touch = CV download, contact form, email or Start a project</span>
+        </div>
+        <ol className="mt-5 space-y-2">
+          {steps.map(([label, n]) => (
+            <li key={label} className="grid grid-cols-[minmax(0,180px)_1fr_auto_auto] items-center gap-4 text-[14px]">
+              <span className="text-ink">{label}</span>
+              <span aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-paper-dark">
+                <span className="block h-full rounded-full bg-leaf" style={{ width: percent(n, fn.visited) }} />
+              </span>
+              <span className="w-10 text-right font-mono text-[13px] text-ink">{n}</span>
+              <span className="w-12 text-right font-mono text-[13px] text-muted">{percent(n, fn.visited)}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-label="Where visitors came from" className={CARD}>
+        <h2 className={H2}>Where visitors came from</h2>
+        {data.sources.length === 0 ? (
+          <Empty />
+        ) : (
+          <table className="mt-4 w-full text-left text-[14px]">
+            <thead className="font-mono text-[12px] text-muted">
+              <tr>
+                <th className="pb-2 font-normal">Source</th>
+                <th className="pb-2 text-right font-normal">Visitors</th>
+                <th className="pb-2 text-right font-normal">Got in touch</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.sources.map((r) => (
+                <tr key={r.key} className="border-t border-hairline">
+                  <td className="py-2 text-ink">{r.key}</td>
+                  <td className="py-2 text-right font-mono text-[13px]">{r.visitors}</td>
+                  <td className="py-2 text-right font-mono text-[13px]">{r.converted}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+
       <div className="grid gap-4 lg:grid-cols-2">
         <Ranking title="Top pages" unit="view" rows={data.pages.map((p) => ({ key: p.key, value: p.views }))} />
-        <Ranking title="Where visitors came from" unit="visitor" rows={data.sources.map((r) => ({ key: r.key, value: r.visitors }))} />
         <Ranking title="Countries" unit="visitor" rows={data.countries.map((r) => ({ key: r.key, value: r.visitors }))} format={country} />
         <Ranking title="Cities" unit="visitor" rows={data.cities.map((r) => ({ key: r.key, value: r.visitors }))} />
         <Ranking title="Devices" unit="visitor" rows={data.devices.map((r) => ({ key: r.key, value: r.visitors }))} />
@@ -127,7 +171,7 @@ export function DashboardView({ data }: { data: Dashboard }) {
       <section aria-label="Your ref links" className={CARD}>
         <h2 className={H2}>Your ref links</h2>
         <p className="mt-1 text-[14px] text-muted">
-          Add <code className="rounded bg-paper-dark px-1.5 py-0.5 font-mono text-[12px]">?ref=company</code> to a link you send (e.g. your CV) to see when it was opened.
+          Add <code className="rounded bg-paper-dark px-1.5 py-0.5 font-mono text-[12px]">?ref=company</code> to a link you send (e.g. your CV) to see when it was opened. Click a ref to follow each visit.
         </p>
         {data.refs.length === 0 ? (
           <Empty />
@@ -144,7 +188,11 @@ export function DashboardView({ data }: { data: Dashboard }) {
             <tbody>
               {data.refs.map((r) => (
                 <tr key={r.key} className="border-t border-hairline">
-                  <td className="py-2 font-medium text-ink">{r.key}</td>
+                  <td className="py-2 font-medium text-ink">
+                    <Link href={`/admin/ref/${encodeURIComponent(r.key)}`} className="underline underline-offset-4 hover:text-leaf">
+                      {r.key}
+                    </Link>
+                  </td>
                   <td className="py-2">{r.visitors}</td>
                   <td className="py-2">{r.views}</td>
                   <td className="py-2 text-muted">{when(r.lastSeen)}</td>
@@ -168,7 +216,7 @@ export function DashboardView({ data }: { data: Dashboard }) {
                   {r.type === 'event' && <span className="text-muted"> on {r.path}</span>}
                 </span>
                 <span className="font-mono text-[12px] text-muted">
-                  {[r.city && r.country ? `${r.city}, ${country(r.country)}` : country(r.country), r.device, r.referrer && `from ${r.referrer}`, r.ref && `ref: ${r.ref}`, when(r.ts)]
+                  {[place(r.city, r.country), r.device, r.referrer && `from ${r.referrer}`, r.ref && `ref: ${r.ref}`, when(r.ts)]
                     .filter(Boolean)
                     .join(' · ')}
                 </span>

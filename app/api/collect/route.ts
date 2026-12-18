@@ -1,4 +1,5 @@
 import { cleanPayload, deviceOf, isBot, referrerHost, visitorId } from '@/lib/analytics/core';
+import { ALERT_QUIET_MS, sendRefAlert } from '@/lib/analytics/alert';
 import { eventsCollection } from '@/lib/analytics/db';
 import { SESSION_COOKIE, verifySession } from '@/lib/analytics/session';
 
@@ -39,23 +40,29 @@ export async function POST(request: Request) {
   const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || request.headers.get('x-real-ip') || '';
   const city = request.headers.get('x-vercel-ip-city');
   const salt = process.env.ANALYTICS_SALT || process.env.ADMIN_SECRET || 'portfolio';
+  const now = new Date();
+  const doc = {
+    ts: now,
+    type: p.type,
+    path: p.path,
+    name: p.name,
+    ref: p.ref,
+    referrer: referrerHost(p.referrer, new URL(request.url).host),
+    country: request.headers.get('x-vercel-ip-country') ?? '',
+    city: city ? decodeURIComponent(city) : '',
+    ...deviceOf(ua),
+    visitor: visitorId(salt, ip, ua),
+  };
   try {
-    await (
-      await col
-    ).insertOne({
-      ts: new Date(),
-      type: p.type,
-      path: p.path,
-      name: p.name,
-      ref: p.ref,
-      referrer: referrerHost(p.referrer, new URL(request.url).host),
-      country: request.headers.get('x-vercel-ip-country') ?? '',
-      city: city ? decodeURIComponent(city) : '',
-      ...deviceOf(ua),
-      visitor: visitorId(salt, ip, ua),
-    });
+    const c = await col;
+    await c.insertOne(doc);
+    // A ref link opened for the first time in a while: tell the owner.
+    if (doc.ref && doc.type === 'pageview' && process.env.RESEND_API_KEY) {
+      const recent = await c.countDocuments({ ref: doc.ref, ts: { $gte: new Date(now.getTime() - ALERT_QUIET_MS) } });
+      if (recent <= 1) await sendRefAlert({ ...doc, origin: new URL(request.url).origin });
+    }
   } catch {
-    // Analytics must never take the site down; a lost record is fine.
+    // Analytics must never take the site down; a lost record or email is fine.
   }
   return done();
 }

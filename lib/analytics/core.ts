@@ -10,6 +10,9 @@ export const EVENTS = {
 } as const;
 export type EventName = keyof typeof EVENTS;
 
+/** A ref tag as stored: lowercase letters, digits, '-' and '_', at most 60 characters. */
+export const cleanRef = (ref: string) => ref.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60);
+
 export type CleanPayload = { type: 'pageview' | 'event'; path: string; name: EventName | ''; referrer: string; ref: string };
 
 const MAX_PATH = 300;
@@ -28,7 +31,7 @@ export function cleanPayload(raw: unknown): CleanPayload | null {
     name = r.name as EventName;
   }
   const referrer = typeof r.referrer === 'string' ? r.referrer.slice(0, 500) : '';
-  const ref = typeof r.ref === 'string' ? r.ref.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60) : '';
+  const ref = typeof r.ref === 'string' ? cleanRef(r.ref) : '';
   return { type: r.type, path, name, referrer, ref };
 }
 
