@@ -146,6 +146,11 @@ export default function ResumeClient() {
                                     <p className="text-gray-700 text-sm">Built a shipment tracking system with a Next.js frontend, Express REST API, and Supabase backend, rendering live locations on a Leaflet map and cutting support call volume 60% in the first month.</p>
                                 </div>
                                 <div>
+                                    <h3 className="text-lg font-bold">Portfolio Analytics</h3>
+                                    <p className="text-sm text-leaf font-bold mb-1">Privacy-First Visitor Analytics · Personal Project</p>
+                                    <p className="text-gray-700 text-sm">Built a cookie-free analytics system for this portfolio: a Next.js API route records page views, traffic sources, location, devices and key actions (CV downloads, enquiries) in MongoDB Atlas, with no IP addresses stored, daily-rotating hashed visitor IDs, bot filtering and automatic 400-day expiry, plus a password-protected dashboard with per-recipient tracking links.</p>
+                                </div>
+                                <div>
                                     <h3 className="text-lg font-bold">PredictIQ</h3>
                                     <p className="text-sm text-leaf font-bold mb-1">Subscription E-commerce & Payments Platform</p>
                                     <p className="text-gray-700 text-sm">Engineered a subscription commerce platform with MTN/Orange Mobile Money payment integration, automated recurring billing, a Telegram bot, and a Next.js dashboard; currently in pre-launch testing.</p>
@@ -216,7 +221,7 @@ export default function ResumeClient() {
                                 <div>
                                     <h3 className="font-bold text-sm text-gray-400 uppercase mb-2">Tools & Databases</h3>
                                     <div className="flex flex-wrap gap-2">
-                                        {['PostgreSQL', 'Git', 'VS Code', 'Figma', 'Postman', 'Vercel'].map(s => (
+                                        {['PostgreSQL', 'MongoDB', 'Git', 'VS Code', 'Figma', 'Postman', 'Vercel'].map(s => (
                                             <span key={s} className="bg-gray-100 px-2 py-1 rounded text-xs font-medium">{s}</span>
                                         ))}
                                     </div>
