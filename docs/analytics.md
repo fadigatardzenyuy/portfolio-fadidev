@@ -51,3 +51,23 @@ MONGODB_TEST_URI="mongodb+srv://..." npx vitest run lib/analytics/queries.test.t
 - `app/api/collect/route.ts`: receives records
 - `components/analytics/tracker.tsx`: the in-browser tracker; tag anything with `data-track="<event>"`
 - `app/admin/`: login and dashboard
+
+## Comparison, journey and ref links
+
+- Every headline number is compared with the equally long period just before it.
+- "From visit to getting in touch": visitors → opened a case study (`/projects/…`) → got in touch
+  (CV download, contact form, email click or Start a project). Sources show how many of their visitors got in touch.
+- Click a ref in "Your ref links" (or open `/admin/ref/<name>`) to see each visit through that link, page by page,
+  with the time spent on each page (the gap to the next page; unknown for the last one).
+- **Email alert**: the first time a ref link is opened (then at most once every 12 hours per ref), an email is sent
+  through Resend. Needs `RESEND_API_KEY` (already used by the contact form); goes to `ALERT_EMAIL`, default
+  fadidevstudio@gmail.com. With Resend's test sender (`onboarding@resend.dev`), emails only reach the address your
+  Resend account was created with.
+
+## Dashboard pages
+
+- `/admin`: Overview. Headline band (click Visitors or Page views to chart it against the previous period; hover
+  or use the arrow keys to read a day), visit-to-contact journey, sources, pages, places, devices, key moments,
+  ref links and recent activity.
+- `/admin/refs`: make a tagged link for a company (name + page → copyable link), and see every ref link ever opened.
+- `/admin/ref/<name>`: each visit through one ref link, page by page.
