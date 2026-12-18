@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { JourneyView } from '@/components/admin/journey-view';
+import { AdminShell } from '@/components/admin/shell';
 import { cleanRef } from '@/lib/analytics/core';
 import { eventsCollection } from '@/lib/analytics/db';
 import { journey } from '@/lib/analytics/queries';
@@ -23,5 +24,9 @@ export default async function RefPage({ params }: { params: Promise<{ ref: strin
   const col = eventsCollection();
   if (!col) redirect('/admin');
   const visits = await journey(await col, ref);
-  return <JourneyView refName={ref} visits={visits} />;
+  return (
+    <AdminShell active="refs" title={`Ref link: ${ref}`}>
+      <JourneyView refName={ref} visits={visits} />
+    </AdminShell>
+  );
 }

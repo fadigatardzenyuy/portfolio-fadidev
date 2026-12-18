@@ -63,3 +63,11 @@ MONGODB_TEST_URI="mongodb+srv://..." npx vitest run lib/analytics/queries.test.t
   through Resend. Needs `RESEND_API_KEY` (already used by the contact form); goes to `ALERT_EMAIL`, default
   fadidevstudio@gmail.com. With Resend's test sender (`onboarding@resend.dev`), emails only reach the address your
   Resend account was created with.
+
+## Dashboard pages
+
+- `/admin`: Overview. Headline band (click Visitors or Page views to chart it against the previous period; hover
+  or use the arrow keys to read a day), visit-to-contact journey, sources, pages, places, devices, key moments,
+  ref links and recent activity.
+- `/admin/refs`: make a tagged link for a company (name + page → copyable link), and see every ref link ever opened.
+- `/admin/ref/<name>`: each visit through one ref link, page by page.

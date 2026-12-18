@@ -10,8 +10,8 @@ export const EVENTS = {
 } as const;
 export type EventName = keyof typeof EVENTS;
 
-/** A ref tag as stored: lowercase letters, digits, '-' and '_', at most 60 characters. */
-export const cleanRef = (ref: string) => ref.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60);
+import { cleanRef } from './ref';
+export { cleanRef };
 
 export type CleanPayload = { type: 'pageview' | 'event'; path: string; name: EventName | ''; referrer: string; ref: string };
 

@@ -1,7 +1,10 @@
 import { MongoClient, type Collection } from 'mongodb';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { dashboard, journey } from './queries';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { dashboard, journey, refLinks } from './queries';
 import type { StoredEvent } from './store';
+
+// Each query is a round trip to a remote database, so allow for a slow network.
+vi.setConfig({ testTimeout: 30_000 });
 
 // Runs against a real MongoDB (e.g. a throwaway database on Atlas): set MONGODB_TEST_URI to enable.
 const uri = process.env.MONGODB_TEST_URI;
@@ -88,6 +91,10 @@ describe.skipIf(!uri)('comparison, funnel and ref journeys (needs MONGODB_TEST_U
     const d = await dashboard(pro, 7, now);
     expect(d.summary).toEqual({ visitors: 4, pageviews: 7, events: 2, pagesPerVisitor: 1.8 });
     expect(d.previous).toEqual({ visitors: 2, pageviews: 2, events: 0, pagesPerVisitor: 1 });
+    expect(d.previousDaily).toHaveLength(7);
+    expect(d.previousDaily[0]).toEqual({ date: '2026-12-05', visitors: 0, pageviews: 0 });
+    expect(d.previousDaily.find((x) => x.date === '2026-12-08')).toEqual({ date: '2026-12-08', visitors: 1, pageviews: 1 });
+    expect(d.previousDaily.at(-1)?.date).toBe('2026-12-11');
   });
 
   it('follows visitors from visiting, to a case study, to getting in touch (live-site clicks do not count)', async () => {
@@ -110,5 +117,13 @@ describe.skipIf(!uri)('comparison, funnel and ref journeys (needs MONGODB_TEST_U
     expect(second).toMatchObject({ country: 'DE', city: 'Berlin' });
     expect(second.steps).toHaveLength(1);
     expect(await journey(pro, 'nobody')).toEqual([]);
+  });
+});
+
+describe.skipIf(!uri)('all ref links (needs MONGODB_TEST_URI)', () => {
+  it('lists every ref ever opened, most recent first, with visits, pages and whether they got in touch', async () => {
+    expect(await refLinks(pro)).toEqual([
+      { key: 'acme', visitors: 2, views: 4, converted: true, firstSeen: at(3).toISOString(), lastSeen: at(0, 9.75).toISOString() },
+    ]);
   });
 });

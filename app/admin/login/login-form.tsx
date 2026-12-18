@@ -17,7 +17,7 @@ export function LoginForm() {
           autoComplete="current-password"
           aria-invalid={state?.error ? 'true' : undefined}
           aria-describedby={state?.error ? 'login-error' : undefined}
-          className="mt-1.5 w-full rounded-[12px] border border-hairline bg-paper px-4 py-3 text-[15px] text-ink outline-none focus:border-forest focus:ring-2 focus:ring-lime"
+          className="mt-1.5 w-full rounded-[10px] border border-[#D9DFDA] bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-forest focus:ring-2 focus:ring-lime"
         />
       </label>
       {state?.error && (
@@ -25,7 +25,7 @@ export function LoginForm() {
           {state.error}
         </p>
       )}
-      <button type="submit" disabled={pending} className="w-full rounded-full bg-forest py-3 text-[15px] font-semibold text-paper disabled:opacity-60">
+      <button type="submit" disabled={pending} className="w-full rounded-[10px] bg-forest py-2.5 text-[15px] font-semibold text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 disabled:opacity-60">
         {pending ? 'Checking…' : 'Log in'}
       </button>
     </form>

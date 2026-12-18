@@ -14,7 +14,7 @@ export function eventsCollection(): Promise<Collection<StoredEvent>> | null {
   const uri = process.env.MONGODB_URI;
   if (!uri) return null;
   g.__pfAnalytics ??= (async () => {
-    const client = await new MongoClient(uri, { maxPoolSize: 5, serverSelectionTimeoutMS: 5000 }).connect();
+    const client = await new MongoClient(uri, { maxPoolSize: 5, serverSelectionTimeoutMS: 15000 }).connect();
     const col = client.db(process.env.MONGODB_DB || 'portfolio').collection<StoredEvent>('events');
     await Promise.all([
       col.createIndex({ ts: 1 }, { expireAfterSeconds: RETENTION_DAYS * 86_400 }),

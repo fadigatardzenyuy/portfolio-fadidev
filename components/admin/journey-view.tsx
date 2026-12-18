@@ -3,10 +3,11 @@ import Link from 'next/link';
 import { EVENTS, type EventName } from '@/lib/analytics/core';
 import { CONVERSIONS, type JourneyVisit } from '@/lib/analytics/queries';
 import { duration, place, plural, when } from './format';
+import { Empty, PANEL, RULE } from './ui';
 
-const CARD = 'rounded-[20px] border border-hairline bg-white p-6';
+const time = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
-/** Everything one ref link led to: each visit, newest first, page by page. */
+/** Everything one ref link led to: a summary, then each visit, newest first, page by page. */
 export function JourneyView({ refName, visits }: { refName: string; visits: JourneyVisit[] }) {
   const steps = visits.flatMap((v) => v.steps);
   const pages = steps.filter((s) => s.type === 'pageview').length;
@@ -15,58 +16,60 @@ export function JourneyView({ refName, visits }: { refName: string; visits: Jour
     ['Visits', visits.length],
     ['Pages viewed', pages],
     ['Got in touch', inTouch ? 'Yes' : 'Not yet'],
-    ['Last opened', visits[0] ? when(visits[0].start) : '–'],
+    ['Last opened', visits[0] ? when(visits[0].start) : 'Not yet'],
   ];
 
   return (
-    <div className="mx-auto max-w-[900px]">
-      <Link href="/admin" className="font-mono text-[12px] text-muted hover:text-ink">
-        ← Back to the dashboard
+    <div className="space-y-5">
+      <Link href="/admin/refs" className="inline-block text-[14px] font-medium text-forest underline-offset-4 hover:underline">
+        Back to all ref links
       </Link>
-      <h1 className="mt-3 font-display text-[clamp(32px,4vw,48px)] font-semibold leading-none tracking-[-0.05em] text-ink">
-        Ref link: {refName}
-      </h1>
 
-      <ul aria-label="Summary" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {facts.map(([label, value]) => (
-          <li key={label} className={CARD}>
-            <span className="font-mono text-[12px] text-muted">{label}</span>
-            <span className="mt-2 block font-display text-[28px] font-semibold leading-tight tracking-[-0.04em] text-ink">{value}</span>
+      <ul aria-label="Summary" className={`${PANEL} grid grid-cols-2 lg:grid-cols-4`}>
+        {facts.map(([label, value], i) => (
+          <li key={label} className={`px-5 py-5 ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} ${RULE}`}>
+            <span className="block text-[13px] font-medium text-muted">{label}</span>
+            <span className="mt-1.5 block font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] text-ink tabular-nums">{value}</span>
           </li>
         ))}
       </ul>
 
       {visits.length === 0 ? (
-        <p className={`${CARD} mt-4 text-[15px] text-muted`}>Not opened yet. You&apos;ll see each visit here, and get an email when it is first opened.</p>
-      ) : (
-        <div className="mt-4 space-y-4">
-          {visits.map((v) => (
-            <article key={v.start} className={CARD}>
-              <header className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-display text-[20px] font-semibold tracking-[-0.03em] text-ink">{when(v.start)}</h2>
-                <span className="font-mono text-[12px] text-muted">
-                  {[place(v.city, v.country), `${v.device}, ${v.browser}`, v.referrer && `from ${v.referrer}`].filter(Boolean).join(' · ')}
-                </span>
-              </header>
-              <ol className="mt-4 space-y-1 border-l-2 border-hairline pl-4 text-[14px]">
-                {v.steps.map((s, i) => (
-                  <li key={`${s.ts}-${i}`} className="flex flex-wrap items-baseline justify-between gap-x-4 py-1">
-                    {s.type === 'event' ? (
-                      <strong className="font-semibold text-ink">{EVENTS[s.name as EventName] ?? s.name}</strong>
-                    ) : (
-                      <span className="text-ink">{s.path}</span>
-                    )}
-                    <span className="font-mono text-[12px] text-muted">
-                      {s.type === 'pageview' && s.seconds !== null ? `${duration(s.seconds)} · ` : ''}
-                      {new Date(s.ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-3 font-mono text-[12px] text-muted">{plural(v.steps.filter((s) => s.type === 'pageview').length, 'page')}</p>
-            </article>
-          ))}
+        <div className={`${PANEL} px-5 py-4`}>
+          <Empty>Not opened yet. You&apos;ll see each visit to the {refName} link here, and get an email when it&apos;s first opened.</Empty>
         </div>
+      ) : (
+        visits.map((v) => {
+          const views = v.steps.filter((s) => s.type === 'pageview').length;
+          return (
+            <article key={v.start} className={PANEL}>
+              <header className={`flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b ${RULE} px-5 py-3.5`}>
+                <h2 className="text-[15px] font-semibold text-ink">{when(v.start)}</h2>
+                <p className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-muted">
+                  <span>{place(v.city, v.country)}</span>
+                  <span className="capitalize">
+                    {v.device}, {v.browser}
+                  </span>
+                  <span>{v.referrer ? `From ${v.referrer}` : 'Opened directly'}</span>
+                  <span>{plural(views, 'page')}</span>
+                </p>
+              </header>
+              <ol className="px-5 py-3">
+                {v.steps.map((s, i) => {
+                  const moment = s.type === 'event';
+                  return (
+                    <li key={`${s.ts}-${i}`} className="grid grid-cols-[52px_14px_minmax(0,1fr)_auto] items-center gap-3 py-1.5 text-[14px]">
+                      <span className="tabular-nums text-muted">{time(s.ts)}</span>
+                      <span aria-hidden="true" className={`mx-auto block rounded-full ${moment ? 'h-2.5 w-2.5 bg-lime ring-2 ring-forest' : 'h-2 w-2 bg-leaf'}`} />
+                      {moment ? <strong className="font-semibold text-ink">{EVENTS[s.name as EventName] ?? s.name}</strong> : <span className="truncate text-ink">{s.path}</span>}
+                      <span className="tabular-nums text-muted">{!moment && s.seconds !== null ? duration(s.seconds) : ''}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </article>
+          );
+        })
       )}
     </div>
   );

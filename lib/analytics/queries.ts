@@ -8,6 +8,8 @@ export type Dashboard = {
   summary: Summary;
   /** The same totals for the equally long period just before, to compare against. */
   previous: Summary;
+  /** Visitors and page views per day in that previous period, aligned day for day with `daily`. */
+  previousDaily: { date: string; visitors: number; pageviews: number }[];
   /** Visitors, those who opened a case study, and those who got in touch (CV, contact, email, Start a project). */
   funnel: { visited: number; caseStudy: number; converted: number };
   daily: { date: string; visitors: number; pageviews: number }[];
@@ -25,6 +27,22 @@ export type Dashboard = {
 const DAY = 86_400_000;
 /** Key moments that mean someone is reaching out: what the dashboard calls "got in touch". */
 export const CONVERSIONS = ['cv_download', 'start_project', 'contact_sent', 'email_click'];
+
+const dailyStages = [
+  { $match: { type: 'pageview' } },
+  { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$ts' } }, visitors: { $addToSet: '$visitor' }, pageviews: { $sum: 1 } } },
+  { $project: { visitors: { $size: '$visitors' }, pageviews: 1 } },
+];
+type DayRow = { _id: string; visitors: number; pageviews: number };
+/** One entry per day from `from`, filling days without data with zeros. */
+const fillDays = (rows: DayRow[], from: Date, days: number) => {
+  const by = new Map(rows.map((d) => [d._id, d]));
+  return Array.from({ length: days }, (_, i) => {
+    const date = new Date(from.getTime() + i * DAY).toISOString().slice(0, 10);
+    const d = by.get(date);
+    return { date, visitors: d?.visitors ?? 0, pageviews: d?.pageviews ?? 0 };
+  });
+};
 
 const totals = [
   {
@@ -73,11 +91,7 @@ export async function dashboard(col: Collection<StoredEvent>, days: number, now 
         $facet: {
           totals,
           funnel: [...perVisitor, { $group: { _id: null, visited: { $sum: 1 }, caseStudy: { $sum: '$caseStudy' }, converted: { $sum: '$converted' } } }],
-          daily: [
-            { $match: { type: 'pageview' } },
-            { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$ts' } }, visitors: { $addToSet: '$visitor' }, pageviews: { $sum: 1 } } },
-            { $project: { visitors: { $size: '$visitors' }, pageviews: 1 } },
-          ],
+          daily: dailyStages,
           pages: [
             { $match: { type: 'pageview' } },
             { $group: { _id: '$path', views: { $sum: 1 }, visitors: { $addToSet: '$visitor' } } },
@@ -115,21 +129,21 @@ export async function dashboard(col: Collection<StoredEvent>, days: number, now 
       },
     ])
     .toArray();
-  const [before] = await col.aggregate([{ $match: { ts: { $gte: new Date(start.getTime() - days * DAY), $lt: start } } }, ...totals]).toArray();
+  const prevStart = new Date(start.getTime() - days * DAY);
+  const [prev] = await col
+    .aggregate([{ $match: { ts: { $gte: prevStart, $lt: start } } }, { $facet: { totals, daily: dailyStages } }])
+    .toArray();
+  const before = prev?.totals[0];
 
-  const perDay = new Map<string, { visitors: number; pageviews: number }>(f.daily.map((d: { _id: string; visitors: number; pageviews: number }) => [d._id, d]));
-  const daily = Array.from({ length: days }, (_, i) => {
-    const date = new Date(start.getTime() + i * DAY).toISOString().slice(0, 10);
-    const d = perDay.get(date);
-    return { date, visitors: d?.visitors ?? 0, pageviews: d?.pageviews ?? 0 };
-  });
+  const daily = fillDays(f.daily, start, days);
   const fn = f.funnel[0] ?? { visited: 0, caseStudy: 0, converted: 0 };
   const rows = (xs: { _id: string; visitors: number }[]) => xs.map((x) => ({ key: x._id || 'Unknown', visitors: x.visitors }));
 
   return {
     range: days,
     summary: summaryOf(f.totals[0]),
-    previous: summaryOf(before as Parameters<typeof summaryOf>[0]),
+    previous: summaryOf(before),
+    previousDaily: fillDays(prev?.daily ?? [], prevStart, days),
     funnel: { visited: fn.visited, caseStudy: fn.caseStudy, converted: fn.converted },
     daily,
     pages: f.pages.map((p: { _id: string; views: number; visitors: number }) => ({ key: p._id, views: p.views, visitors: p.visitors })),
@@ -191,4 +205,35 @@ export async function journey(col: Collection<StoredEvent>, ref: string, maxVisi
         return { ts: d.ts.toISOString(), type: d.type, path: d.path, name: d.name, seconds: next ? Math.round((next.ts.getTime() - d.ts.getTime()) / 1000) : null };
       }),
     }));
+}
+
+export type RefLink = { key: string; visitors: number; views: number; converted: boolean; firstSeen: string; lastSeen: string };
+
+/** Every ref link that has been opened (within the 400-day retention), most recently opened first. */
+export async function refLinks(col: Collection<StoredEvent>, limit = 200): Promise<RefLink[]> {
+  const rows = await col
+    .aggregate<{ _id: string; visitors: string[]; views: number; converted: number; firstSeen: Date; lastSeen: Date }>([
+      { $match: { ref: { $ne: '' } } },
+      {
+        $group: {
+          _id: '$ref',
+          visitors: { $addToSet: '$visitor' },
+          views: { $sum: { $cond: [{ $eq: ['$type', 'pageview'] }, 1, 0] } },
+          converted: { $max: { $cond: [{ $in: ['$name', CONVERSIONS] }, 1, 0] } },
+          firstSeen: { $min: '$ts' },
+          lastSeen: { $max: '$ts' },
+        },
+      },
+      { $sort: { lastSeen: -1 } },
+      { $limit: limit },
+    ])
+    .toArray();
+  return rows.map((r) => ({
+    key: r._id,
+    visitors: r.visitors.length,
+    views: r.views,
+    converted: r.converted === 1,
+    firstSeen: r.firstSeen.toISOString(),
+    lastSeen: r.lastSeen.toISOString(),
+  }));
 }

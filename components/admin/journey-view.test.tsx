@@ -20,7 +20,7 @@ const visits: JourneyVisit[] = [
 describe('JourneyView', () => {
   it('sums up the ref: visits, pages, and whether they got in touch', () => {
     render(<JourneyView refName="acme" visits={visits} />);
-    expect(screen.getByRole('heading', { level: 1, name: /acme/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Back to all ref links' }).getAttribute('href')).toBe('/admin/refs');
     const facts = screen.getByRole('list', { name: 'Summary' });
     expect(within(facts).getByText('2')).toBeTruthy(); // visits
     expect(within(facts).getByText('4')).toBeTruthy(); // pages
@@ -31,7 +31,7 @@ describe('JourneyView', () => {
     render(<JourneyView refName="acme" visits={visits} />);
     const [first, second] = screen.getAllByRole('article');
     expect(first.textContent).toMatch(/Bamenda, Cameroon/);
-    expect(first.textContent).toMatch(/from linkedin\.com/);
+    expect(first.textContent).toMatch(/From linkedin\.com/);
     const steps = within(first).getAllByRole('listitem').map((li) => li.textContent);
     expect(steps[0]).toMatch(/\/.*45 s/);
     expect(steps[1]).toMatch(/\/projects\/zigex.*3 min 20 s/);
