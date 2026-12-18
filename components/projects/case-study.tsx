@@ -64,7 +64,7 @@ export function CaseStudy({ project: p, next }: { project: Project; next: Projec
     {
       k: 'Live site',
       v: p.href ? (
-        <a href={p.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-leaf">
+        <a href={p.href} data-track="live_site" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-leaf">
           {host(p.href)}
         </a>
       ) : (
@@ -128,7 +128,7 @@ export function CaseStudy({ project: p, next }: { project: Project; next: Projec
         <div className="mx-2 flex flex-col gap-3 md:mx-0 md:flex-row md:items-end md:justify-between">
           <h2 className="font-display text-[clamp(44px,6.4vw,96px)] font-semibold leading-none tracking-[-0.055em] text-ink">The live site</h2>
           {p.href && (
-            <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-ink underline underline-offset-[6px] hover:text-leaf">
+            <a href={p.href} data-track="live_site" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-ink underline underline-offset-[6px] hover:text-leaf">
               Visit {host(p.href)} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           )}

@@ -1,0 +1,84 @@
+// @vitest-environment jsdom
+import { render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { signSession, SESSION_COOKIE } from '@/lib/analytics/session';
+
+const jar = new Map<string, string>();
+vi.mock('next/headers', () => ({
+  cookies: async () => ({
+    get: (k: string) => (jar.has(k) ? { value: jar.get(k) } : undefined),
+    set: (k: string, v: string) => void jar.set(k, v),
+    delete: (k: string) => void jar.delete(k),
+  }),
+}));
+class Redirect extends Error {
+  constructor(public to: string) {
+    super(to);
+  }
+}
+vi.mock('next/navigation', () => ({ redirect: (to: string) => { throw new Redirect(to); } }));
+let collection: unknown = null;
+vi.mock('@/lib/analytics/db', () => ({ eventsCollection: () => collection, RETENTION_DAYS: 400 }));
+const dashboard = vi.fn();
+vi.mock('@/lib/analytics/queries', () => ({ dashboard: (...a: unknown[]) => dashboard(...a) }));
+
+const { default: AdminPage } = await import('./page');
+const { login, logout } = await import('./actions');
+
+const SECRET = 'admin-secret-long-enough-for-tests';
+beforeEach(() => {
+  jar.clear();
+  collection = null;
+  dashboard.mockReset();
+  process.env.ADMIN_SECRET = SECRET;
+  process.env.ADMIN_PASSWORD = 'open-sesame';
+});
+const signedIn = () => jar.set(SESSION_COOKIE, signSession(SECRET));
+
+describe('/admin', () => {
+  it('sends you to the login page without a valid session', async () => {
+    await expect(AdminPage({ searchParams: Promise.resolve({}) })).rejects.toMatchObject({ to: '/admin/login' });
+  });
+
+  it('explains the setup when the database is not configured', async () => {
+    signedIn();
+    render(await AdminPage({ searchParams: Promise.resolve({}) }));
+    expect(screen.getByText(/MONGODB_URI/)).toBeTruthy();
+  });
+
+  it('shows the dashboard for the chosen range, 30 days by default', async () => {
+    signedIn();
+    collection = Promise.resolve({});
+    dashboard.mockResolvedValue({ range: 30, summary: { visitors: 9, pageviews: 20, events: 2, pagesPerVisitor: 2.2 }, daily: [], pages: [], sources: [], countries: [], cities: [], devices: [], browsers: [], refs: [], events: [], recent: [] });
+    render(await AdminPage({ searchParams: Promise.resolve({ range: 'nonsense' }) }));
+    expect(dashboard.mock.calls[0][1]).toBe(30);
+    expect(screen.getByText('9')).toBeTruthy();
+    expect(screen.getByRole('link', { name: '7 days' }).getAttribute('href')).toBe('/admin?range=7');
+  });
+});
+
+describe('login and logout', () => {
+  const form = (pw: string) => {
+    const f = new FormData();
+    f.set('password', pw);
+    return f;
+  };
+
+  it('signs you in with the right password', async () => {
+    await expect(login(undefined, form('open-sesame'))).rejects.toMatchObject({ to: '/admin' });
+    expect(jar.get(SESSION_COOKIE)).toBeTruthy();
+  });
+
+  it('refuses a wrong password, and refuses everything when no password is configured', async () => {
+    expect(await login(undefined, form('nope'))).toEqual({ error: 'Wrong password.' });
+    delete process.env.ADMIN_PASSWORD;
+    expect(await login(undefined, form(''))).toEqual({ error: 'Wrong password.' });
+    expect(jar.has(SESSION_COOKIE)).toBe(false);
+  });
+
+  it('logs you out', async () => {
+    signedIn();
+    await expect(logout()).rejects.toMatchObject({ to: '/admin/login' });
+    expect(jar.has(SESSION_COOKIE)).toBe(false);
+  });
+});
