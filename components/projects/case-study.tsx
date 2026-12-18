@@ -141,7 +141,7 @@ export function CaseStudy({ project: p, next }: { project: Project; next: Projec
 
       <section className="mx-5 mt-24 grid gap-10 border-t border-ink/70 pt-8 md:mx-8 md:mt-32 md:grid-cols-2">
         <div>
-          <span data-result-number className="block font-display text-[clamp(120px,16vw,240px)] font-semibold leading-[0.8] tracking-[-0.07em] text-leaf">
+          <span data-result-number data-count={features} className="block font-display text-[clamp(120px,16vw,240px)] font-semibold leading-[0.8] tracking-[-0.07em] text-leaf">
             {features}
           </span>
           <span className="mt-4 block font-mono text-[13px] text-muted">features, designed and built</span>
