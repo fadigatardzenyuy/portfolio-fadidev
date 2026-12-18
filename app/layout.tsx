@@ -22,6 +22,7 @@ export const viewport: Viewport = {
 
 import { LenisProvider } from "@/components/lenis-provider";
 import { Analytics } from "@vercel/analytics/react";
+import { Tracker } from "@/components/analytics/tracker";
 
 export default function RootLayout({
   children,
@@ -48,6 +49,7 @@ export default function RootLayout({
           <LenisProvider>
             <SiteChrome>{children}</SiteChrome>
             <Analytics />
+            <Tracker />
           </LenisProvider>
         </ThemeProvider>
       </body>

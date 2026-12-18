@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { SERVICES } from "@/lib/services";
+import { track } from "@/components/analytics/tracker";
 import {
   STAGES,
   TIMELINES,
@@ -123,6 +124,7 @@ export function EnquiryForm() {
           json.error || "Something went wrong. Please try again.",
         );
       setStatus("sent");
+      track("contact_sent");
     } catch (e) {
       setError(
         e instanceof Error

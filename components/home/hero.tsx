@@ -120,6 +120,7 @@ export function Hero() {
                 <p className="text-sm text-muted">{COPY.heroRole}</p>
                 <Link
                   href="/resume"
+                  data-track="cv_download"
                   className="group mt-3 flex items-center justify-between rounded-full bg-forest py-1.5 pl-4 pr-1.5 text-sm font-semibold text-paper"
                 >
                   Download CV
