@@ -2,44 +2,19 @@
 
 import Link from 'next/link';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { useRef, type ComponentType } from 'react';
-import {
-  SiDjango,
-  SiExpress,
-  SiGooglemaps,
-  SiJavascript,
-  SiLeaflet,
-  SiNextdotjs,
-  SiPostgresql,
-  SiReact,
-  SiSupabase,
-  SiTailwindcss,
-  SiTypescript,
-} from 'react-icons/si';
+import { useRef } from 'react';
 import { Braces } from 'lucide-react';
 import { BIO } from '@/lib/profile';
 import { PROJECTS } from '@/lib/projects';
 import { topStack } from '@/lib/stack';
 import { COPY } from '@/lib/copy';
+import { TECH_ICONS } from '@/lib/tech-icons';
 import { Pattern } from './pattern';
 
 /** First sentence of the bio. */
 export const STATEMENT = BIO.split(/(?<=\.)\s/)[0];
 
-const ICONS: Record<string, ComponentType<{ className?: string }>> = {
-  'Next.js': SiNextdotjs,
-  React: SiReact,
-  'Tailwind CSS': SiTailwindcss,
-  TypeScript: SiTypescript,
-  'Django REST Framework': SiDjango,
-  Express: SiExpress,
-  'Google Maps API': SiGooglemaps,
-  JavaScript: SiJavascript,
-  Leaflet: SiLeaflet,
-  PostgreSQL: SiPostgresql,
-  PostGIS: SiPostgresql,
-  Supabase: SiSupabase,
-};
+const ICONS = TECH_ICONS;
 
 // Unrevealed words are pale; they darken to ink as the heading scrolls through.
 const PALE = '#CFCBBF';

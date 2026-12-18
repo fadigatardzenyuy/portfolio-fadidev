@@ -3,7 +3,7 @@
 import { ServiceVisual } from '@/components/site/service-visual';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SERVICES } from '@/lib/services';
 import { COPY } from '@/lib/copy';
 
@@ -12,6 +12,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
 /** Big service rows; the active row turns forest and a sticky preview swaps to its image (desktop). */
 export function Services() {
   const [active, setActive] = useState(0);
+  const rows = useRef<(HTMLLIElement | null)[]>([]);
+  const [box, setBox] = useState<{ y: number; h: number } | null>(null);
+
+  // One forest highlight slides to the active row (the reference's sliding bar), instead of each row recolouring.
+  useEffect(() => {
+    const measure = () => {
+      const li = rows.current[active];
+      if (li) setBox({ y: li.offsetTop, h: li.offsetHeight });
+    };
+    measure();
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    rows.current.forEach((li) => li && ro?.observe(li));
+    return () => ro?.disconnect();
+  }, [active]);
 
   return (
     <section aria-labelledby="services-heading" className="px-5 pt-28 md:px-8 md:pt-36">
@@ -28,18 +42,27 @@ export function Services() {
       </div>
 
       <div className="mt-12 grid gap-8 lg:grid-cols-[1.75fr_1fr]">
-        <ul>
+        <ul className="relative">
+          <li
+            data-row-highlight
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 hidden rounded-[18px] bg-forest transition-[transform,height,opacity] duration-[550ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none lg:block"
+            style={{ transform: `translateY(${box?.y ?? 0}px)`, height: box?.h ?? 0, opacity: box ? 1 : 0 }}
+          />
           {SERVICES.map((s, i) => {
             const on = active === i;
             return (
               <li
                 key={s.slug}
+                ref={(el) => {
+                  rows.current[i] = el;
+                }}
                 data-reveal
                 tabIndex={0}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className={`px-1 py-5 outline-none max-lg:border-b max-lg:border-hairline lg:rounded-[18px] lg:px-5 lg:py-6 ${i === 0 ? 'max-lg:border-t ' : ''} transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-forest ${
-                  on ? 'lg:bg-forest lg:text-paper' : 'text-ink'
+                className={`relative z-10 px-1 py-5 outline-none max-lg:border-b max-lg:border-hairline lg:rounded-[18px] lg:px-5 lg:py-6 ${i === 0 ? 'max-lg:border-t ' : ''} transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-forest ${
+                  on ? 'lg:text-paper' : 'text-ink'
                 }`}
               >
                 <div className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-x-5 gap-y-2 lg:grid-cols-[auto_minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-x-6">

@@ -47,7 +47,30 @@ export function MotionRoot() {
           });
         }
 
-        return () => splits.forEach((s) => s.revert());
+        // [data-count] numbers count up from 0 the first time they scroll into view (the reference's stats).
+        // The real number is in the HTML, so without JavaScript or with reduced motion it simply shows.
+        const counted: HTMLElement[] = [];
+        document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+          const to = Number(el.dataset.count);
+          if (!Number.isFinite(to) || to <= 0) return;
+          const n = { v: 0 };
+          el.textContent = '0';
+          counted.push(el);
+          gsap.to(n, {
+            v: to,
+            duration: 1.6,
+            ease: EASE,
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+            onUpdate: () => {
+              el.textContent = String(Math.round(n.v));
+            },
+          });
+        });
+
+        return () => {
+          splits.forEach((s) => s.revert());
+          counted.forEach((el) => (el.textContent = el.dataset.count ?? el.textContent));
+        };
       });
 
       mm.add(DESKTOP, () => {

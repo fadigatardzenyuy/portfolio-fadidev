@@ -17,6 +17,11 @@ const subscribeScroll = (cb: () => void) => {
 const pastHero = () => window.scrollY > window.innerHeight * 0.6;
 /** The availability line beside the logo only shows at the very top (it would overlap content). */
 const atTop = () => window.scrollY < 40;
+/** True while the dark footer is behind the header, so the logo switches to a light colour (like the reference). */
+const overFooter = () => {
+  const f = document.querySelector('footer');
+  return !!f && f.getBoundingClientRect().top < 72;
+};
 
 function ServicesMenu({ current, tab }: { current: boolean; tab: number }) {
   const [open, setOpen] = useState(false);
@@ -86,6 +91,7 @@ export function SiteNav() {
   const isHome = pathname === '/';
   const scrolled = useSyncExternalStore(subscribeScroll, pastHero, () => false);
   const top = useSyncExternalStore(subscribeScroll, atTop, () => true);
+  const onFooter = useSyncExternalStore(subscribeScroll, overFooter, () => false);
   const active = activeNavId(pathname);
   const visible = !isHome || scrolled;
   const tab = visible ? 0 : -1;
@@ -93,13 +99,14 @@ export function SiteNav() {
   return (
     <header
       data-visible={visible ? 'true' : 'false'}
+      data-over-footer={onFooter ? 'true' : 'false'}
       aria-hidden={visible ? undefined : 'true'}
-      className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-2 px-3 py-3 transition-all duration-500 print:hidden md:px-8 md:py-4 ${
+      className={`group/hd fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-2 px-3 py-3 transition-all duration-500 print:hidden md:px-8 md:py-4 ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       }`}
     >
       <div className="flex items-center gap-10 xl:gap-[136px]">
-        <Link href="/" tabIndex={tab} className="font-display text-[24px] font-bold tracking-[-0.045em] text-ink">
+        <Link href="/" tabIndex={tab} className="font-display text-[24px] font-bold tracking-[-0.045em] text-ink transition-colors duration-300 group-data-[over-footer=true]/hd:text-paper">
           Abdul
         </Link>
         {!isHome && (

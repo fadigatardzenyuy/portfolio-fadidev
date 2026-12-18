@@ -17,7 +17,7 @@ const heading = 'font-mono text-[11px] tracking-[0.06em] text-paper/50';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 rounded-t-[28px] bg-forest px-5 pt-14 text-paper print:hidden md:px-8 md:pt-20">
+    <footer className="mt-24 overflow-hidden rounded-t-[28px] bg-forest px-5 pt-14 text-paper print:hidden md:px-8 md:pt-20">
       <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.7fr_0.6fr_0.8fr_0.6fr]">
         <div className="col-span-2 lg:col-span-1">
           <p className={heading}>Say hello</p>

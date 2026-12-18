@@ -32,7 +32,13 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
         cards.slice(0, -1).forEach((card, i) => {
           gsap.set(card, { transformOrigin: 'top center' });
           gsap.to(card, {
-            scale: 0.96,
+            scale: 0.93,
+            ease: 'none',
+            scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 120px', scrub: true },
+          });
+          // ...and darkens, so the incoming card reads as on top.
+          gsap.to(card.querySelector('[data-card-dim]'), {
+            opacity: 0.55,
             ease: 'none',
             scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 120px', scrub: true },
           });
@@ -92,7 +98,7 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                 </ul>
                 <div className={`mt-10 flex flex-wrap items-end justify-between gap-5 border-t pt-6 ${t.rule}`}>
                   <p data-stat>
-                    <span className={`block font-display text-[56px] font-semibold leading-none tracking-[-0.05em] ${t.stat}`}>
+                    <span className={`block font-display text-[56px] font-semibold leading-none tracking-[-0.05em] ${t.stat}`} data-count={p.keyCapabilities?.length ?? 0}>
                       {p.keyCapabilities?.length ?? 0}
                     </span>
                     <span className={`mt-1 block font-mono text-[12px] ${t.muted}`}>features, designed and built</span>
@@ -128,6 +134,7 @@ export function WorkStack({ projects, heading = 'Selected work' }: { projects: P
                   />
                 </div>
               </Link>
+              <div data-card-dim aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-ink opacity-0" />
             </article>
           );
         })}
